@@ -1,0 +1,342 @@
+﻿///////// 빒?긕?긚긣긡깛긵깒?긣
+///////// 빒럻쀱깏??긚렖룕
+///////// written by umeici.
+
+
+//---------------------------Strings--------------------------
+
+//As you can see above, this file was written by umeici, but unfortunately the rest of the text up there got a bit garbled at some point. I'll leave it though.
+
+//Anyway, string.dic has to do with the right-click SSP menu, specifically the captions for the menu options. This is VERY IMPORTANT if you're going to set up the Network Update for your ghost! Otherwise this is just an easy place to customize your ghost's menu to your tastes. 
+
+//Note also here that lines do not end with \e here. This is because the ghost isn't speaking these lines, they're just being used in the code.
+
+
+//---- Username -----------------------------------------------------------------------
+//Don't touch this.
+
+On_username
+{
+	username
+}
+
+//---- Network Update URL ----------------------------------------------
+//This is the URL where your ghost will look for updates. If you're setting up Network Updates YOU MUST change this to point at the right directory! Otherwise your ghost will not update properly! If you're not going to use the Network Update feature, just leave this section as it is or delete it, it should be fine.
+
+On_homeurl
+{
+	"https://github.com/lori-1110101-1101011-1110010/ghost-gaster-ukrainian.git"
+}
+
+
+//---- Top Menu Option Caption -----------------------------------------
+//You may have noticed that there are two collapsed links at the top of the SSP right click menu that lead you to another assortment of links. This is the caption for the top option of the menu.
+
+On_recommendrootbutton.caption
+ {
+	"Сторінки про привидів"
+}
+
+
+//---- Top Menu Option Websites -----------------------------------------------------
+//These are the websites listed under that button we just named up there.
+
+On_sakura.recommendsites
+ {
+	"Ghost Making Tutorial" //This first line is the name that will display in the menu for your site.
+	--
+	"%ASC(1)http://www.ashido.com/ukagaka/walkthrough.html%ASC(2)" //And this is the site that it would link to. Note that a website address begins with %ASC(1) and ends with %ASC(2). Don't forget these!
+	--
+	
+	"Gaster Ghost Homepage"
+	--
+	"%ASC(1)http://www.drdowasure.com/gaster/%ASC(2)"
+	--
+	
+	"Hunter and Smoker Ghost"
+	--
+	"%ASC(1)http://ashido.com/huntersmoker/ukagaka.html%ASC(2)"
+	--
+	
+	"Radic and Farnsworth Ghost"
+	--
+	"%ASC(1)http://www.ashido.com/nplu/ghost/%ASC(2)"
+	--
+	
+	"Temmie Ghost"
+	--
+	"%ASC(1)http://www.drdowasure.com/temtem/%ASC(2)"
+	--
+	
+	"SSP (J)"
+	--
+	"%ASC(1)http://ssp.shillest.net/%ASC(2)"
+	--
+	
+	"Crow + SSP Reference (J)"
+	--
+	"%ASC(1)http://crow.aqrs.jp/reference/all/index.html%ASC(2)"
+	--
+	
+	"Ghost Documentation (J)"
+	--
+	"%ASC(1)http://usada.sakura.vg/contents/specification.html%ASC(2)"
+	--
+	
+	"Disc-2 (J)"
+	--
+	"%ASC(1)http://disc2.s56.xrea.com/%ASC(2)"
+	--
+	
+	"YAYA Wiki (J)"
+	--
+	"%ASC(1)http://emily.shillest.net/ayaya/%ASC(2)"
+	--
+	
+	"Ukadoc Wiki (J)"
+	--
+	"%ASC(1)http://ssp.shillest.net/ukadoc/manual/%ASC(2)"
+	--
+	
+	//You don't have to space these out like this between sites, but I thought it'd make it a bit easier to read.
+ }
+ 
+//---- The second option from the top's caption -----------------------------------------
+//This is the name of the second option in that list. If you do more than one, the names will switch randomly.
+
+On_portalrootbutton.caption
+ {
+	"Handplates сторінки"
+	"Undertale сторінки"
+ }
+
+ //---- Websites in the Second Option --------------------------------------------------
+ //These are the websites listed under that second button we just named up there.
+ 
+On_sakura.portalsites
+ {
+ 	"Undertale Homepage"
+	--
+	"%ASC(1)http://undertale.com/%ASC(2)"
+	--
+	
+	"Handplates on Comicfury"
+	--
+	"%ASC(1)https://handplates.the-comic.org/%ASC(2)"
+	--
+	
+	"Handplates Index (Tumblr)"
+	--
+	"%ASC(1)https://zarla-s.tumblr.com/post/139516306171/okay-i-get-a-lot-of-questions-about-what-order-the%ASC(2)"
+	--
+	
+	"Handplates Index (Devart)"
+	--
+	"%ASC(1)https://zarla.deviantart.com/gallery/57456341/Handplates%ASC(2)"
+	--
+	
+	"Handplates Group on Devart"
+	--
+	"%ASC(1)https://www.deviantart.com/handplates%ASC(2)"
+	--
+	
+	"Update Log"
+	--
+	"%ASC(1)https://zarla.dreamwidth.org/652961.html%ASC(2)"
+	--
+	
+	"Ashido.com"
+	--
+	"%ASC(1)http://www.ashido.com/%ASC(2)"
+	--
+	
+	"Zarla's LJ"
+	--
+	"%ASC(1)http://zarla.livejournal.com/%ASC(2)"
+	--
+	
+	"Zarla's Tumblr"
+	--
+	"%ASC(1)http://zarla-s.tumblr.com/%ASC(2)"
+	--
+	
+	"Zarla's Dreamwidth"
+	--
+	"%ASC(1)http://zarla.dreamwidth.org/%ASC(2)"
+	--
+	
+	//You get the idea. You can add more links or take them away as you like following this basic formula.
+ }
+
+ 
+//---- Top Menu Option in the Second Character -----------------------------------------
+//If you right-click the secondary character, a tiny menu will pop up. This is the caption for the top option.
+
+On_kero.recommendbuttoncaption
+ {
+	"Який сайт?"
+ }
+
+ //---- Top Menu Websites for the Second Character --------------------------------------
+ //As with the above, this is another chance for you to add some links to some websites you like.
+ 
+On_kero.recommendsites
+ {
+	"Привиди"
+	--
+	"%ASC(1)http://www.ashido.com/ukagaka/%ASC(2)"
+	--
+	"Скелетики"
+	--
+	"%ASC(1)http://undertale.com/%ASC(2)"
+ }
+
+ //---- Update Menu Caption ------------------------------------------------------------
+ //What it will say on the menu for the option to Update.
+ 
+On_updatebutton.caption
+ {
+	"Перевірити оновлення"
+}
+
+//---- Dress-up Menu Caption ----------------------------------------------------------
+//What it will say on the menu for Dress-Up.
+
+On_dressuprootbutton.caption
+{
+	"Одяг"
+}
+
+//---- Headlines and RSS Feeds ---------------------------------------------------------
+//You'll see this below uninstall. This is where all the headlines/RSS feeds the user may have subscribed to will be listed, and this is the caption it'll have on the menu.
+
+On_headlinesenserootbutton.caption
+{
+	"Статті + RSS канали"
+}
+
+ //---- Readme Caption -------------------------------------------------------
+ //What the menu displays for the readme file link under Information.
+ 
+On_readmebutton.caption
+ {
+	"ПРОЧИТАЙ МЕНЕ"
+	"readme.txt"
+	"Мануал"
+ }
+
+ //---- Uninstall Caption -----------------------------------------------------
+ //This is the caption for the option to uninstall them.
+ 
+On_vanishbutton.caption
+ {
+	"Видалення"
+}
+
+//---- Shell Caption -----------------------------------------------------
+ //This is the caption for the option to change shells.
+ 
+On_shellrootbutton.caption
+ {
+	"Змінити шиб"
+}
+
+//---- Change Ghost Caption -----------------------------------------------------
+ //This is the caption for the option to change ghosts.
+ 
+On_ghostrootbutton.caption
+ {
+	"Змінити привида"
+}
+
+//---- Call Ghosts Caption -----------------------------------------------------
+ //This is the caption for the option to call another ghost. What this does essentially is load up another ghost on your desktop. For example, you could run your ghost, then call FLELE, and have them both running at the same time.
+ 
+On_callghostrootbutton.caption
+ {
+	"Викликати привида"
+}
+
+//---- Quit Caption -----------------------------------------------------
+ //This is the caption for the option to quit.
+ 
+On_quitbutton.caption
+ {
+	"Вийти"
+}
+
+
+//----------------------------------Stop!------------------------------------
+
+//Don't mess with anything after this point! It's all stuff you don't need to worry about. Just save and move on to the next .dic file.
+
+
+
+
+
+ //---- 소멸 지시 버튼 표시 교체 -------------------------------------------------------
+On_vanishbutton.visible
+ {
+ 	if deleteshitai == "Увімкнути"
+ 	{
+	"1"
+	}
+	else
+	{
+	"0"
+	}
+}
+
+//---- 딳벍뭷궻뫜궻긕?긚긣뼹롦벦 -------------------------------------------------------
+On_otherghostname
+{
+	ghostexlist = ""
+	_i = 0
+	while _i >= 0 {
+		_ghostname = NAMETOVALUE("reference%_i")
+		if _ghostname != "" {
+			if _i > 0; ghostexlist += ","
+			ghostexlist += _ghostname[0]
+			_i++
+		}
+		else; _i = -1
+	}
+	ghostexcount = ARRAYSIZE(ghostexlist)
+}
+
+//---- SHIORI 듫쁀륃뺪 ------------------------------------------------------------------
+On_version
+{
+	GETSETTING(AYAINFO_VERSION)
+}
+
+On_craftman
+{
+	"umeici"
+}
+
+On_craftmanw
+{
+	"?럖"
+}
+
+On_name
+{
+	"AYA"
+}
+
+//---- Owned SSTP 뾭 uniqueid 롦벦 ------------------------------------------------------
+On_uniqueid
+{
+	uniqueid = reference0
+}
+
+//---- hwnd 롦벦 ------------------------------------------------------------------------
+On_hwnd
+{
+	sakurahwnd    = reference0[0]
+	kerohwnd      = reference0[1]
+	sakurablnhwnd = reference1[0]
+	keroblnhwnd   = reference1[1]
+}
+

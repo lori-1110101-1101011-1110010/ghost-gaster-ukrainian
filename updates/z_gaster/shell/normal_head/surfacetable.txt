@@ -1,0 +1,139 @@
+charset,UTF-8
+version,1
+option,DisableNoDefineSurfaces
+
+//Alright, let's see if I can figure this out. It might be handy to help me find surfaces I need faster.
+//Woah, already this clears out all the images from the list! That's super convenient in itself!
+
+
+//---Gaster---
+//This basically appears in the surface test as groupname, pose name. So G/Idle Left. VERY little space to work with here. Keep as short as possible.
+group,G
+{
+	scope,0
+	
+	0,Default
+	1,IdleLeft
+	2,IdleRight
+	3,Phonecheck
+	5,Left
+	6,Right
+	7,Forward
+	8,Wave
+	9,Crossed
+	10,Null
+	30,Armhold
+	31,FaceForward
+}
+
+group,Sp.
+{
+	scope,0
+
+	4,Appearing
+	11,Punch1
+	12,Punch2
+	13,Punch3
+	14,Punch4
+	15,Punch5
+	16,GetUp
+	17,Flinch
+	18,Soul1
+	19,Soul2
+	20,Soul3
+	21,Destroyed
+	22,Coffee
+	23,Smoke1
+	24,Smoke2
+	25,Smoke3
+	26,Smoke4
+	27,Plushgive
+	28,Plushhold
+	29,Umbrella
+	32,BroCheck
+	33,Scarves
+	34,BroFeed
+	35,Phone
+	36,Gasp
+	37,Hiccup
+	38,Choke
+	39,Choke2
+	40,Sleep1
+	41,Sleep2
+	42,Sleep3
+	43,Sleep4
+	44,Sleep5
+	45,Lying
+	46,Fuzz1
+	47,Fuzz2
+	48,Facepalm
+	49,Turnaway
+	50,Pajama
+	51,Scared
+	52,Scared2
+	100,Tsun
+	53,SFuzz
+	54,ZFuzz
+	55,SitSleep
+	56,Blanket
+	57,BTalk
+	58,Pastel
+}
+
+group,B
+{
+	scope,1
+
+	200,Default
+	201,DSmile
+	202,DTalk
+	203,DLeft
+	204,DLTalk
+	205,DRight
+	206,DRTalk
+	207,DRUp
+	208,DRUpTalk
+	209,DLUp
+	210,DLTalk
+	211,UpForward
+	212,UpFSmile
+	213,UpFTalk
+	214,Split
+	215,SplitTalk
+	216,Left
+	217,LeftTalk
+	218,LeftF
+	219,LFSmile
+	220,LFTalk
+	221,Confused
+	222,Showhands
+	223,STalk2Bro
+	224,PTalk2Bro
+	225,PapPet
+	226,SanPet
+	227,MorePet
+	228,PetTalk
+	229,Scold
+	230,ScoldTalk
+	231,Tired
+	232,TiredTalk
+	233,Sleepyidle
+	234,Chide
+	235,ChideTalk
+	236,PickUp
+	237,HoldForward
+	238,HoldFTalk
+	239,HoldSide
+	240,HoldSTalk
+	241,HoldDown
+	242,HoldDTalk
+	243,PFuzz
+	244,PFuzz2
+	245,PFuzz3
+	246,SFuzz
+	247,SFuzz2
+	248,SFuzz3
+	249,Hug
+	250,??????
+	251,GTalk
+}

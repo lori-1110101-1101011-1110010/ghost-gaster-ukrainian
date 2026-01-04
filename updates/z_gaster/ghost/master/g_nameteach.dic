@@ -1,0 +1,128 @@
+﻿//---------------------------The User's Name--------------------------
+//This .dic file has to do with setting the user's name. I'm actually not sure under what circumstances he'll let you tell him your name... it'd be under positive circumstances though. But then, if you tell him and then punch him, it'll still be in the config menu, so still have to set the other reactions just in case. Might shortcut it so you can't do it at the extreme negative levels.
+
+//Thank you Day for putting in the entire Bee Movie script as your name and thus discovering that the character limit for the input box is 30000 characters. I'm sure that'll have to be useful somewhere.
+
+
+//--OnTeachName
+//This is called from the config menu in the main character's double click menu when the user says they want to change their name.
+
+OnTeachName	
+{
+	if reference0 == "TEACHNAME" //ignore this
+		{
+			if destroyed == 1 || trashhater == 1
+			{
+				"* (Тобі все одно, як він тебе називає.)\e"
+			}
+			else
+			{
+				if wherearemyclones == 1
+				{
+					"* (Він не звертає уваги...)\e"
+				}
+				elseif Pastel == "on"
+				{
+					"\0\s[58]* (Ти не впевнені, чи варто називати Ґастеру свож ім'я...)\e"
+				}
+				else
+				{
+					if googlied == 1
+						{
+						googlied = 0
+
+						"\0\s[0]\i[79]* Він знімає іграшкові очі.\n\n\w5"	
+						}
+					--
+					"* (Ти кажеш Ґастеру, що тебе звати...)\![open,inputbox,OnNameTeach,-1]\e"	//Note that this line ends with \![open,inputbox,OnNameTeach,-1]. Essentially, this will lead to the next function.
+				}
+			}
+		}
+	else
+		{
+		}
+}
+
+//--OnNameTeach
+//This is where the user inputs their name and the ghost analyzes it.
+
+OnNameTeach
+{
+	tempname = reference0 //this stores the name value from reference0 in tempname
+	reference0 = TOLOWER(reference0) //changes it to lowercase
+	reference0 = REPLACE(reference0," ","") //removes spaces
+	reference0 = REPLACE(reference0,".","") //removes periods
+	reference0 = REPLACE(reference0,"-","") //removes dashes
+	reference0 = REPLACE(reference0,",","") //removes commas
+	
+	if reference0 == "chara" || reference0 == "kyara" || reference0 == "キャラ" || reference0 == "charadreemurr" || reference0 == "чара" || reference0 == "кара" || reference0 == "Чара" || reference0 == "Кара" //you take responsibility for your actions, buddy
+	{
+		"\0\s[0]\i[68]\i[90]Це що, як 《персонаж》? \w5Скорочення від 《character》? \w5Це ж не справжнє ім'я. \w5Прошу, без дурощів.\![open,inputbox,OnNameTeach,-1]"
+		//Note here that it's using the same tag as above to reopen the text box to let the user put in another name.
+	}
+	elseif reference0 == "gaster" || reference0 == "wdg" || reference0 == "wdgaster" || reference0 == "wingdings" || reference0 == "wingdingsgaster" || reference0 == "ґастер" || reference0 == "віндінґс" || reference0 == "віндінґсґастер" || reference0 == "Ґастер" || reference0 == "Віндінґс" || reference0 == "ВіндінґсҐастер" || reference0 == "Віндінґс Ґастер"
+	{
+		"\0\s[0]\i[68]\i[93]Це ж моє ім'я. \w6Не розумієш, як це працює? \w5Спробую ще раз.\![open,inputbox,OnNameTeach,-1]"
+	}
+	elseif reference0 == "frisk" || reference0 == "asgore" || reference0 == "toriel" || reference0 == "alphys" || reference0 == "undyne" || reference0 == "mettaton" || reference0 == "mtt" || reference0 == "gerson" || reference0 == "asgoredreemurr" || reference0 == "torieldreemurr" || reference0 == "napstablook" || reference0 == "asrieldreemurr" || reference0 == "asriel" || reference0 == "kris" || reference0 == "ralsei" || reference0 == "фріск" || reference0 == "азґор" || reference0 == "торіель" || reference0 == "альфіс" || reference0 == "андайн" || reference0 == "меттатон" || reference0 == "мтт" || reference0 == "ґерсон" || reference0 == "азґордрімур" || reference0 == "торіельдрімур" || reference0 == "набстаблук" || reference0 == "азріельдрімур" || reference0 == "азріель" || reference0 == "кріс" || reference0 == "ральзель" || reference0 == "Фріск" || reference0 == "Азґор" || reference0 == "Торіель" || reference0 == "Альфіс" || reference0 == "Андайн" || reference0 == "Меттатон" || reference0 == "МТТ" || reference0 == "Ґерсон" || reference0 == "АзґорДрімур" || reference0 == "ТоріельДрімур" || reference0 == "Набстаблук" || reference0 == "АзріельДрімур" || reference0 == "Азріель" || reference0 == "Кріс" || reference0 == "Ральзель" || reference0 == "Азріель Дрімур" || reference0 == "Азґор Дрімур" || reference0 == "Торіель Дрімур" || reference0 == "азріель дрімур" || reference0 == "азґор дрімур" || reference0 == "торіель дрімур"
+	{
+		"* (Тобі потрібно назвати йому своє ім'я, а не чуже.)\![open,inputbox,OnNameTeach,-1]"
+	}
+	elseif reference0 == "sans" || reference0 == "papyrus" || reference0 == "wdg1s" || reference0 == "1s" || reference0 == "wdg2p" || reference0 == "2p" || reference0 == "subject1" || reference0 == "subjectone" || reference0 == "subject2" || reference0 == "subjecttwo" || reference0 == "санс" || reference0 == "папайрус" || reference0 == "папірус" || reference0 == "піддослідний1" || reference0 == "піддослідний2" || reference0 == "піддосліднийодин" || reference0 == "піддосліднийдва"
+	{
+		"\s[0]\i[91]\i[82]\i[61]\i[2]...\w8\w8\s[0]\i[68]\i[90]\i[75]Ні. Спробуй ще раз.\![open,inputbox,OnNameTeach,-1]"
+	}
+	elseif reference0 == "human" || reference0 == "firsthuman" || reference0 == "thefirsthuman" || reference0 == "firstchild" || reference0 == "thefirstchild" || reference0 == "fallenchild" || reference0 == "thefallenchild" || reference0 == "людина" || reference0 == "першалюдина" || reference0 == "першадитина" || reference0 == "упавшадитина" || reference0 == "упаладитина"
+	{
+		"\0\s[0]\i[90]\i[68]Звісно, \w5а моє ім'я 《скелет》? \w5Ти можеш сприйняти це серйозно? \w5Спробуй ще раз.\![open,inputbox,OnNameTeach,-1]"
+		
+		"\0\s[0]\i[68]\i[93]* (Хіба ти не хотіли назвати йому своє справжнє ім'я?)\![open,inputbox,OnNameTeach,-1]"
+	}
+	elseif reference0 == "zarla" || reference0 == "zar" || reference0 == "zarlas" || reference0 == "zarlasheenaza"
+	{
+		"\0\s[0]\i[93]\i[68]У пошуках таємних повідомлень? \w5Спробуй ще раз.\![open,inputbox,OnNameTeach,-1]"
+	}
+	elseif reference0 == "лорі" || reference0 == "лоренсія" || reference0 == "Лорі" || reference0 == "Лоренсія"
+	{
+		"\0\s[0]\i[93]\i[68]Є копита? \w5А крила? \w5Щось не бачу. Тож не дурій.\![open,inputbox,OnNameTeach,-1]"
+	}
+	elseif reference0 == "" //This is if the user doesn't put in a name at all, since that'd also get awkward in dialogue.
+	{
+		username = "Nothing" //this sets the user's name
+        username = "Ніяк"
+		nametold = 1
+		
+		"\0\s[0]\i[68]\i[93]Тебе ніяк не звати? \w5Ну добре. \w6Якщо так хочеш.\e"
+	}
+	elseif reference0 == "radic" || reference0 == "радік" || reference0 == "Радік" //Surprise!
+	{
+		username = "Radic" //this sets the user's name
+		nametold = 1
+		
+		"\0\s[0]\i[93]\i[67]\i[55]\i[85]* (Справжнє ім'я.)\w6\n\nХмм... \w6так звали Першу Людину...\e"
+	}
+	else //if the user put in something not specified above, ie a proper name the ghost can use. 
+	{
+		NameDone
+	}
+}
+
+
+//--NameDone
+//This is the final bit of dialogue your ghosts will have when the user changes their name.
+
+NameDone
+{
+	
+		username = tempname
+		nametold = 1
+	
+		"\0\s[0]\i[93]\i[67]\i[55]\i[85]%(username), хмм...? \w6Дивно... \w6так звали Першу Людину... \w6хмм..."
+		--
+		if skelefamily == 1
+		{
+			"\w8\1\s[251]\i[103]\i[56]\i[50]%(p)А ПРО ЩО ВИ РОЗМОВЛЯЄТЕ?\w8\0\s[57]\i[62]\n\nНічого такого. \w5Не звертай уваги."
+		}
+		--
+		"\e"
+}

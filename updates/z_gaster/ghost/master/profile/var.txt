@@ -1,0 +1,6 @@
+Charset,UTF-8
+install,820873551
+surfacecount,683
+firstboot,820873560
+commitmemorysize,7223106
+lastboot,820873758

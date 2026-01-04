@@ -1,0 +1,276 @@
+﻿//---------------------------Envelopes--------------------------
+//Essentially, what this file is for is for creating lists populated with items, and storing them in a word that can later be called during dialogue. They are always preceded with a % sign and have a word in parentheses (well, almost always) afterwards. %(username) is one, which displays the user's name. Other ones you might not have seen include %(passmin), which shows how many minutes have passed since the ghost was started, %(screenheight) which shows the height of the display they're currently on, and %(keroname) for the name of the second character, among many, many others. Many of these are predefined by the AYA scripting and will be listed on the CROW-SSP site, and many of them you will never have to use.
+
+/*getAnim
+{
+	" "+argv[0]+" "+argv[1]+" "+argv[2]
+}
+*/
+
+fearful
+{
+	"\0\s[9]\i[3]\i[104]\i[39]"
+	"\0\s[100]\i[2]\i[40]\i[104]"
+	"\0\s[100]\i[2]\i[40]\i[106]"
+	"\0\s[100]\i[2]\i[40]\i[106]\i[53]"
+	"\0\s[100]\i[2]\i[40]\i[104]\i[53]"
+	"\0\s[0]\i[95]\i[80]\i[68]"
+	"\0\s[0]\i[95]\i[80]\i[67]\i[55]"
+	"\0\s[9]\i[3]\i[104]\i[39]\i[53]"
+	"\0\s[100]\i[106]\i[52]\i[40]\i[2]"
+}
+
+idles
+{
+	"\0\s[1]"
+	"\0\s[2]"
+	"\0\s[3]"
+}
+
+broidles
+{
+	"\1\s[203]"
+	"\1\s[205]"
+	"\1\s[209]"
+	"\1\s[211]"
+	"\1\s[214]"
+	"\1\s[216]"
+	"\1\s[218]"
+}
+
+sleepysansidles
+{
+	"\1\s[237]"
+	"\1\s[239]"
+	"\1\s[241]"
+}
+
+//Note: Do not put commas in your list entries unless you're doing a double envelope as detailed further below.
+
+//Scarfcheck is just for debugging. It does not appear in any normal dialogue.
+ScarfCheck
+{
+"red %(redgot)\nblue %(bluegot)\nyellow %(yellowgot)\ngreen %(greengot)\norange  %(orangegot)\npurple %(purplegot)\nblack %(blackgot)\nwhite %(whitegot)\nindigo  %(indigogot)\nblueyellow  %(blueyellowgot)\nyellow purple  %(yellowpurplegot)\norangeblue  %(orangebluegot)\npurpleblue  %(purplebluegot)\ngolden  %(goldengot)\nflame %(flamegot)\nskycolored  %(skygot)\nraincolored %(raingot)\e"
+}
+
+
+colorlist
+{
+	"red"
+	"blue"
+	"yellow"
+	"green"
+	"orange"
+	"purple"
+	"black"
+	"white"
+	"indigo"
+	"blueyellow"
+	"yellowpurple"
+	"orangeblue"
+	"purpleblue"
+	"golden"
+	"flame"
+	"skycolored"
+	"raincolored"
+}
+
+color
+{
+	case colorlist 
+	{
+		when "red"
+		{
+		redgot = 1
+		"червоного"
+		}
+		when "blue"
+		{
+		bluegot = 1
+		"голубого"
+		}
+		when "yellow"
+		{
+		yellowgot = 1
+		"жовтого"
+		}
+		when "green"
+		{
+		greengot = 1
+		"зеленого"
+		}
+		when "orange"
+		{
+		orangegot = 1
+		"жовтогарячого"
+		}
+		when "purple"
+		{
+		purplegot = 1
+		"фіолетового"
+		}
+		when "black"
+		{
+		blackgot = 1
+		"чорного"
+		}
+		when "white"
+		{
+		whitegot = 1
+		"білого"
+		}
+		when "indigo"
+		{
+		indigogot = 1
+		"глибинного індіґо"
+		}
+		when "blueyellow"
+		{
+		blueyellowgot = 1
+		"голубого та жовтого"
+		}
+		when "yellowpurple"
+		{
+		yellowpurplegot = 1
+		"жовтого та фіолетового"
+		}
+		when "orangeblue"
+		{
+		orangebluegot = 1
+		"рудого та голубого"
+		}
+		when "purpleblue"
+		{
+		purplebluegot = 1
+		"фіолетового та голубого"
+		}
+		when "golden"
+		{
+		goldengot = 1
+		"золотого"
+		}
+		when "flame"
+		{
+		flamegot = 1
+		"полум'яного"
+		}
+		when "skycolored"
+		{
+		skygot = 1
+		"небесного"
+		}
+		when "raincolored"
+		{
+		raingot = 1
+		"дощового"
+		}
+	}
+}
+
+googly
+{
+	"\0\s[0]\i[108]"
+	"\0\s[0]\i[109]"
+	"\0\s[0]\i[110]"
+	"\0\s[0]\i[111]"
+}
+
+destroy
+{
+	"\s[21]..."
+}
+
+eightbitfoods
+{
+	"\s[34]"
+	"\s[34]\i[101]"
+	"\s[34]\i[102]"
+	"\s[34]\i[103]"
+	"\s[34]\i[104]"
+	"\s[34]\i[105]"
+	"\s[34]\i[106]"
+	"\s[34]\i[107]"
+	"\s[34]\i[108]"
+	"\s[34]\i[109]"
+	"\s[34]\i[110]"
+}
+
+eightbitfoods2
+{
+	"\s[34]"
+	"\s[34]\i[103]"
+	"\s[34]\i[104]"
+	"\s[34]\i[105]"
+	"\s[34]\i[106]"
+}
+
+usersfolder
+{
+	"Recycle Bin"
+	"Document folder"
+	"work folder"
+	"user folder"
+}
+
+vb
+{
+	"\_v[wav\voice_gaster_1.wav]"
+	"\_v[wav\voice_gaster_2.wav]"
+	"\_v[wav\voice_gaster_3.wav]"
+	"\_v[wav\voice_gaster_4.wav]"
+	"\_v[wav\voice_gaster_5.wav]"
+	"\_v[wav\voice_gaster_6.wav]"
+	"\_v[wav\voice_gaster_7.wav]"
+}
+
+p
+{
+	"\f[name,Papyrus UT,Papyrus UT.ttf]\f[height,16]"
+}
+
+s
+{
+	"\f[name,Comic Sans UT,Comic Sans UT.ttf]\f[height,16]"
+}
+
+d
+{
+	"\f[name,default]\f[height,default]"
+}
+
+y
+{
+	"\f[color,255,255,0]"
+}
+
+w
+{
+	"\f[color,default]"
+}
+
+//Now, this next envelope is unique. This list has TWO values, separated by a comma. You can see the first is the Korean word, and the second is the definition of the word.
+//You can set up double envelopes like this too by following this format! However, it does require a bit of fancier coding in aitalk to get it to work right.
+
+lessonkor
+{
+	"사과(sa-gua),apple"
+	"노동(no-dong),labor"
+	"손가락(son-ga-rak),finger"
+	"마르크스(ma-r-k-s),Marx"
+	"자본주의(ja-bon-ju-yi),capitalism"
+}
+
+//You can also format your envelopes like this as one line separated by semicolons, but personally I think the spaced lists above look nicer. It's up to you however you want to set them up.
+
+blanklistparagraph
+{
+	"List paragraph 1"; "List paragraph 2"; "List paragraph 3"; "List paragraph 4"; "List paragraph 5";
+}
+
+
+ //**** Don't touch this ***************************************************************
+ 
+ On_\person
+{
+ 	person
+}

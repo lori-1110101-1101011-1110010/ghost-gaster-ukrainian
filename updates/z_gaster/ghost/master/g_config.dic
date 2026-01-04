@@ -1,0 +1,636 @@
+//---------------------------Config and Resets-------------------------- 
+//Just easier to shuffle these into a separate file for my own reference, then I don't have to keep scrolling up and down to the list of reset variables all the time.
+//I should probably split off the ask menu and the item one into separate files too at some point... eh, no pressing need right now.
+//config menu getting TOO CROWDED, gonna move some features somewhere else.
+
+
+//------------------------------TalkConfig---------------------------
+
+//This menu allows the user to change their name and other information, as well as put in their birthday and change how often the ghost speaks.
+
+TalkConfig
+{
+	"\0\b[2]\_q" 
+	--
+	if bdaytold == 1 //still not sure if he'll care about your birthday
+	{
+		"* (Твій день народження %(birthdayprint). \n(\![*]\q[Чи ні?,TEACHBDAY])\n\n"
+	}
+	--
+	if nametold == 1
+	{
+		"* (Твоє ім'я %(username).)\n(\![*]\q[Чи ні?,TEACHNAME])\n\n"
+	}
+	--
+	"* (Чи вважаєш скелетів трохи мильними?"
+	--
+	if fuzzyskel == 1 || fuzzyskel == 0
+	{
+		" Ти так %(fuzzopinion)."
+	}
+	--
+	")\n(\![*]\q[Так,fuzzon] \![*]\q[Ні,fuzzoff])\n\n"
+	--
+	"* (Хочеш, щоб Ґастер прокоментував те, що ти робиш за комп'ютером?"
+	--
+	if PeekingOkay == 1 || PeekingOkay == 0
+	{
+		" Він зараз %(peekopinion)."
+	}
+	--
+	")\n(\![*]\q[Так,OnPeekCheck] \![*]\q[Ні,peekoff])\n\n"
+	--
+	if togethered == 1 && destroyed != 1
+	{
+		"* (Ґастер з братами%(togethersetting)з'явилятимуться разом.) (\![*]\q[Змінити?,familysetting])\n\n"
+	}
+	--
+	"Частота розмов: %(talktime) \n(\![*]\q[Змінити,talkinter]?)\n"
+	--
+		{
+		"\n\n[half]Видалення: %(deleteshitai) \n(Перемкнути на \![*]\q[увімкнене,deleteon] чи \![*]\q[вимкнуте,deleteoff]?)\n"
+		}
+	--
+	"\n\n[half]Щогодинні сповіщення: %(hournotif) \n(\![*]\q[Змінити,hournotice]?)\n"
+	--
+	"\n\n[half]Перевірка наближення до меж екрану: %(screennotif) \n(\![*]\q[Змінити,screennotice]?)\n"
+	--
+	if postbros > 1 && destroyed != 1
+	{
+	"\n\![*]\q[Перемкнути на братів,gastermeta]"	
+	}
+	--
+	"\n\n\![*](\q[Повернутися,BACKTOMENU])\e"
+}
+
+hournotif
+{
+	if talkoclock != 0
+	{
+		hournotifsetting = "Увімкнено"
+		talkoclock = 1
+		
+		"%(hournotifsetting)"
+	}
+	else
+	{
+		hournotifsetting = "Вимкнено"
+		talkoclock = 0
+		
+		"%(hournotifsetting)"
+	}
+}
+
+Select.hournotice
+{
+	"\_q* (Це зміниться, не залежно від того, чи скаже Ґастер\nгодину.)\n\n\![*]\q[Сказати,yestohour]\n\![*]\q[Не казати,notohour]\n\n\![*]\q[Не зважати,TalkConfig]\e"
+}
+
+Select.yestohour
+{
+	hournotifsetting = "Увімкнено"
+	talkoclock = 1
+	TalkConfig
+}
+
+Select.notohour
+{
+	hournotifsetting = "Вимкнено"
+	talkoclock = 0
+	TalkConfig
+}
+
+
+screennotif
+{
+	if screenboundary != 0
+	{
+		screennotifsetting = "Увімкнена"
+		screenboundary = 1
+		
+		"%(screennotifsetting)"
+	}
+	else
+	{
+		screennotifsetting = "Вимкнена"
+		screenboundary = 0
+		
+		"%(screennotifsetting)"
+	}
+}
+
+Select.screennotice
+{
+	"\_q* (Це вплине на те, чи перевірятиме Ґастер наскільки близько він до краю екрана.)\n\n\![*]\q[Перевіряти,yestoscreen]\n\![*]\q[Не перевіряти,notoscreen]\n\n\![*]\q[Не зважати,TalkConfig]\e"
+}
+
+Select.yestoscreen
+{
+	screennotifsetting = "Увімкнути"
+	screenboundary = 1
+	TalkConfig
+}
+
+Select.notoscreen
+{
+	screennotifsetting = "Вимкнути"
+	screenboundary = 0
+	TalkConfig
+}
+
+
+//Brother flipping
+Select.gastermeta
+{
+	if skelefamily == 1
+	{
+		"\0\_q* (Брати вже тут... хочеш відправити їх назад?)\n\n\![*]\q[Відправити,familysetting]\n\![*]\q[Нічого,TalkConfig]\e"
+	}
+	else
+	{
+		"\0\_q* (Ти копаєшся в коді і знаходиш перемикач, щоб миттєво замінити Ґастера на братів.)\n\n\![*]\q[Замінити на братів,GasterFlip]\n\![*]\q[Не робити цього,TalkConfig]\e"
+	}
+}
+
+Select.GasterFlip
+{
+	if Pastel == "on"
+	{
+		"\0\s[58]* (Чомусь не спрацювало...)\e"
+	}
+	else
+	{
+		solobro = 1
+	sansissleeping = 0
+	googlied = 0
+	CHAIN.IDName = ""
+	lastTalk = ""
+	wherearemyclones = 0
+	
+	"\0\s[-1]\c\1\s[200]* (Ти скористались перемикачем.)\e"
+	}	
+}
+
+//Fuzzing
+Select.fuzzon
+{
+	fuzzopinion = "вважаєш"
+	fuzzyskel = 1
+	TalkConfig
+}
+
+Select.fuzzoff
+{
+	fuzzopinion = "не вважаєш"
+	fuzzyskel = 0
+	TalkConfig
+}
+
+//Peeking
+OnPeekCheck
+{
+	"* (УВАГА! Ця функція працює коректно лише на Windows. Якщо спробуєте її увімкнути на MacOC чи Linux можуть виникнути баги. Увімкнути?)\n\n\![*]\q[Так,peekconfirm]   \![*]\q[Ні,configmenu]\e"	
+}	
+
+Select.peekconfirm
+{	peekopinion = "коментує"
+	PeekingOkay = 1
+	TalkConfig
+}
+
+Select.peekoff
+{
+	peekopinion = "не коментує"
+	PeekingOkay = 0
+	TalkConfig
+}
+
+//Family setting
+Select.familysetting
+{
+	if Pastel == "on"
+	{
+		"\0\s[58]* (Схоже, чомусь не працює...)\e"
+	}
+	else
+	{
+		if skelefamily == 1
+		{
+			"\1\s[-1]"
+			skelefamily = 0
+			togethersetting = " не "
+			CHAIN.IDName = ""
+			lastTalk = ""
+		}
+		else
+		{
+			"\0\s[0]\1%(broidles)"
+			skelefamily = 1
+			togethersetting = " "
+			CHAIN.IDName = ""
+			lastTalk = ""
+			googlied = 0
+			wherearemyclones = 0
+		}
+	}
+}
+
+
+
+
+
+//---------------------------Reset menu-------------------
+OnReset
+	{
+		if Pastel == "on"
+		{
+			"* (Певне, не варто його зараз скидати.)\e"
+		}
+		else
+		{
+		"\_q* (Бажаєш скинути Ґастера до його першого\nзапуску? Це зітре весь прогрес... можливо.)\w5\n\n/
+		\![*]\q[Так,yesreset]\n/	
+		\![*]\q[Ні,BACKTOMENU]\e"
+		}
+	}
+
+Select.yesreset
+{
+	resetcount += 1
+	--
+	if destroyed == 1 
+	{
+		negativereset = 1
+		positiveact = 0
+		negativeact = 20
+		Stufftoreset
+		
+		"\1\s[-1]\0\s[4]* (Готово.)\e"
+	}
+	elseif trashhater == 1
+	{
+		negativereset = 1
+		positiveact = 0
+		negativeact = 10
+		Stufftoreset
+		
+		"\1\s[-1]\0\s[4]* (Готово.)\e"
+	}
+	elseif trashlover == 1
+	{
+		positivereset = 1
+		positiveact = 15
+		negativeact = 0
+		Stufftoreset
+		
+		"\1\s[-1]\0\s[4]* (Готово.)\e"
+	}
+	elseif gasterpets + positiveact > 45
+	{
+		positivereset = 1
+		positiveact = 10
+		negativeact = 0
+		Stufftoreset
+		
+		"\1\s[-1]\0\s[4]* (Готово.)\e"
+	}
+	else
+	{
+		positiveact = 0
+		negativeact = 0
+		Stufftoreset
+		
+		"\1\s[-1]\0\s[4]* (Готово.)\e"
+	}
+}
+
+Stufftoreset
+{
+	gasterpunch = 0
+	gasterpets = 0
+	trashhater = 0
+	trashlover = 0
+	betrayed = 0
+	destroyed = 0
+	petanswer = 0
+	nametold = 0
+	bdaytold = 0
+	soulpestering = 0
+	seenthesoul = 0
+	soulgroper = 0
+	soulapologize = 0
+	punchapologized = 0
+	gottoriel = 0
+	gotasgore = 0
+	gotalphys = 0
+	gaveacoffee = 0
+	gaveacig = 0
+	gaveatreat = 0
+	gaveascarf = 0
+	gotascarf = 0
+	cubeSOLVED = 0
+	gaveamug = 0
+	gotumbrella = 0
+	askedaboutasgore = 0
+	askedabouttoriel = 0
+	askedaboutalphys = 0
+	askedaboutbrothers = 0
+	sangasong = 0
+	seenthebros = 0
+	phonedropped = 0
+	brosonphone = 0
+	ScarfClear
+	googlied = 0
+	heardadream = 0
+	itchritmas = 0
+	nitpicked = 0
+	gloater = 0
+	solobro = 0
+	wherearemyclones = 0
+	broreacted = 0
+	postbros = 0
+	brotherpet = 0
+	scolded = 0
+	TALKABOUTYOURKIDS = 0
+	sansissleeping = 0
+	sansslept = 0
+	lastTalk = ""
+	fuzzyskel = 2
+	CHAIN.IDName = ""
+	helpedwithiccups = 0
+	hiccuped = 0
+	triedtokiss = 0
+	REALLYwantacig = 0
+	cumuhour = 0
+	asker = 0
+	giver = 0
+	helper = 0
+	famil = 0
+	fuzzedsans = 0
+	fuzzedpapyrus = 0
+	scoldedforkissing = 0
+	kissedthebabies = 0
+	brokiss = 0
+	sleeping = 0
+	sitting = 0
+	blanketed = 0
+	sawasixbones = 0
+	Sixbones = "off"
+	skelefamily = 0
+	IntCheck
+	togethered = 0
+	Pastel = "off"
+	hournotifsetting = "ON"
+	talkoclock = 1
+	brolearnedahiccup = 0
+	talkedaboutkiss = 0
+	sangtothebros = 0
+	PeekingOkay = 2
+	seentemmie = 0
+	icantbelieveyoupunchedtemmiewhywouldyoudothat = 0
+	petstuck = 0
+	screenboundary = 1
+	//username = "NULL" //okay i added this in because i noticed it wasn't resetting when i was doing reset checks to see the menu and i realize that i did this on purpose so i'd still be able to access the menu options while the name option was not available in the settings menu, so leave this alone. when you tell gaster your name it doesn't say anything about any previous name you put in and i've never gotten any reports about it, so it's probably fine.
+}
+
+
+//--------Stat Checking-----------
+
+Select.statcheck
+{
+	CheckinStats
+}
+
+CheckinStats
+{
+	"\_q* (Ти погладили Ґастера %(gasterpets) разів.)\n"
+	--
+	if petstuck > 0
+	{
+		"* (Ну... ти НАМАГАЛИСЯ погладити його %(petstuck) разів.)\n"
+	}
+	--
+	if punchapologized == 1 && gasterpunch == 0
+	{
+		"* (Ти лиш один раз вдарив Ґастера... проте він тобі пробачив.)\n"
+	}
+	else
+	{
+		"* (Ти вдарили Ґастера %(gasterpunch) разів.)\n"
+	}
+	--
+	"* (У Ґастера було %(resetcount) скидання.)\n\n"
+	--
+	if trashlover == 1
+	{
+		"* (Схоже, він думає, що подобається тобі.)\n\n"
+	}
+	--
+	if trashhater == 1
+	{
+		"* (Схоже, він думає, що ти ненавидиш його.)\n\n"
+	}
+	--
+	if destroyed == 1
+	{
+		"* (...Насправді, він знає, що ти знаєш.)\n\n"
+	}
+	--
+	"\![*](\q[Повернутись,BACKTOMENU]) \_l[0,140]Версія 4-1-24\_l[230,140]LV: %(gasterpunch).%(negativeact)\e"
+}
+
+
+//Integer Check
+//Hopefully this'll help keep key stats from randomly becoming strings for no reason...
+
+IntCheck
+{	
+	gasterpets = TOINT(gasterpets)
+	gasterpunch = TOINT(gasterpunch)
+	positiveact = TOINT(positiveact)
+	negativeact = TOINT(negativeact)
+}
+
+//--Familiarity--
+//Locked into a certain level of pets/closeness until you meet certain parameters. Should make it more challenging to get to higher relationship levels.
+//All the ask flags tripped - shows interest in his life
+//Items given - Most items require a baseline level of positive interaction/pets with him before he'll accept them. If he has all of them it shows you've spent enough time with him to get him to take them.
+//Cigarettes are always accepted, but you can only give him five an hour. Two hours with just cigarettes should be enough to cross the item threshold.
+//Asking about his work is always a positive. I'm not sure how many people know about that though.
+
+ACalculatedLook
+{
+	if askedabouttoriel == 1 && askedaboutasgore == 1 && askedaboutalphys == 1 && askedaboutbrothers == 1
+	{
+		asker = 1
+	}
+	--
+	if gottoriel == 1 || gotasgore == 1 || gotumbrella == 1 || gotalphys == 1 || gaveascarf >= 1 
+	{
+		giver = 1
+	}
+	--
+	if cubeSOLVED >= 1 || gaveacoffee >= 1 || helpedwithhiccups == 1 || gaveacig >= 1 || gaveamug >= 1
+	{
+		helper = 1
+	}
+	--
+	if asker + giver + helper == 0
+	{
+		famil = 0
+	}
+	elseif asker + giver + helper >= 2
+	{
+		famil = 1
+	}
+	else
+	{}
+}
+
+
+
+
+//saving
+SaveConfig
+{
+	"\_q* (Зробити резервну копію прогресу, чи завантажити наявну?)\n/
+	\![*](\q[Так,OnBackupMenu]) \![*](\q[Ні,BACKTOMENU])\n\n/
+	* (Обнулити прогрес?)\n/
+	\![*](\q[Обнулити,OnReset]) \![*](\q[Не обнуляти,BACKTOMENU])\e"
+}
+
+
+/*
+Select.OnBackup
+{
+	"\_q* (Зробити резервну компію прогресу до цього моменту? Якщо все пройде успішно, ти побачиш 1, а як ні - то 0.)\w5\n\n\![*]\q[Так,BackItUp]\n\![*]\q[Ні,configmenu]\e"
+}
+
+Select.BackItUp
+{
+	MKDIR ("backup")
+	FCOPY ("aya5_variable.cfg","\backup")
+	
+	"* (Готово.)\e"
+}
+*/
+
+	
+//Back-ups
+//Okay, Change figured out a WAY better way to do this than I did, and thankfully give me permission to borrow it for Gaster, haha. I'm really going to have to dig in and comment every line of it... I want to understand how it works in case it comes in handy later.
+
+
+OnBackupMenu
+{
+	"\b[2]\_q* (Ти ознайомитись з тим, як робити резервну копію. Коли вкажеш шлях, то можна буде там зберігати резервні копії, або заванжувати їх звідти.)\n\n/
+	Наразі шлях - \n/
+	%(backupPath)\n\n/
+	\![*]\q[Змінити шлях,OnBackupPath]\n/
+    \![*]\q[Зберегти шлях,OnBackupSave]\n/
+	\![*]\q[Завантажити файл,OnBackupLoad]\n/
+	\n\n\![*]\q[Повернутися,BACKTOMENU]\e"
+}
+
+//the actual saving process
+
+OnBackupSave
+{
+	//SAVEVAR saves the variable file, the () after designate the path, or possibly rename the file properly as aya5/yaya config? every time i put a value in there it seems to crash though.
+	SAVEVAR()
+	
+	//setting an empty temporary buffer named _text
+	_text = ""
+	
+	//setting the default path to the variable.cfg file as _path
+	_path = "/yaya_variable.cfg"
+	
+	//IARRAY creates an empty array, puts it in _copy
+	_copy = IARRAY
+	
+	//FOPEN opens a file, it uses the location designated in _path, and it's reading it with "r", this is stored in _open
+	_open = FOPEN( _path , "r" )
+	
+	//FREAD reads a file that's been opened, it uses the same designation as _path, puts it in _fline
+	_fline = FREAD( _path )
+	
+		//while not at end of file
+		//the end of the file is designated with -1, so therefore when fline doesn't equal -1, it's not at the end of the file
+	while _fline != -1
+	{
+		//copy the file
+		//i haven't seen a ,= operator before... i'm not sure what it means. but fline, the info being read from the file, is being stored in the empty array of copy
+		_copy ,= _fline
+		//fline continues to be read from the file
+		_fline = FREAD( _path )
+	}
+
+	//FCLOSE closes the file
+	FCLOSE( _path )
+
+	//_open is changed to a new file, the one designated in backupPath, and this time it's going to write into it with "w"
+	_open = FOPEN( backupPath , "w")
+	
+	//for each entry in the copy array, it stores the value in _line
+	foreach _copy ; _line
+	{
+		//FWRITE writes info into the file, first value is the file in question backupPath, and then the next value is the string being written into the file, in this case what's been stored in _line
+		FWRITE( backupPath , _line)
+	}
+	
+	//closing the backupfile
+	FCLOSE( backupPath )
+	
+	
+	//this is checking to see what was actually done. argv is a value stated... in backupload, it puts "load" into that value. so it can tell that you loaded a file and displays the right message. i think.
+	if _argv[0] == "load";
+		"\c\0* (Завантажено резервну копію.)/
+		\x%(OnBackupMenu)"
+	//otherwise if it's close, then it does nothing... close i guess might be if you close the window without choosing a path or something?
+	elseif _argv[0] == "close"; ""
+	//without the defined value, it defaults to you saving the file and displays the right text.
+	else;
+		"\0* (Збережено резервну копію.)/
+		\x%(OnBackupMenu)"
+}
+
+//when you decide to load a backup
+OnBackupLoad
+{
+	//sets the path to the current cfg file
+	_path = "/yaya_variable.cfg"
+	//deletes the file
+	FDEL(_path)
+	//closes the file
+	FCLOSE(_path)
+	
+	//uses FMOVE to move the backup file from wherever it's stored to the current root directory. 
+	FMOVE(backupPath , "/")
+	//RESTOREVAR loads the backup file again as the variable set. 
+	//oh DURR, RESTOREVAR is a yaya only thing. doy. that's why it wasn't working in aya.
+	RESTOREVAR()
+	--
+	//sets the value for the above function so it returns the right text. it's defining an argument... i think that's what it's called... does this actually run onbackupsave again completely, or does it just skip to the dialogue...?
+	
+	OnBackupSave("load")
+}
+
+//so \C clears the balloon... then it raises a function...
+//open, dialogue, save opens a window for saving a file. the title of the box will be Save your progress, the id of the file identifies the event id, which is used in OnSystemDialog to see what it is. the filter tag means it opens cfg files, with the extension cfg.
+//this doesn't ACTUALLY save a file though, it just sets the path for the file to be saved.
+OnBackupPath
+{
+	"\0\s[0]\_q* (Коли ти натискаєш сюди, тобі покаже шлях до резервної копії(або створить його, якщо його немає ще). Якщо файл названий якось інакше ніж yaya_variable.cfg, то резервна копія може завантажитись некоректно. Якщо це стара резервна копія з назвою aya5_variable.cfg, переіменуй її на yaya_variable.cfg і можеш завантажувати.)\x\c\![open,dialog,save,--id=variablefile,--title=Save your progress,--name=yaya_variable.cfg,--filter=Config file(cfg)|*.cfg,--ext=cfg]\e"
+}
+
+//okay THIS should use the id from above to actually put the path info in the right variable
+//ffffFFFFF i can't believe i got stuck on this just because i spelled dialog wrong it's DIALOG not DIALOGUE
+OnSystemDialog
+{
+	case reference1
+		{
+		  when "variablefile"
+		  {
+			  backupPath = reference2
+		  }
+		}
+}

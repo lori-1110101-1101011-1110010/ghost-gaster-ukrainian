@@ -1,0 +1,1343 @@
+//---------------------------Communication--------------------------
+//Okay, on further experimentation, this file DOES have to do with ghosts communicating with each other or the user.
+//Ponapalt said that the teach box is deprecated, can be safely ignored.
+
+//If you call this via a menu option, you can trigger the inter-ghost dialogue at will. You could also potentially call it randomly in aitalk by using raise for a random bit of dialogue, preferably one only called when other ghosts are out.
+
+
+
+OnCommunicate
+ {
+	if reference0 == "user" || reference0 == "User"
+ 	{
+ 		//ReplyToUser
+	}
+ 	else
+	{
+		ReplyToGhost
+ 	}
+}
+
+//Gaster opening a conversation - should be in one of his menus
+
+OnStartTalking
+{
+	if ghostexcount > 0
+	{
+		if destroyed == 1
+		{
+			res_reference0 = ""
+			
+			"\0\s[21]* (Наче він може щось корисне сказати.)\e"
+		}
+		elseif wherearemyclones == 1
+		{
+			res_reference0 = ""
+			
+			"\0\s[52]* (Він надто розсіяний, щоб з кимось розмовляти...)\e"
+		}
+		elseif skelefamily == 1
+			{
+			res_reference0 = ""
+			
+			"\0\s[0]\i[96]\i[68]Я нічого не казатиму, поки вони тут. \w5Взагалі нічого.\w8\1\s[251]%(p)ЩО НЕ КАЗАТИМЕШ? \w8ЩОСЬ СТАЛОСЯ?\w8\0\s[57]\i[91]\n\nНічого про що варто турбуватися. \w6Тому помовч.\w8\1\s[251]%(s)\n\n\i[73]\i[100]кому ти нічого не казатимеш?\w8\0\s[57]\i[91]\i[62]\n\nЯ сказав помовчати. \w8\s[31]\i[51]\i[63]\i[32]Людино, я не робитиму цього.\w8\1\s[251]%(p)\i[103]\i[56]\n\nЩО НЕ РОБИТИМЕШ?\w8\0\s[57]\i[91]\i[2]\n\nЩо я тільки-що сказав?\n\n"
+			}
+		elseif Pastel == "on"
+			{
+				_num = RAND(ghostexcount)
+				_randghost = "%(ghostexlist[_num])"
+				
+				case _randghost
+				{
+					when "Temmie"
+					{
+					TalktoEVILTemmie
+					}
+					others
+					{
+					res_reference0 = ""
+				
+					"\s[58]* (...Тобі не по собі, коли він розмовляє з іншими.)\e"
+					}
+				}
+				
+			}
+		else
+		{
+		AlreadyResponded = 1 //setting a flag
+		
+		JapaneseCheck
+			
+		_num = RAND(ghostexcount)
+		_randghost = "%(ghostexlist[_num])"
+		--
+		//Checks for the Sakura name
+		case _randghost
+			{
+			when "Hunter and Smoker Beta"
+			{
+				res_reference0 = "Hunter and Smoker Beta" //setting the res reference flag so the ghost is targeted and will respond
+						
+				"Humans. :|\w8\e"
+			}
+			
+			when "Radic"
+			{
+				res_reference0 = "Radic"
+						
+				"Another human. :|"
+			}
+			when "Temmie"
+			{
+				res_reference0 = "Temmie"
+				
+				if googlied == 1
+				{
+					googlied = 0
+					"\0\s[0]* (Іграшкові очі відпадають перш ніж ти їй щось сказали... \w5ооов.)\n\n"
+				}
+				--
+				//When he first sees her
+				if seentemmie != 1
+					{
+						seentemmie = 1
+						
+						//negative route
+						if gasterpunch >= 1
+						{
+							"\0\s[36]Ох... \w8ні-ні... \w8\s[31]\i[62]\i[21]\i[11]прошу, не треба. \w8Не вплутуй її. \w7Вона нічого тобі не зробила. \w7Вона ж тебе навіть не знає.\w8\e temmiefirstneg1"
+						}
+						//neutral route
+						else
+						{
+							"\0\s[0]\i[83]\i[93]\i[58]\i[61]Ов... \w8Що ж, це відповідає на питання, чи були тут ще якісь монстри.\w8\e temmiefirstpos1"
+						}
+					}
+				//after he's seen her once
+				else
+				{
+					if gasterpunch >= 1
+						{
+						"\0\s[57]\i[95]\i[77]\i[65]\i[5]\i[31]Теммі, прошу, будь обережною. \w6Тобі потрібно забиратися звідси якнайшвидше. \w6Тут небезпечно.\w8\e temmiescared1-1"
+						
+						"\0\s[57]\i[94]\i[77]\i[31]Теммі... \noпостарайся не злити людину, добре?\w8\e temmiescared2-1"
+						
+						"\0\s[100]\i[53]\i[106]\i[40]Сподіваюсь, до тебе людина ставитиметься краще ніж до мене.\w8\e temmiescared3-1"
+						
+						"\0\s[57]\i[95]...\w8(зітх)\w8\e temmiescared4-1"
+						
+						"\0\s[57]\i[94]...Як би трагічно не було, що вони і тебе притягнули... \w6\0\s[100]\i[53]\i[106]\i[39]але є щось втішнє бачити знайомого тут.\w8\e temmiescared5-1"
+						
+						if icantbelieveyoupunchedtemmiewhywouldyoudothat != 1
+							{
+							"\0\s[57]\i[95]\i[77]\i[5]Людина... \w8завдали тобі шкоди?\w8\e temmiescared6-1"
+							}
+						
+						if icantbelieveyoupunchedtemmiewhywouldyoudothat == 1
+							{
+							"\e whyupunchtemmie1-1"
+							}
+						}
+					else
+					{
+						"\0\s[5]\i[100]\i[37]\i[6]Як ти, Теммі?\w8\e temmiegeneral1-1"
+						
+						"\0\s[0]\i[93]\i[67]\i[80]Для тебе це все оак само дивно?\w8\e temmiegeneral2-1"
+						
+						"\0\s[57]\i[90]\i[5]Як там справи у селищі?\w8\e temmiegeneral3-1"
+						
+						{
+						"\0\s[57]\i[90]\i[5]Я недавно дещо знайов, що тебе може зацікавити...\w5 "
+						--
+						"дивну червону кулю, яка пульсує, випромінюючи дивне червоне світло"
+						"тризуб, не з одним, а з трьома містичними зубцями"
+						"магічних посох невідомого походження"
+						--
+						". \w6\s[0]\i[80]\i[91]Надзвичайно захоплює, але для мене немає жодної користі. \w5Може, у тебе вийде знайти гідне застосування.\w8\e temmiegeneral4-1"
+						}
+						
+						"\e temmiegeneral5-1"
+						
+						"\0\s[9]\i[53]\i[105]\i[39]Умх... \w6Зараз би запалити.\w8\e temmiegeneral6-1"
+						
+						"\0\s[0]\i[81]\i[91]\i[739Пам'ятаєш, як теюе сюди затягнули?\w8\e temmiegeneral7-1"
+						
+						"\e temmiegeneral8-1"
+						
+						"\e temmiegeneral9-1"
+						
+						"\e temmiegeneral10-1"
+						
+						"\e temmiegeneral11-1"
+						
+						"\e temmiegeneral12-1"
+						
+						"\e temmiegeneral13-1"
+						
+						"\e temmiegeneral14-1"
+						
+						"\e temmiegeneral15-1"
+						
+						if icantbelieveyoupunchedtemmiewhywouldyoudothat != 1
+						{
+							"\0\s[57]\i[90]\i[5]Теммі, як людина до тебе ставиться?\w8\e temmiepunchcheck-0"
+						}
+						
+						if negativeact >= 3
+						{
+							"\0\s[0]\i[68]\i[80]\i[90]Людина трохи може дратувати, як вважаєш?\w8\e temmieannoyed"
+						}
+						
+						if positiveact >= 20 || gasterpets >= 25
+						{
+							"\0\s[0]\i[68]\i[80]\i[92]Я не знаю, що робити з людиною. \w6Вони бува веде себе дивно.\w8\e temmiepositive1-1"
+						}
+						
+						if trashlover == 1
+						{
+							"\0\s[57]\i[93]\i[5]Чи ставились людина до тебе... \w5дивно? \w5Незвично... \w5скажімо так, ніжно та люблячи?\w8\e temmielovetrash1-1"
+							
+							"\0\s[100]\i[105]\i[39]Людина не зізнавались тобі... \w5у дивних почуттях?\w8\e temmielovetrash2-1"
+							
+							"\0\s[100]\i[104]\i[53]\i[39]...Ти знаєш, що я казав про людину...\w8\e temmielovetrash3-1"
+						}
+					}
+				}
+			}
+			others //him greeting all other ghosts
+			{
+				//if res_reference isn't defined, the other ghost won't respond. it must equal something. checkname makes sure he uses the right name for whoever it is.
+				
+				res_reference0 = _randghost
+				
+				if googlied == 1
+				{
+					"%(googly)Привіт, %(res_reference0).\w8\e teeheegooglied"
+				}
+				else
+				{
+					"\0\s[0]Привіт, %(res_reference0).\w8\e"
+				}
+			}
+			}
+		}
+	}
+	else //If no ghosts are open.
+	{
+		"* (Тут немає нікого.)\e"
+	}
+	}
+
+
+//Okay, I think I figured it out. For ReplytoGhost, Reference0 in this case for Gaster is the sakura name of the ghost that's targeting him. So when Hunter says hello, her name is reference0 (technically they don't have a sakura name so it's just their ghost name, but normally it's the sakura name). Then he'll reply. I can further refine it by using Reference1 to find specifically what she's saying to him. By setting res_reference to their name when he replies, they can then reply to what he says in their own commu file.
+//The problem is getting the replies and the conversation initialization to both function...
+
+
+//Split them apart like the x template, this part is now only for REPLIES to other ghosts talking to him. REPLIES. REPLIES!! ARE YOU LISTENING, SELF? REPLIES!!
+//can split off bigger pools of dialogue into their own functions, not really necessary for ghosts he won't have much to say to
+
+ReplyToGhost
+{
+	
+	ConvoTag = SPLIT(reference1,"\e")[1] //Everything after the \e, which will be the invisible tags that track the conversation
+	
+	
+	case reference0
+	{
+		when "Hunter and Smoker"
+		{
+			"%(TalktoHS)"
+		}
+		
+		when "Radic"
+		{
+			"%(TalktoRadic)"
+		}
+		when "Temmie"
+		{
+			if Pastel == "on"
+			{
+				ReplytoEVILTemmie
+			}
+			else
+			{
+				"%(TalktoTemmie)"
+				
+			}	
+		}
+		others //REPLYING to a random ghost talking to him
+		{
+			if AlreadyResponded == 0 //if he did NOT start the conversation. he rebounds this back to them
+			{
+				if destroyed == 1
+				{
+					res_reference0 = ""
+					
+					"\0\s[21]* (Він просто тремтить...)\e"
+				}
+				elseif wherearemyclones == 1
+				{
+					res_reference0 = ""
+					
+					"\0\s[52]* (Він не слухає...)\e"
+				}
+				elseif skelefamily == 1
+				{
+					res_reference0 = ""
+					
+					"\1\s[251]\i[103]\i[56]\i[50]\0\s[57]\i[3]\i[61]\i[91]* (Він клацнув пальцями і брати звернули зразу ж на нього увагу... \w6вони не почули, що казав привид.)\e"
+				}
+				elseif solobro == 1
+				{
+					res_reference0 = ""
+					
+					"\1\s[200]\i[58]\i[51]* (Вони трохи розгублені... \w6схоже, вони не розуміють, як розмовляти з іншими привидами.)\e"
+				}
+				elseif Pastel == "on"
+				{
+					AlreadyResponded = 1 //this is in case the other ghost doesn't have a break in the dialogue loops themselves
+					res_reference0 = reference0
+					
+					"\0\s[58]Так, привіт, мій друже.\w8\e"
+				}
+				elseif sleeping == 1
+				{
+					AlreadyResponded = 1
+					res_reference0 = ""
+					
+					if sitting == 1
+					{
+						if blanketed == 1
+						{
+							"\0\s[56]* (Він міцно спить...)\w8\e"
+						}
+						else
+						{
+							"\0\s[55]* (Він міцно спить...)\w8\e"
+						}
+					}
+					else
+					{
+					"\0\s[40]* (Він міцно спить...)\w8\e"	
+					}
+				}
+				else
+				{
+					AlreadyResponded = 1
+					res_reference0 = reference0
+					
+					if googlied == 1
+					{
+						"%(googly)* (Він виглядає настороженим... \w6мабуть.)\w8\e"
+					}
+					else
+					{
+						"\0\s[0]\i[93]\i[68]* (Він виглядає насторожено...)\w8\e"	
+					}
+				}
+			}
+			else //if he DID start the conversation, for when they rebound his rebound. double rebound.
+			{
+				AlreadyResponded = 0
+				if Pastel == "on"
+				{
+					res_reference0 = ""
+					
+					"\0\s[58]* (Схоже, він поринув у світ своїх мрій.)\e"
+				}
+				elseif sleeping == 1
+				{
+					res_reference0 = ""
+					
+					"\0\s[40]* (Він міцно спить...)\w8\e"
+				}
+				else
+				{
+					res_reference0 = ""
+				
+					foreach Syllabary ; Character
+					{
+						if Character _in_ reference1
+						{
+							"\0\s[0]\i[84]\i[67]\i[91]\i[55]* (Він розчаровується від вигляну їхніх шрифтів.)\e"
+							"\0\s[0]\i[84]\i[67]\i[91]\i[55]* (Він з цікавістю вдивляється в їхні слова.)\e"
+							"\0\s[0]\i[84]\i[67]\i[91]\i[55]* (Він з такою цікавістю розглядає, як виглядають їхні слова, що навіть не звертає уваги на зміст...)\e"
+							break
+						}
+					}
+					--
+					if googlied == 1
+					{
+						"%(googly)Ммгмм .\e"
+					}
+					else
+					{
+						"%(idles)* (Йому нудно.)\e"
+					}
+				}
+				
+			}
+		}
+	}
+}
+
+JapaneseCheck
+{
+	//defining an empty array. remember that the end result must always come FIRST. so you can't write 1+3 = 4, it has to be 4 = 1+3
+	Syllabary = IARRAY
+	
+	Syllabary = "あ,い,う,え,お,か,き,く,け,こ,さ,し,す,せ,そ,た,ち,つ,て,と,な,に,ぬ,ね,の,は,ひ,ふ,へ,ほ,ま,み,む,め,も,や,ゆ,よ,ら,り,る,れ,ろ,わ,ゐ,ゑ,を,ん,ア,イ,ウ,エ,オ,カ,キ,ク,ケ,コ,サ,シ,ス,セ,ソ,タ,チ,ツ,テ,ト,ナ,ニ,ヌ,ネ,ノ,ハ,ヒ,フ,ヘ,ホ,マ,ミ,ム,メ,モ,ヤ,ユ,ヨ,ラ,リ,ル,レ,ロ,ワ,ヰ,ヱ,ヲ"
+}
+
+//ugh this is really broken right now, do it later when i actually write dialogue between them
+TalktoHS
+{
+	"Мені байдуже, що ти там думаєш."
+	"Мені не цікаво."
+	"Мені все одно."
+	"Привіт, Гатере."
+	
+	if "dummy" _in_ reference1
+	{
+		res_reference0 = "Hunter and Smoker Beta"
+		
+		"* (Він ігнорує їх.)"
+	}
+}
+
+TalktoRadic
+{
+	"Хмм."
+}
+
+TalktoTemmie
+{
+	res_reference = "Temmie"
+	
+	//First time seeing her - positive
+	if "temmiefirstpos2" _in_ reference1
+	{
+		"\0\s[57]\i[90]Так, знаю. Проте, трохи втішно, що і ти тут... \w6хоч як би мені не зотілось, щоб вони не втягували тебе в це... \w6\0\s[0]\i[80]\i[93]щоб це не було.\w8\e temmiefirstpos3"
+	}
+	//first time seeing her - negative
+	elseif "temmiefirstneg2" _in_ reference1
+	{
+		"\0\s[31]\i[62]\i[21]\i[11]Прошу... не чіпай її. \w5Вона не заслуговує на таке. \w6Знаю, що я...\w8\n\n\s[9]\i[53]\i[104]\i[39]* (Він запнувся на секунду.)\w8\n\nВона не заслуговує на таке.\w8\e temmiefirstneg3"
+	}
+	elseif "temmiefirstneg4" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[57]\i[95]\i[77]\i[31](Він виглядає дуже стурбованим...)\e"
+	}
+	
+	//general convos
+	elseif "temmiegeneral1-2" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[0]\i[68]\i[75]\i[91]Радий це чути.\e"
+	}
+	
+	elseif "temmiegeneral2-2" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[0]\i[80]\i[91]Ні, гадаю, що все ж ні.\e"
+	}
+	
+	elseif "temmiegeneral3-2" _in_ reference1
+	{
+		"\0\s[57]\i[90]\i[5]Як там Боб?\w8\e temmiegeneral3-3"
+	}
+	
+	elseif "temmiegeneral4-2" _in_ reference1
+	{
+		"\0\s[57]I'll come by the village once the human releases us.\w8\e temmiegeneral4-3"
+	}
+	elseif "temmiegeneral4-4" _in_ reference1
+	{
+		"\0\s[57]\i[78]Принесу пізніше.\w8\e temmiegeneral4-5"
+	}
+	
+	elseif "temmiegeneral5-2" _in_ reference1
+	{
+		"\0\s[0]\i[80]\i[93]\i[68]Це точно не моя ідея.\w8\e temmiegeneral5-3"
+	}
+	elseif "temmiegeneral5-4" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[0]\i[80]\i[92]\i[68]...\e"
+	}
+	
+	elseif "temmiegeneral6-2" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[100]\i[105]\i[53]\i[39]* (...Схоже, він хоче утриматись.)\e"
+	}
+	
+	elseif "temmiegeneral7-2" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[0]\i[77]\i[2]\i[61]Ага, як я і думав...\e"
+	}
+	
+	elseif "temmiegeneral8-2" _in_ reference1
+	{
+		"\0\s[0]\i[91]Так?\w8\w8\e temmiegeneral8-3"
+	}
+	elseif "temmiegeneral8-4" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[0]\i[75]Ммгмм.\e"
+	}
+	
+	elseif "temmiegeneral9-2" _in_ reference1
+	{
+		"\0\s[0]\i[91]\i[81]Ага, привіт.\w8\e temmiegeneral9-3"
+	}
+	elseif "temmiegeneral9-4" _in_ reference1
+	{
+		"\0\s[0]\i[68]\i[80]...\w5хой.\w8\e temmiegeneral9-5"
+	}
+	
+	elseif "temmiegeneral10-2" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[0]\i[75]\i[68]* (Він задумливо кивнув.)\e"
+	}
+	
+	elseif "temmiegeneral11-2" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[57]\i[90]* (Він спостерігає, як вона вібрує перезбуджено.)\e"
+	}
+	
+	elseif "temmiegeneral12-2" _in_ reference1
+	{
+		"\0\s[57]\i[62]Я не можу таке робити тут.\w8\e temmiegeneral12-3"
+	}
+	elseif "temmiegeneral12-4" _in_ reference1
+	{
+		"\0\s[0]\i[80]\i[93]\i[68]Не знаю чому, проте тут я не можу взаємодіяти з речами в повній мірі.\w8\e temmiegeneral12-5"
+	}
+	
+	elseif "temmiegeneral13-2" _in_ reference1
+	{
+		"\0\s[57]\i[62]Тобі цього не треба.\w8\e temmiegeneral13-3"
+	}
+	elseif "temmiegeneral13-4" _in_ reference1
+	{
+		"\0\s[57]\i[2]Він тобі не потрібен. \w6Ти ж і так маєш светер.\w8\e temmiegeneral13-5"
+	}
+	
+	//if temmie is hungry
+	elseif "temmiegeneral14-2" _in_ reference1
+	{
+		if temmiebeggedforflakes != 1
+		{
+			temmiebeggedforflakes = 1
+			
+			"\0\s[7]\i[6]\i[105]Людино, може маєш їй дати щось поїсти? \w5Трохи жорстоко утримувати її тут та морити голодом.\w8\e temmiegeneral14-3"
+		}
+		else
+		{
+			"\s[100]\i[39]\i[104]* (Схоже, він налаштований на конфлікт... \w6\s[9]\i[40]і невдоволено на тебе дивиться.)\w8\w8\n\n\s[5]\i[6]\i[70]\i[88]\i[100]\i[37]Що ж... \w6схоже, людині не цікаво надати це...\w8\e temmiegeneral14-feed1-1"
+			
+			"\s[9]\i[51]\i[106]\i[40]* Він кивнув на неї...\w8\e temmiegeneral14-feed2-1"
+		}
+	}
+	elseif "temmiegeneral14-feed1-2" _in_ reference1
+	{
+		"\0\s[57]\i[5]\i[76]...Ось.\w8\e temmiegeneral14-feed1-3"
+	}
+	elseif "temmiegeneral14-feed1-4" _in_ reference1
+	{
+		"\0\s[100]\i[39]\i[51]Лиш для того, щоб ти могла щось поїсти.\w8\e  temmiegeneral14-feed1-5"
+	}
+	elseif "temmiegeneral14-feed1-6" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[9]\i[51]\i[40](Він не пересікається з тобою поглядом...)\e"
+	}
+	elseif "temmiegeneral14-feed2-2" _in_ reference1
+	{
+		"\s[57]\i[76]\i[62]...Гаразд, гаразд.\w8 \s[57]\i[5]\i[31]Ось.\w8\e temmiegeneral14-feed2-3"
+	}
+	elseif "temmiegeneral14-feed2-4" _in_ reference1
+	{
+		"\s[57]\i[62]\i[78]Вони для пластівців.\w8\e temmiegeneral14-feed2-5"
+	}
+	elseif "temmiegeneral14-feed2-6" _in_ reference1
+	{
+		"\s[57]\i[5]* Він бере одненьку... \w8\s[5]\i[63]\i[37]\i[88]потім передає їй.\w8\n\nБери, прошу.\w8\e temmiegeneral14-feed2-7"
+	}
+	elseif "temmiegeneral14-feed2-8" _in_ reference1
+	{
+		"\s[57]\i[65]\i[78]Так, ось.\w8\e temmiegeneral14-feed2-9"
+	}
+	elseif "temmiegeneral14-feed2--10" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\s[0]\i[68]\i[75]...\e"
+	}
+	
+	//if temmie isn't hungry
+	elseif "temmiegeneral14-alt1" _in_ reference1
+	{
+		"\s[0]\i[68]\i[80]Теммі, ну звісно я поїв. \w8Не треба про це допитувати...\w8\e temmiegeneral14-alt2"
+	}
+	elseif "temmiegeneral14-alt3" _in_ reference1
+	{
+		"\s[0]\i[68]\i[75]Ні, дякую.\w8\e temmiegeneral14-alt4"
+	}
+	elseif "temmiegeneral14-alt5" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\s[6]\i[68]Мабуть, пізніше.\e"
+	}
+	
+	elseif "temmiegeneral15-2" _in_ reference1
+	{
+		"\0\s[57]Теммі, я не сплю.\w8\e temmiegeneral15-3"
+	}
+	
+	elseif "temmiepositive1-2" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[100]\i[39]...Не сказав би, що люди 《милі》. \w5Проте... \w5Гадаю, вони б могли ставитись до мене гірше.\e"
+	}
+	
+	elseif "temmielovetrash1-2" _in_ reference1
+	{
+		"\0\s[7]\i[6]\i[103]Люди, краще гладь її, а не мене. \w5Вона цьому буде рада більше.\w8\e temmielovetrash1-3"
+	}
+	
+	elseif "temmielovetrash2-2" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[57]\i[33]\i[90]Так, правда.\e"
+	}
+	
+	elseif "temmielovetrash3-2" _in_ reference1
+	{
+		"\0\s[100]\i[53]\i[39]...Не хочеться цього визватися, але... \w6вони ласкавіші ніж я гадав. \w5Певне, вони якийсь вийняток.\w8\e temmielovetrash3-3"
+	}
+	
+	elseif "temmiescared1-2" _in_ reference1
+	{
+		"\0\s[100]\i[104]\i[40]...\w8\e temmiescared1-3"
+	}
+	
+	elseif "temmiescared2-2" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[57]\i[95]\i[77]\i[65]\i[5]\i[31]Знаю, проте... \w5обережніше, добре?\w8\e"
+	}
+	
+	elseif "temmiescared3-2" _in_ reference1
+	{
+		"\0\s[100]\i[106]\i[40]Це... \w5усе нормально, Теммі.\w8\e temmiescared3-3"
+	}
+	
+	elseif "temmiescared4-2" _in_ reference1
+	{
+		"\0\s[100]\i[106]\i[40]...Мені це легше прийняти, тому що знаю, заслужив. \w5Але ти... Просто не розумію.\w8\e temmiescared4-3"
+	}
+	elseif "temmiescared4-4" _in_ reference1
+	{
+		"\0\s[9]\i[53]\i[107]\i[39]Сподіваюсь, ти тут не з тих ж причин, що і я.\w8\e temmiescared4-5"
+	}
+	elseif "temmiescared4-6" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[100]\i[106]\i[40]...Слухай, краще тобі не знати.\w8\e"
+	}
+	
+	elseif "temmiescared5-2" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[57]\i[33]\i[95]* (Він усміхнувся їй.)\w8\e"
+	}
+	
+	elseif "temmiepunchcheck-y-1" _in_ reference1
+	{
+		betrayed = 1
+		trashlover = 0
+		positiveact = 0
+		negativeact = 20
+		icantbelieveyoupunchedtemmiewhywouldyoudothat = 1
+		
+		"\0\s[0]\i[96]\i[76]\i[2]\i[61]* (...Він виглядає роздюченим.)\w8\e temmiepunchcheck-y-2"
+	}
+	elseif "temmiepunchcheck-y-3" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[0]\i[96]\i[68]Зрозуміло.\e"
+	}
+	elseif "temmiepunchcheck-n" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[57]\i[33]\i[94]Приємно чути.\e"
+	}
+	
+	elseif "temmiescared6-y1-1" _in_ reference1
+	{
+		icantbelieveyoupunchedtemmiewhywouldyoudothat = 1
+		
+		"\0\s[57]\i[95]\i[62]\i[31]\i[77]...(Здається, що він дуже стурбований та засмечений.)\w8\e temmiescared6-y1-2"
+	}
+	elseif "temmiescared6-y1-3" _in_ reference1
+	{
+		"\0\s[100]\i[106]\i[40]...Так, знаю...\w8\e temmiescared6-y1-4"
+	}
+	elseif "temmiescared6-y1-5" _in_ reference1
+	{
+		"\0\s[100]\i[106]\i[40]\i[53]...\w8\e temmiescared6-y1-6"
+	}
+	elseif "temmiescared6-y1-7" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[100]\i[106]\i[40]\i[53]...\e"
+	}
+	elseif "temmiescared6-n" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[0]\i[77]\i[2]\i[61]\i[95]* (...Схоже, йому полегшало.)\e"
+	}
+	
+	elseif "whyupunchtemmie1-2" _in_ reference1
+	{
+		"\0\s[0]\i[90]\i[68]Люди так роблять.\w8\e whyupunchtemmie1-3"
+	}
+	
+	elseif "whyupunchtemmie1-4" _in_ reference1
+	{
+		res_reference = ""
+		
+		"\0\s[0]\i[96]\i[68]Дійсно, безглуздо і жорстоко.\w8\n\n* (Він кинув на тебе погляд.)\e"
+	}
+	
+	/*
+	
+	First greeting
+	set firstgreeting flag for temmie
+	check for firstgreeting flag after that point
+	set a flag so he won't ask about other monsters after he's seen temmie
+	he should not be able to talk to her or possibly anyone if the brothers are out, although he should have checks in his responses above for if someone talks to him. he'll shush them and tell them to be quiet.
+	/after you talk to her, maybe add an option to ask him about her in his menus
+	
+	/neutral or positive - in his normal dialogue he should just glance at her every now and then like he wants to see what she's up to
+	
+	/negative - in his idle dialogue he should look concerned about her
+	
+	
+	/general convos - negative path shouldn't get these
+	
+
+	T: uuu? is skeltng alseep?
+	/could check if he's asleep or not here
+	G: I'm quite awake, Temmie.
+	T: o!! js check.
+	/slep
+	G: Zzz...
+	T: gud rest... for gast...
+
+	
+	negative relationship - only if you've been smacking him around. could have one for if you've hit him and he's not afraid yet.
+	
+	if you hit temmie, you monster, you awful person. gaster will remember you doing this, it might actually knock you out of a positive relationship and damage your relationship with him severely. ugh i'll have to do a thorough scan of various ways that'd affect his dialogue.
+	G: How has the human been treating you, Temmie?
+	T: Human punched Temmie.
+	G: ... (He looks angry.)
+	T: It was liek... OWSH! x_x
+	G: I see.
+	
+	/if you haven't hit Temmie
+	G: How has the human been treating you, Temmie?
+	T: awawawaw! humn is MUCH CUTE!1 sdo gud!! temmie dose help to human, and human says o!! temmie!! u are such a help!! and such a cute. and Temmie says yaya! im TEMMIE!!!
+	G: That's good to hear.
+	
+	
+	
+	/if the brothers are out, set res-reference to 0 and have him say he's not going to talk while they're present.
+	
+	/the brothers might be able to talk to her on their own though... hmm... although then i'd have to add a check above for if the brothers are there and gaster isn't. eh, it should be a fairly simple check... hopefully...
+	/but then wouldn't they ask gaster about her later...? ugh, this is spiraling out of control rapidly. i should just get gaster done first and then expand it later. one step at a time.
+	
+	P: HELLO STRANGE MONSTER!! 
+	
+	*/
+	
+}
+
+TalktoEVILTemmie : nonoverlap
+{
+	res_reference0 = "Temmie"
+
+	"\s[58]\i[60]\i[2]Ох, це ж моя люба подруга, Теммі?\w8\e,0,rarrgh"
+	
+	"\s[58]\i[3]\i[61]Теммі, як ти?\w8\e,0,humanblood"
+	
+	"\s[58]\i[61]\i[2]Про що думаєш, Теммі?\w8\e,0,crusheveryone"
+	
+	"\s[58]Сподіваюсь, ти не втнеш нічого поганого.\w8\e,0,mischief"
+	
+	"\s[58]Теммі? Це ти на мене дивишся?\w8\e,0,urbad"
+	
+	"\s[58]...?\w8\e,0,hungrily"
+	
+	"\s[58]\i[3]\i[61]Теммі, не варто.\w8\e,0,chewbones"
+	
+	"\s[58]Хм?\w8\e,0,urugly"
+	
+	"\s[58]Хмм?\w8\e,0,friends"
+	
+	"\s[58]\i[3]\i[61]Було б краще, якби у твоїх повсякденних заняттях було б поменше насилля.\w8\e,0,violence"
+	
+	"\s[58]Не дивись так на мене.\w8\e,0,hateu"
+	
+	"\s[58]\i[3]\i[61]Мій друже людино, може ти зможеш на неї якось вплинути? \w4Бо мої спроби здебільшого безрезультатні...\w8\e,0,influence"
+	
+	"\s[58]\i[3]\i[60]Ти замислились над тим, що я казав раніше?\w8\e,0,whatisevil"
+	
+	"\s[58]\i[3]\i[61]Пам'ятаєш, як я дав тобі пластівці Теммі? \w4Правда смачні?\w8\e,0,gaveflakes"
+	
+	"\s[58]\i[2]\i[61]Якщо я знову захочу тобі щось продати, обіцяєш не кусати мене за обличчя?\w8\e,0,biteyourface"
+	
+	"\s[58]\i[3]\i[61]Теммі, я бачив, як ти торкалась жо Ехо Квітів. \w4Ти була такою ніжною з ними! \w4Це дало мені надію.\w8\e,0,biteaflower"
+	
+	"\s[58]Теммі, як давно ти тут?\w8\e,0,howlong"
+	
+	"\s[58]\i[3]\i[61]У тебе таке скойовджене волосся. Не думала попросити, щоб хтось їх розчесав? \w4Якщо попросити, то є ймовірсть отримати це безкоштовно. \w4Не обов'язково красти.\w8\e,0,wildhairs"
+	
+	"\s[58]\i[2]\i[60]Ох, ти ж не збираєшся дряпати людський комп'ютер?\w8\e,0,scratch"
+	
+	"\w1\e,0,favoritecolor"
+	
+	"\s[58]Теммі, хочеш, щоб тебе погладили?\w8\e,0,doyouwantpets"
+	
+	"\s[58]\i[3]\i[61]Ти загрозливо зиркаєш на мене, Теммі...\w8\e,0,youshouldwearred"
+	
+	"\w1\e,0,gaslighting"
+	
+	"\w8\s[58]\i[2]\i[60]Ти ж насправді \f[italic,true]не любиш\f[italic,false] кров, чи не так...? \w4Монстри ж навіть не кровоточать.\e,0,lovedust"
+	
+	"\s[58]\i[2]\i[61]Ти сьогодні чудово виглядаєш, Теммі.\e,0,stealglasses"
+	
+	"\s[58]\i[2]\i[61]Твої пазурі сьогодні виглядають такими гострими, подруго.\e,0,sharpclaws"
+	
+	"\w1\e,0,shellscaling"
+	
+	"\s[58]\i[2]\i[61]Теммі, ти як?\e,0,grammar"
+}
+
+
+ReplytoEVILTemmie
+{
+	res_reference0 = "Temmie"
+	
+	if ",rarrgh" _in_ ConvoTag
+	{
+	//Temmie: \0\s[61ґррРААҐР РАААР!! \w4темі ГОЛОДНА!!!
+		if ",1," _in_ ConvoTag
+		{
+		res_reference0 = "Temmie"
+
+		"\s[58]Ах, яка приємна несподіванка, тебе тут бачити!\w8\e,2"
+		}
+		//Temmie: \0\s[1]\i[101]\i[21]\i[4]tmmi... \w4KILL U
+		elseif ",3," _in_ ConvoTag
+		{
+		res_reference0 = ""
+
+		"\s[58]Ах, як приємно у твоїй компанії.\w8\e,4"
+		}
+		--
+	",rarrgh"
+	}
+	
+	elseif ",humanblood" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]\i[3]HUNGR. \w4wan BLOD.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Ох, на жаль, нічим не зможу помогти...\w8\e,2"
+		}
+		//Temmie: \w8\0\s[3]dos humn have BLOd.
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[2]\i[60]Можливо, проте не певен, що варто на них нападати...\w8\e,4"
+		}
+		//Temmie: \w8\0\s[4]temmy does what SHE WANTS!!!
+		--
+		",humanblood"
+	}
+	
+	elseif ",crusheveryone" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]bein EVIL.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Ох, а це обов'язково?\w8\e,2"
+		}
+		//Temmie: \w8\0\s[5]tem will CRHS EVRYON IN teh way of makn MUNS!!
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[2]\i[61]Зауваж, у цьому світі є не лише гроші...\w8\e,4"
+		}
+		//Temmie: \w8\0\s[1]\i[21]\i[4]das NOT TRU.
+		--
+		",crusheveryone"
+	}
+		
+	elseif ",mischief" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]\i[2]gon. \w4kil u.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[3]\i[61]Не думаю, що ти можеш це зробити. Принаймні, тут.\w8\e,2"
+		}
+		//Temmie: \w8\0\s[4]not FAIR!! temmie will SLASH humn to DEAHT!!!
+		--
+		",mischief"
+	}
+	
+	elseif ",urbad" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[1]\i[4]gib me ur mony.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[2]\i[60]Подружко, у мене їх нема.\w8\e,2"
+		}
+		//Temmie: \w8\0\s[0]\![set,scaling,-100,100]u... \w9u r. \w4bad.
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Ох... \w4не треба так. Я ж з усіх сил стараюсь.\w8\e,4"
+		}
+		//Temmie: \w8\0\s[0]\i[2]\![set,scaling,100,100]i HATE U.
+		--
+		",urbad"
+	}
+	
+	elseif ",chewbones" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]gon chew MUNS out of ur BONS.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[60]\i[2]Теммі, в кістках грошей нема...\w8\e,2"
+		}
+		//Temmie: \w8\0\s[1]\i[21]then u... \w5r WORTHLS!!
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Нам варто обсудити пріорітети...\w8\e,4"
+		}
+		//Temmie: \w8\0\s[4]UR NOT MY MOM
+		--
+		",chewbones"
+	}
+	
+	elseif ",urugly" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[1]\i[21]u... \w4r ugly. \w4ugly skel.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = ""
+
+			"\w8\s[58]\i[2]\i[61]Не обов'язково.\e,2"
+		}
+		--
+		",urugly"
+	}
+	
+	elseif ",friends" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]i'm gon get all my FRENS and \0\s[0]\i[2]we're gonna GET U
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[3]\i[61]Ов, сподіваюсь, що ні... Я ще не відійшов від минулого разу.\w8\e,2"
+		}
+		//Temmie: \w8\0\s[5]aftr i UNKILL them! cuz i KILLD THEM ALL!! \w5\0\s[0]\![set,scaling,-100,100]but... \w4\![set,scaling,100,100]then when they alive temmiy will kill them AGAN! \w4becz temmi is EVIL!!!
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = ""
+
+			"\s[58]\i[2]\i[60](зітх)\w8\e,4"
+		}
+		--
+		",friends"
+	}
+	
+	elseif ",violence" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[1]\i[21]ugly skel tast gud. \w4hav lots of muns for steal. \w4wil ALWYS evil u!! ALSWYS!!
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[2]\i[60]НЕ завжди ж... \w4якби ж ти лиш спробувала...\w8\e,2"
+		}
+		//Temmie: \w8\0\s[5]GIB ME UR MONY
+		--
+		",violence"
+	}
+	
+	elseif ",hateu" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[1]\i[21]i hate u. \w4and i hate th humn 2.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[2]\i[60]Яке ж сильне слово - ненавиджу... \w4справді, може побалакаєш з ними? \w4Проявиш трохи співчуття? \w4Розуміння? \w4Не думаю, що ми такі вже й різні...\w8\e,2"
+		}
+		//Temmie: \w8\0\s[4]hateU U so MUSH. SHUT Up!!!
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58](зітх)\w8\e,4"
+		}
+		//Temmie: \w8\0\s[0]no tiem for talkk only 4 EVIL!!
+		--
+		",hateu"
+	}
+	
+	elseif ",whatisevil" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]\i[1]evil is EBIL, \w5thas all ther is!!
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Не лиш це існує. \w4Я знаю, у житті є щось більше, окрім зла.\w8\e,2"
+		}
+		//Temmie: \w8\0\s[1]\i[21]ur DUM. only EVIL.
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Я відмовляюсь вірити в подібне.\w8\e,4"
+		}
+		//Temmie: \w8\0\s[4]DUM!!!1
+		--
+		",whatisevil"
+	}
+	
+	elseif ",gaveflakes" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]ya
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[2]\i[61]Ти ж не хочеш, щоб я повторював?\w8\e,2"
+		}
+		//Temmie: \w8\0\s[0]\i[1]y
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[2]\i[60]Приємно ж, правда? \w4NЯкби ж, ти могла щось подарували \f[italic,true]мені\f[italic,false], то теж відчула б-\w8\e,4"
+		}
+		//Temmie: \w8\0\s[4]JAUDGAUGDYGSAHGJHKHKJKJADASGAGSG
+		--
+		",gaveflakes"
+	}
+
+	elseif ",biteaflower" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]i wus just tuchin it so i knew how hard 2 BITE IT. so i could KIL L IT. \w4im EVIL!!
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Не думаю, що це правда. \w4Усе ж, я вірю, що в глубині душі в тобі є також щось хороше.\w8\e,2"
+		}
+		//Temmie: \w8\0\s[0]\i[2]*bites u bites u bites u bites u*
+		--
+		",biteaflower"
+	}
+	
+	elseif ",howlong" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[13]long enuf to get thirst... \w4\0\s[0]\i[2]thrst for BLOD!!
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[2]\i[60]Ти часто згадуєш про кров, але ж монстри не мають її... то чию кров ти п'єш?\w8\e,2"
+		}
+		//Temmie: \w8\0\s[9]evl tem drhinks EVIL BLOD!! \w4THAS HOW IT WORKS!!
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[2]\i[60]Але де-\w8\e,4"
+		}
+		//Temmie: \w8\0\s[1]\i[21]\i[4]SHUT AUUP!!1
+		--
+		",howlong"
+	}
+	
+	elseif ",favoritecolor" _in_ ConvoTag
+	{
+		//Temmie: \0\s[0]wat iz... yur favrit colr.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[3]\i[61]Хм... \w4Я б сказав, що жовтий, проте кожен колір має свій шарм.\w8\e,2"
+		}
+		//Temmie: \w8\0\s[1]i leik... \w4red.  \w4but./ \0\s[1]\i[1]das a lie, bcaz temmi hate ALL colr.
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Ох, це не може бути правдою...\w8\e,4"
+		}
+		//Temmie: \w8\0\s[13]no... \w4ur rite. \w4tem do like da reds.\n\n \w8\0\s[1]\i[1]But is secrt, u udnerstan?
+		elseif ",5," _in_ ConvoTag
+		{
+			res_reference0 = ""
+
+			"\s[58]\i[2]\i[60]Звісно, подружко.\w8\e,6"
+		}
+		--
+		",favoritecolor"
+	}
+	
+	elseif ",doyouwantpets" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]\i[1]No. \w4Temmie HATE getn pats.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[3]\i[61]Звісно, подружко, я розумію і поважаю твої кордони.\w8\e,2"
+		}
+		//Temmie: \w8\0\s[3]...tho mb a litol one ish fine.
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Ох, звісно!\w8\e,4"
+		}
+		//Temmie: \w8\0\s[0]\i[1]jus kidin. \w4i wil bite u.
+		elseif ",5," _in_ ConvoTag
+		{
+			res_reference0 = ""
+
+			"\s[58]\i[60]\i[2](Зітх)\w8\e,6"
+		}
+		--
+		",doyouwantpets"
+	}
+	
+	elseif ",youshouldwearred" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[3]Tem tink... \w4\0\s[1]yu shuld wer moar red. \w4is gud colr fr u.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Подоужко, на даль, у мене немає червоної одежі. \w3\s[58]\i[2]\i[60]Однак, я радо щось таке одягну, якщо подаруєш... \w2Зрештою, друзі часто роблять подарунки одне одному.\w8\e,2"
+		}
+		//Temmie: \w8\0\s[1]\i[1]Tem wil considr.\n\n \w8\0\s[5]jus kitdng. All da red belong to TEM!!!!
+		--
+		",youshouldwearred"
+	}
+	
+	elseif ",gaslighting" _in_ ConvoTag
+	{
+		//Temmie: \0\s[0]Tem wuld eet ur bonez. \w4if tem wer a dog, but tem is NOT dog. \w4bc dog... \0\s[1]far less frocius than a temmie.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Ну, але ти все ж спробуй...\w8\e,2"
+		}
+		//Temmie: \w8\0\s[0]\i[1]Tem would NEFR do such a fing!!!! u made it up.
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = ""
+
+			"\s[58]\i[2]\i[60](зітх)\w8\e,4"
+		}
+		--
+		",gaslighting"
+	}
+	
+	elseif ",lovedust" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]ur rite... \w4\0\s[5]Temmi luv DUST!!!
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = ""
+
+			"\w8\s[58]...Може краще знову почнеш розповідати про кров?\e,2"
+		}
+		--
+		",lovedust"
+	}
+	
+	elseif ",stealglasses" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]yiss./.. \w4but. \w4\0\s[1]tem tink tem wulkd look efen nicer... \w4\0\s[1]\i[21]\wif glases.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Ну, я можу дати тобі окуляри, якщо вони тобі потрібні... \w4\s[58]\i[3]\i[61]Тільки мої не кради. Без них я погано бачу.\w8\e,2"
+		}
+		//Temmie: \w8\0\s[0]wuld steelin urs be evil???
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[2]\i[60]Ну... \w4Це будо б дуже недоброзичливо, тож, мабуть, проте, не думаю, що ти-\w8\e,4"
+		}
+		//Temmie: \w8\0\s[9]muahahahahahaaha. \w4tem gun steel SO many spekticals....
+		elseif ",5," _in_ ConvoTag
+		{
+			res_reference0 = ""
+
+			"\s[58](Зітх) Принаймні, її словниковий запаз збагачується...\w8\e,6"
+		}
+		--
+		",stealglasses"
+	}
+	
+	elseif ",sharpclaws" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]yissss.... \w5\s[5]temmie work VER HARD to keep dem as sharp as can be!!!
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = ""
+
+			"\w8\s[58]\i[2]\i[60]Ну... Усе, що робить мене щасливим. \w4Дужн важливо попіклуватися про себе.\e,2"
+		}
+		--
+		",sharpclaws"
+	}
+
+	elseif ",shellscaling" _in_ ConvoTag
+	{
+		//Temmie: \0\s[1]\i[21]hey u. %(username). u shuld... \w4rite clik da temmi, den use shell scalin 2 maek temmi BIGER. \w4\0\s[0]then can esily mak tem biggr den skul boi
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = ""
+
+			"\s[58]\i[60]\i[2]Прошу, не треба...\e,2"
+		}
+		--
+		",shellscaling"
+	}
+	
+	elseif ",grammar" _in_ ConvoTag
+	{
+		//Temmie: \w8\0\s[0]Temmie... \w4iz being a evil tem.
+		if ",1," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]\i[3]\i[61]Хм, ну, коли ми формуємо ступінь якості, то використовуємо префікс «най-», а не приставку «самий».\w8\e,2"
+		}
+		//Temmie: \w8\0\s[5]Tem kno dis! \w4Temmime doez it on prpos.
+		elseif ",3," _in_ ConvoTag
+		{
+			res_reference0 = "Temmie"
+
+			"\s[58]Справді? \w4Я б дуже хотів більше дізнатися, як працює своя мова. \w4У Теммі дуже спеціфічна вимова, яку я б хотів краще дослідити...\w8\e,4"
+		}
+		//Temmie: \w8\0\s[13]hmmm. \w4mb temmi wuld tels u. \w4if... got mi sum mons.
+		elseif ",5," _in_ ConvoTag
+		{
+			res_reference0 = ""
+
+			"\s[58]\i[2]\i[61]Мені треба над цим подумати.\e,6"
+		}
+		--
+		",grammar"
+	}
+}
+
+//According to ponapalt...
+
+//assigning target ghost name ("sakura.name", not "name" entry) to res_reference0 will work fine.
+//target ghost can receive OnCommunicate event with reference0 = sender ghost sakura.name and reference1 = talk script of sender ghost.
+//reference0 is request header (SSP -> ghost) , res_reference0 is response header (ghost -> SSP).
+//if res_reference0 (response Reference0: header) is not empty, SSP will interpret it as target ghost sakura.name and send OnCommunicate event to target ghost.
+//if res_reference0 is empty, it's normal script (no OnCommuncate event)
+//res_reference0 will reset to empty when each event occurs, so you'll not need to assign empty variable each time. Just assign res_reference0 when needed.
+
+
+//-----------------------------------------------------------------
+//Alright, excellynt tracked down a different way of having ghosts talk to each other, so let's see if I can get any of this to work.
+
+
+//OnOtherGhostTalk
+//Triggers when another ghost speaks as long as the \![set,otherghosttalk,true] has been set to true. You can also set that tag to false, before, or after. False turns it off, before makes him talk before the other ghost does, and after makes him talk after the other ghost does, I think.
+//OnOtherGhostTalk
+//{
+	//Ah, Excellynt broke it down in more detail it looks like.
+	/*reference0: the name of the speaking ghost 
+	reference1: the name of the “kero” of the speaking ghost, if it has one 
+	reference2: the type of talk (still need to figure what exactly this is, but values can be break, communicate, send, owned, remote… a few others I think) 
+	reference3: SHIORI event name from the speaking ghost (OnBoot,OnChoiceSelect etc type event functions) 
+	reference4: the message of the speaking ghost 
+	reference5: information dependent on the the SHIORI event of reference3. It’s usually the name of the user-defined function the speaking ghost just did (aitalk, cheer, knock
+	*/
+	
+	//Without specific parameters, Gaster will respond to every line of dialogue the other ghost says with whatever line you put in here. So you'll want to use the references to try and narrow things down. 
+	//Should ideally be something you can specifically trigger for ease of testing right now... a function you can call in a menu like with the yaya ghost, perhaps.
+	//I'm having trouble getting him to recognize the event ID of the other ghost... he'll do general responses to every bit of dialogue though. I might have to play with this more later. Might have to set a ghost and then set the event.
+	
+	//if reference3 == "OpenSakuraMenu"
+	//{
+	//	"Testing talk.\e"
+	//}
+	//else
+	//{
+	//	"\e"
+	//}
+//}
+//

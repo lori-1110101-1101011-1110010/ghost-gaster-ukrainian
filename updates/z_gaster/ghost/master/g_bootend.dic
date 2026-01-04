@@ -1,0 +1,1048 @@
+﻿//---------------------------Booting and Ending--------------------------
+
+//This .dic file is set aside for booting and ending dialogue, as well as a few other functions.
+
+
+OnFirstBoot
+{
+ 	lastTalk = "" //This is part of how chained conversations work (see aitalk.dic).
+	passmin = 0
+	cumumin = 0
+	passsec = 0 // These two keep track of the time.
+ 	username         = "USER" //This sets a temporary name for the user.
+	stroke           = 0	// Sets being-pet state to zero.
+ 	teachusername    = 0	
+	mikireflag       = 0	
+ 	aitalkinterval = 400 //default talk rate.
+ 	birthdayprint = "????" //A temporary value for the user's birthday.
+	talktime = "що 5 хвилин" //How the value aitalkinterval will display in the config menu.
+	deleteshitai = "Вимкнуте" //Sets whether or not the user can uninstall the ghost to "Вимкнуте". The user can change it later in the config menu (see menu.dic). 
+	nowshell = "normal_head" //You should use the name of your default shell folder here. Technically for Gaster, he only has the one... he doesn't HAVE to use the actual folder name... I can change it when I add new shells in the actual shell changing function...
+	resetcount = 0
+	positiveact = 0
+	negativeact = 0
+	hournotifsetting = "Увімкнути"
+	talkoclock = 1
+	petstuck = 0
+	Stufftoreset
+	
+	if reference0 == 0
+ 	{
+		//Unlike most dialogue, it should start with "\![enter,passivemode]". Passivemode basically ensures that the balloons won't disappear, the choices won't time out, the ghosts won't talk randomly, you can't bring up menus, and makes sure that this dialogue plays through to the end correctly.
+		
+		"\![enter,passivemode]\0\s[4]\w8\w8* (Схоже, це спрацювало...) \w8\n\n\f[name,Wingdings]WHAT THE- \w4WHAT ON EARTH? \w5WHERE AM I? \w8WHAT IS THIS??\w8\w8\x\_v[wav\beep.wav]* (Ви вмикаєте перекладач з Wingdings..)\w8\n\n\s[6]\i[2]\i[61]\i[98]Що це за місце? \w8\s[0]\i[58]\i[22]\i[37]\i[61]\i[89]\i[102]Як я сюди потрапив...?\w8\w8\s[7]\i[58]\i[87]\i[103]\i[61]\w9\w9\w8\s[7] Ох. \w4Людина. \w4Я мав би здогадатися.\x\s[0]\i[93]\i[68]Ну, і коли тобі набридне те... \w4щоб ти тут не робили,дай мені знати.\w5\s[3] У мене є робота,\nдо якої треба повернутися.\x* (...Ти очікував трохи більшого.)\w4\n\n* (Що ти збираєшся з ним робити?)\x* (У посібнику сказано, що ви можете двічі клацнути на його тілі, щоб відкрити його меню, або клацнути правою кнопкою миші, щоб відкрити меню SSP. \w5Також можна двічі клацнути на його обличчя, щоб вдарити, або навести курсор на голову, щоб погладити....)\![leave,passivemode]\e"
+ 	}
+	else
+ 	{
+		//---- You'll see this if you try to run OnFirstBoot using ![raise].
+		//AHA. I did some research, and this dialogue is specifically called if you've uninstalled him at least once and reinstalled him again. This should be fun to mess with.
+ 		{
+		uninstalledhim = 1
+		
+ 		"\![enter,passivemode]\0\s[4]\w8\w8* (Схоже, це спрацювало...) \w8\n\n\f[name,Wingdings]WHAT THE- \w4WHAT ON EARTH? \w5WHERE AM I? \w8WHAT IS THIS??\w8\w8\x\_v[wav\beep.wav]* (Ви вмикаєте перекладач з Wingdings.)\w8\n\n\s[6]\i[2]\i[61]\i[98]Що це за місце? \w8\s[0]\i[58]\i[22]\i[37]\i[61]\i[89]\i[102]Як я сюди потрапив...?\w8\w8\s[7]\i[58]\i[87]\i[103]\i[61]\w9\w9\w8\s[7] Oх. \w4Людина. \w4Я мав би здогадатися.\x\s[0]\i[93]\i[68]Ну, і коли тобі набридне те... \w4що б ти тут не робите, дай мені знати.\w5\s[3] У мене є робота, до якої треба повернутися.\x* (...Якимось чином це було саме те, чого ти очікував.)\x* (У посібнику сказано, що ви можете двічі клацнути на його тілі, щоб відкрити його меню, або клацнути правою кнопкою миші, щоб відкрити меню SSP. \w5Також можна двічі клацнути на його обличчя, щоб вдарити, або навести курсор на голову, щоб погладити...)\w6\n\n* (Але ти вже знаєш це.... \w6чи не так?)\![leave,passivemode]\e"
+		}
+ 	}
+}
+
+
+//--GetTimeSlot
+//This is used for specialized dialogue related to the day.
+
+GetTimeSlot
+{
+	if hour >= 5 && hour <= 8
+	{
+		"earlymorning"
+	}
+	elseif hour >= 9 && hour <= 11
+	{
+		"morning"
+	}
+	elseif hour >= 12 && hour <= 14
+	{
+		"lunch"
+	}
+	elseif hour >= 15 && hour <= 17
+	{
+		"afternoon"
+	}
+	elseif hour >= 18 && hour <= 20
+	{
+		"evening"
+	}
+	elseif hour >= 21 && hour <= 24
+	{
+		"latenight"
+	}
+	else
+	{
+		"midnight"
+	}
+}
+ 
+
+//--GetDaySlot
+
+//Like the above, but to find out what day it is.
+
+GetDaySlot
+{
+	"%(month)місяць %(day)день"
+}
+
+
+//-----------------------Normal Booting----------------------------
+//--OnBoot
+
+//*********************Advanced User Info*******************************
+//If you're defining new values that depend on what you were doing with your ghost (like say, if you've hit them, if they're in a certain mode of some kind) and are generally temporary, remember to put them in OnBoot and set them back to zero or off.
+//***********************************************************************
+
+OnBoot
+ {
+	lastTalk = ""
+	passhour = 0
+	passmin = 0
+	cumumin = 0
+	passsec = 0
+	gaveacoffee = 0
+	gaveacig = 0
+	gaveatreat = 0
+	gaveascarf = 0
+	cubeSOLVED = 0
+	sleeping = 0
+	sitting = 0
+	blanketed = 0
+	googlied = 0
+	hiccuped = 0
+	REALLYwantacig = 0
+	temmiebeggedforflakes = 0
+	
+ 	"\0\s[0]" //neutral pose
+	--
+	dayslot = GetDaySlot
+	timeslot = GetTimeSlot //getting info for the next if checks
+	HallowCheck //to make sure sixbones only appears on halloween
+	FoolCheck //to make sure pastel gaster only appears on april fools
+	IntCheck //keeping certain variables integers
+	
+	if destroyed == 1
+	{
+		"\0\s[21]...\e"
+	}
+	elseif Sixbones == "on"
+	{
+		sansissleeping = 0
+		sawasixbones = 1
+		
+		"\0\s[-1]\1\s[250]* (Ох ні... \w6ох ні, що ти зробив?)\w7\n\n\_s%(s)hnn%(p)N%(s)nn%(p)NNN%(s)n%(p)N%(s)ееееех....\e"
+	}
+	elseif sawasixbones == 1 //his reaction the day after halloween
+	{
+		sawasixbones = 2
+		solobro = 0
+		
+		"\0\s[0]\i[68]\i[80]Ось ми знову тут...\w8\n\n* Ти запитуєш його про братів.\w7\n\n\0\s[0]\i[93]Що? \w5А, з ними все добре. \w5Голодні й свавільні, як завжди. \w5\s[6]\i[68]Це справді не твоя справа...\w8\n\n* Ти розповідаєш, про жахи, які бачили на Гелловін. \w5\s[0]\i[68]\i[93]\i[76]Він здивовано на вас дивиться, поки ти розповідаєш.\w8\n\nЛюдино, ти в нормі? \w5\s[7]\i[105]\i[87]\i[63]Схоже, тобі наснився дивний сон. \w5Піддослідні повністю в порядку... \w5\s[0]\i[68]\i[93]\i[76]ти, певно, заплутались.\w8\n\n* Але ти впевнені, що бачили їх такими... \w5що... \w5ти впевені у цьому...\e"
+	}
+	elseif postbros >= 1 && broreacted == 0 //if closed while the brothers are out
+	{
+		broreacted = 1
+		solobro = 0
+		wherearemyclones = 0
+		
+		if gasterpunch >= 10
+		{
+			postbros = 2
+			
+			"\0\s[100]\i[104]\i[54]\i[40]\i[2]* (Він повернувся... \w5Схоже, він хоче розповісти тобі щось про втечу братів і таке інше... \w5але він цього не робить.)\w5\n\n\0\s[9]\i[3]\i[104]\i[39]* (Він дивиться на тебе насторожено та нервово.)\e"
+		}
+		else
+		{
+			if postbros == 1
+			{
+				postbros = 2
+				
+				"\0\s[0]\i[68]\i[96]* (Він дивиться на тебе роздратовано...)\w7\n\nМені слід питати, чи маєш ти відношення до пропажі двох маленьких скелетів з камери? \w5\s[5]\i[68]\i[101]\i[37]\i[88]Я мав би здогадатися, що твої сили виходять за межі мого розуміння. \w5"
+				--
+				if scolded == 1
+				{
+					"\s[100]\i[103]\i[39]Хоча б передай їм, щоб більше не тікали... \w5хоче, це не матиме значення, якщо ти захочеш забрати їх сюди. \w5"
+				}
+				--
+				"\s[0]\i[66]\i[96]Я впевений, що це не має сенсу, \w5але попрошу так більше не робити.\e"
+			}
+			else
+			{
+				if kissedthebabies == 1 && scoldedforkissing != 1
+				{
+					scoldedforkissing = 1
+					
+					"\0\s[0]\i[68]\i[96]\i[34]* (Він дуже суворо дивиться на тебе.)\w8\n\nНе цілуй моїх... \w5піддослідних. \w5Це дуже недоречно. \w5\s[31]\i[63]\i[21]\i[11]\i[42]Та що з тобою таке? \w5Вони навіть не розуміють цього жесту.\w8\s[9]\i[105]\i[51]\i[41]\n\n* (Він занадто роздратований, щоб думати про щось інше.)\e"
+				}
+				else
+				{
+					"\0\s[0]\i[68]\i[96]* (Він виглядає роздратовано.)\w7\n\nВони повернулися до камери. \w5Знову. \w5Гадаю, все, що я можу зараз зробити, це сподіватися, що тобі набридне грати з ними у свої ігри. \w5\s[100]\i[103]\i[39]Я б дуже хотів, щоб ти не втягував їх... \w5у твої справи.\e"
+				}
+			}
+		}
+		
+	}
+	elseif wherearemyclones == 1
+	{
+		SoloBroIntro
+	}
+	elseif skelefamily == 1
+	{
+		TogetherIntros
+	}
+	elseif dayslot == userbirthday //I still don't know if Gaster will even acknowledge the user's birthday. I'll have to think about it.
+	{
+				"\0\s[0]It's %(bornmonthprint) %(borndayprint).\w8З днем народження, %(username).\e" 
+	}
+	elseif dayslot == "4month 1day"
+	{
+		skelefamily = 0
+		Pastel = "on"
+		
+		"\1\s[-1]\0\s[58]Привіт, моя люба людино. \w4"
+		--
+		if nametold == 1
+		{
+			"%(username), чи не так? \w4"
+		}
+		--
+		"Я завжди радий вас бачити. \w4Сподіваюсь, твій день пройшов добре.\e"
+	}
+	elseif dayslot == "9month 15day" //Like above, this if statement is checking the date.
+	{
+		if gasterpunch > 7 
+		{
+			"%(fearful)...День, коли впала перша людина... \w5я вірю...\e"
+		}
+		else
+		{	
+			"\0\s[0]\i[85]\i[93]\i[55]\i[67]Хммм... \w5сьогодні той день, коли впала перша людина, \w5я вірю...\e"
+		}
+	}
+	elseif dayslot == "11month 25day"
+	{
+		if skelefamily != 1 && postbros > 0 && gasterpunch < 7
+		{
+			skelefamily = 1
+			togethered = 1
+			togethersetting = "will"
+			
+			"\![enter,passivemode]\0\s[43]* (Ох, схоже, цього разу він заснув,... \w5що дивує.)\w5\n\n* (Здається, йому знову наснився кошмар... \w5він бурмоче щоь про піддослідних.)\w6\n\n* (Здається, він дуже переживає за них.)\w6\n\n* (Ти думаєш, чи можеш щось зробити...)\w8\n\n* (\w5.\w5.\w5.\w5Чи це можливо\w5.\w5.\w5.\w5?\w5)\x\1\s[251]\i[2]%(p)ГЕЙ!!!\w8\0\s[36]!!! \w8\w8Що зв- \w5як ти- \w5чому-\w7\n\n\s[52]* (...Він не такий радий їх бачити, як ти гадав.)\w8\1\s[251]\i[103]\i[56]%(p)\n\nЯ НЕ ЗНАВ, ЩО ТИ ТЕЖ СЮДИ ПРИХОДИШ.\w7\n\n\i[100]%(s)чому ти не сказав\w8\n\n\i[101]%(p)ЩО ПОСТІЙНО ТУТ БУВАЄШ?\w8\0\s[48]\n\n* (Помітно, що він намагається опанувати себе.)\w8\n\n\0\s[0]\i[96]\i[68]...Людино. \w5Це... \w5неприйнятно. \w5Ти ж знаєш це, чи не так? \w7(ееех) \w5\s[48]...І ти знаєш, що я нічого не можу з цим вдіяти.\w8\1\s[251]\i[103]\i[60]%(p)\n\nЩО ЦЕ ОЗНАЧАЄ?\w9\0\s[48]\n\n(ееех) \w7\0\s[0]\i[68]\i[75]...Добре. \w5Я просто зроблю все, що зможу. \w5\s[57]\i[3]\i[61]Ви обидва поводитиметесь добре, поки ми тут, зрозуміло?\w8\1\s[251]\i[55]\i[35]\i[100]%(s)\n\ні. \w5Звучить нудно. \w5\i[72]Для чого ми тут, якщо нічого не робимо?\w8\0\s[57]\i[62]\n\nЯ знайду для тебе заняття. \w6Тепер просто помовч і не привертай до себе зайвої уваги.\w8\1\s[251]\i[61]\i[2]\i[55]%(p)\n\nАЛЕ ЧОМУ??\w7\0\s[57]\i[2]\n\nТихо.\w8\1\s[251]\i[61]\i[55]%(p)\n\nAW.\w8\w7%(бродить)\0\n\n* (...Схоже, що вони тут надовго. \w5Що ти збираєшся з ними робити...?)\![leave,passivemode]\e"
+		}
+		else
+		{
+			"%(fearful)* (Він виглядає трохи занепокоєним...)\n\n\w5Нічого... \w5зовсім нічого. \w5Сьогоднішній день не відзначився нічим особливим,... \w5або в тому, що я, можливо, почав сьогодні.\e"
+		}	
+	}
+	elseif dayslot == "12month 25day"
+	{
+		if gasterpunch > 7
+		{
+			"%(fearful)Хмм... \w6сьогодні у Засніжжі... \w6монстри... \w6\n\n* (Він дивиться на тебе, \w6і зупиняється...) \w6\n\n%(наляканий)...Не зважай.... \w6тобі не буде цікаво...\e"
+		}
+		else
+		{
+		itchritmas = 1
+		
+		"\0\s[5]\i[58]\i[100]Хмм... \w6сьогодні у Засніжжі, \w6ми традиційно даруємо подарунки одне одному. \w6\s[0]\i[6]\i[76]Спочатку це почалося як спосіб зробити Gyftrot кращим, \w6оскільки його завжди прикрашали негідники без його згоди... \w6\0\s[5]\i[68]\i[88]\i[100]але зараз з він живе спокійним життям. \w7\s[9]\i[104]\i[2]\i[40]\i[53]Азгор любить з'являтися в цей день в костюмі Миколая... \w6хмм...\e"
+		}
+	}
+	else
+	{
+		"%(normalboottalk)" //If none of the days above match the current date, the ghost instead will go down to the next function, normalboottalk.
+	}
+}
+
+HallowCheck
+{
+	if dayslot != "10month 31day"
+	{
+		Sixbones = "off"
+	}
+}
+
+FoolCheck
+{
+	if dayslot != "4month 1day"
+	{
+		Pastel = "off"
+	}
+}
+
+//--normalboottalk
+
+//OnBoot above checks for the day when you open them, but normalboottalk will vary the dialogue depending on the time and weekday.
+//If you want to use \![raise] to check this dialogue, you need to raise OnBoot and not normalboottalk. \![raise,OnBoot] 
+
+normalboottalk
+{
+	if trashhater == 1
+	{
+		"%(fearful)* (Він не виглядає щасливим від того, що знову тут.)\e"
+		
+		"%(fearful)* (Він не радий знову бути тут.)\e"
+		
+		"%(fearful)* (Він тримає себе в руках.)\e"
+		
+		"%(fearful)* (Він уже весь тремтить.)\e"
+		
+		if gottoriel == 1
+		{
+		"\0\s[30]\i[21]\i[11]\i[31].\w8.\w8.\w8\w8\s[36]!!! \w6\w6\n\n%(fearful)* (Він ховає це, перш ніж ви можете від нього забрати.)\e"
+		}
+		
+		if gotasgore == 1
+		{
+			"\0\s[30]\i[22]\i[33].\w8.\w8.\w8\w8\s[36]!!! \w6\w6\n\n%(fearful)* (Це зникне, перш ніж ви встигнете забрати у нього.)\e"
+		}
+	}
+	elseif RAND(100) < 45 //What this does is choose a random number from 1-100, and then checks if that number is less than 40. If it's less than forty, then these dialogue pieces will occur.
+		{
+		"\0\s[0]\i[68]Ох. А ось і я... \w6знову.\e"
+	
+		"\0\s[0]\i[93]Знову занудьгували, людино?\e"
+	
+		"\0\s[6]Мм... \w5знову сюди повернувся.\e"
+		
+		"\0\s[0]\i[80]\i[90]\i[68]\i[31]* (Він пахне димом...)\w6\n\nТцц, якраз під час мого перекуру. \w6Добре. \w6\0\s[0]\i[57]\i[93]\i[61]Що таке, людино?\e"
+		
+		if gottoriel == 1 && positiveact + gasterpets > 15
+			{
+			"\0\s[28]\i[32]\i[78]Хмм- \w7\w7\s[36]!! \w7\w7\s[9]\i[65]\i[51]\i[105]\n\n* (Він швидко це ховає)\e"
+			}
+		
+		if gotasgore == 1 && positiveact + gasterpets > 15
+			{
+			"\0\s[28]\i[56]\i[32]\i[78]\i[91]Хмм \w5мм- \w6\w6\s[36]Людино!!\w7\w7\s[100]\i[103]\i[39]\i[65]\n\n* (Плюшка зразу ж зникає.)\e"
+			}
+		
+		if gotalphys == 1 && positiveact + gasterpets > 15
+			{
+			"\0\s[28]\i[57]\i[32]\i[77]Цьом-цьом~ \w6поцілунок- \w6\s[36]!! \w7\w7\s[9]\i[65]\i[51]\i[105]\n\n* (Він швидко кладе це назад у свою коробку.)\e"
+			}
+		
+		if gotumbrella == 1
+			{
+			"\0\s[29]* (Схоже, він тебе не помітив.)\e"
+			}
+		if gotascarf > 0
+			{
+			"%(ScarfColor)* (Він носить шарф, який ти йому дав... \w5може він змерз.)\e"
+			}
+		if nametold == 1
+			{
+			"\0\s[5]\i[58]\i[100]Мм. \w8\s[0]\i[91]Привіт, %(username). \w5Знову?\e"
+			"\0\s[0]\i[68]\i[91]Ах. \w5Схоже, %(username), настав час. \w5\s[6]\i[68]Знову.\e"
+			"\0\s[7]\i[56]%(username).\w8\n\n* (Він слабо киває тобі \s[3]перед тим як...)\e"
+			}
+		
+		}
+ 	else
+ 	{
+		//The following if statements check the time of the day as defined above in the GetTimeSlot function.
+		
+		if timeslot == "earlymorning" //The following dialogue will be called if they are booted during the time specified in GetTimeSlot (in this case, the hour being more than/equal to 5 but less than/equal to 8).
+		{
+		if gasterpets + positiveact > 10
+			{
+			"\s[50]Арх... \w5людина, \w5справді...? \w5Я тільки встав... \w5арх, хвильку, я\nперевдягнусь. \w6\s[-1]\w[2000]\n\n\0\s[0]\i[68]\i[90]...Добре. \w5Я знову тут.\e"
+			}
+		
+		"\0\s[0]\i[93]Знову тут. \w6Трохи ранувато, \w5чи не так, людино?\e"
+		
+		"\0\s[6]Хмм. \w5Уже? \w5\s[0]\i[68]\i[93]Рано прокинуся, \w5чи не виспався?\e"
+		
+		"\0\s[0]\i[93]\i[68]Ще зарано для цього, \w6чи не так, людино?\e"
+		}
+		elseif timeslot == "morning"
+		{
+		"\0\s[0]\i[2]\i[61]\i[77]І на початку мого дня також... \w6\n(ееееех). \w6\s[0]Привіт знову, людино.\e"
+		
+		"\0\s[5]Ах. \w5Знову тут. \w5\0\s[0]\i[68]\i[91]Цікаво, чи зійшло сонце там, де ти зараз? \w5Я не бачив його вже так давно.\e"
+		}
+		elseif timeslot == "lunch"
+		{
+		"\0\s[5]\i[57]\i[61]\i[37]Я збирався пообідати, але добре. \w5\s[0]\i[6]\i[70]\i[75]\i[91]\i[31]Гадаю, я можу тебе розважити.\e"
+		
+		"\0\s[0]\i[2]\i[64]\i[93]Я тут надовго? \w5Якраз хотілось перекусити.\e"
+		}
+		elseif timeslot == "afternoon"
+		{
+		"\0\s[5]\i[58]Хмм. \w6Цікаво, чи сідає сонце там, де ти зараз? \w6Мені важко пригадати як це виглядає.\e"
+		}
+		elseif timeslot == "evening"
+		{
+ 		"\0\s[0]\i[2]\i[64]\i[93]Знову...? \w5Я гадав, що люди по ночах сплять.\e"
+		}
+		elseif timeslot == "latenight"
+		{
+ 		"\0\s[6]\i[67]\i[55]Знаєш, \w5у таку годину я зазвичай працюю найкраще... \w5\0\s[0]\i[6]але, схоже, мені доведеться побути тут.\e"
+		
+ 		"\0\s[0]\i[68]\i[93]Чи не запізно ти, людино? \w5Можливо краще тобі лягти спати і не затримувати мене?\e"
+		
+ 		"\0\s[5]\i[58]\i[88]* (Він позіхає.) \w6\n\nТак, \w6я знову тут, \w6як тобі й хотілось. \w6\0\s[0]\i[68]\i[93]А не запізно, \nлюдино...?\e"
+		}
+		else //the last timeslot is midnight.
+		{
+			if gasterpets + positiveact > 10
+			{
+			"\s[50]Арх... \w5людино, \w5справді...? \w5Прямо зараз...? \w5Арх, хвилинку, я перевдягнусь. \w6\s[-1]\w[2000]\n\n\0\s[0]\i[68]\i[90]...Добре. \w5Що хотіли?\e"
+			}
+			
+		"\0\s[0]\i[68]Ах, знову. \w8\s[5]Схоже, ти вирішив не спати. \w5Тепер я тут.\e"
+		
+ 		"\0\s[0]\i[68]\i[93]Напевно, є щось більш конструктивне, чим ти можеш зайнятися о цій порі, ніж гратися зі мною...  \w5може, краще попрацюєш?\e"
+		
+ 		"\0\s[0]\i[68]\i[93]Уже дуже пізно, людино. \w6\n\n\0\s[5]\i[58]\i[88]* (Позіхає, прикриваючись рукою.) \w6\n\nНе те, щоб на мене це впливало.\e"
+		}
+	}
+}
+
+
+//--OnClose
+
+//Like OnBoot, this can be customized for times and days, as you saw above.
+//Although do note, close dialogue ends with \-, which will close the program.
+//End it with \w8 so there's a little bit of a pause for the user before your ghost closes so they can read the last message.
+
+OnClose
+ {
+ timeslot = GetTimeSlot
+ --
+	if destroyed == 1
+	{
+		"\s[21]...\w8\w8"
+	}
+	elseif Sixbones == "on"
+	{
+		"\1\s[250]* (Він стогне і відходить...)\w7\w6"
+		"\1\s[250]* (Вони стогнуть і шарахаються...)\w7\w6"
+	}
+	elseif Pastel == "on"
+	{
+		"\0\s[58]Прощавай, друже людино.\w7\w6"
+		"\0\s[58]Бажаю тобі удачі на решту дня, друже людино.\w7\w6"
+		"\0\s[58]Бувай. \w5Упевнений, ми ще побачимось.\w7\w6"
+	}
+	elseif solobro == 1 //brothers leaving
+	{
+		solobro = 0
+		wherearemyclones = 0
+		
+		if sansissleeping == 1
+		{
+			sansissleeping = 0
+			
+			"\1\s[238]\i[83]%(p)ГАРАЗД! ПОБАЧИМОСЯ ПІЗНІШЕ!!\w8\n\n%(d)\s[-1]* (Він пішов... \w6ти сподіваєшся, що з ними все буде гаразд.)\w8\w8"
+		}
+		else
+		{
+			"\1\s[202]\i[83]%(p) ПА-ПА!\w8\n\n%(d)\s[-1]* (Вони втікають... \w6ти сподіваєшся, що з ними все буде гаразд.)\w8\w8"
+		}
+	}
+	elseif skelefamily == 1
+	{
+		TogetherClose
+	}
+	elseif sleeping == 1
+	{
+		"Zzz....\w8\w8"
+	}
+	elseif wherearemyclones == 1
+	{
+		"\s[51]О, дякувати Богу-\s[-1]\w6\n\n* (Він зразу ж зник...)\w8\w8"
+	}
+	elseif googlied == 1
+	{
+		"%(googly)* (Бувай, \w5ти googly скелет.)\w8\w8"
+	}
+	elseif gasterpunch > 7
+	{
+		"%(fearful)* (Він полегшено зітхає.)\w8\w8"
+	}
+	elseif cumumin >= 5	//This checks to see if you've had him open for more than five minutes. Using a cumumin counter instead of passmin since passmin rolls over to zero after an hour.
+		{
+			if passhour >= 12
+			{
+				"\0\s[0]\i[64]\i[2]\i[93]Ти випадково залишив мене тут на всю ніч, \w5чи не так?\w8\w8"
+			}
+			elseif RAND(10) < 5
+			{
+				if gotascarf > 0
+				{
+					"\0\s[0]\i[93]\i[68]Нарешті... \w6\n\n%(ScarfColor)* (Він одягаж шарф і йде... \w6схоже, повертається до Засніжжя.)\w8\w8"
+				}
+				if gaveacig == 0 && gasterpunch == 0
+				{
+					"\0\s[0]\i[68]\i[82]\i[32]Нарешті!\w7\n\n* (Здається, він НАДТО схвильований.... \w6чи ти був поганою компанією?)\w6\n\n\s[5]\i[38]\i[89]\i[100]\i[58]Тепер я зному знайти сигарети...\w6\n\n* (Oх.)\w8\w8"
+				}
+				if gaveacoffee > 0
+				{
+					"\0\s[0]\i[68]\i[78]\i[32]\i[91]Ех, добре. \w6Я можу приступити до роботи. \w6\s[5]\i[37]\i[89]\i[100]\i[58]У мене багато роботи... \w6дуже багато роботи...\w6\n\n* (І багато енергії, щоб це зробити... \w6це кофеїн для тебе.)\w8\w8"
+				}
+				if gaveatreat > 0
+				{
+					"\0\s[0]\i[68]\i[75]Гаразд. \w6Принаймні, мені не доведеться турбуватися про їжу деякий час, коли я повернуся.\w6\n\n* (Він говорить про те, як ти його пригостив...? \w6Ти намагаєшся \0\s[-1]сказати, що не справжня їжа, \w6але він не слухає...)\w8\w8"
+				}
+				if nametold == 1
+				{
+					"\0\s[0]\i[68]Мм, \w6бувай, \w6ах... \w8\0\s[5]\i[58]%(username), хіба ні? \w8\0\s[0]\i[68]\i[75]Так, бувай.\w8\w8"
+				}
+				if cubeSOLVED == 1
+				{
+					"\0\s[0]\i[68]\i[75]Добре \w6епер я можу повернутися до роботи...\w6\n\n* (Він бурмоче щось собі під ніс.)\w7\0\s[5]\i[58]\n\nЦікаво, куди я поклав судоку...?\w7\n\n* (Схоже, у нього настній на головоломки.) \w7\n\n\0\s[6]\i[58]Хмм...\w8\w8"
+				}
+				"\0\s[3]Нарешті.\w8\w8"
+				"\0\s[3]Можливо, тепер я зможу попрацювати.\w8\w8"
+				"\0\s[0]\i[68]Я думав, тобі ніколи не стане нудно.\w8\w8"
+				"\0\s[0]\i[68]Нарешті. \w5Я знав, що людині з часом стане нудно.\w8\w8"
+			}
+			else
+			{
+			if timeslot == "earlymorning"
+				{
+					"\0\s[0]\i[68]\i[93]Ідеш спати? \w5Схоже, твій графік не надто відрізняється від мого.\w8"
+					
+					"\0\s[6]\i[68]Що ж, ніч скінчилась, \w5 але, можливо, я зможу не згаяти решту дня.\w8\w8"
+				}
+			elseif timeslot == "morning"
+ 				{
+ 					"\0\s[5]\i[58]Ще тільки ранок... \w6можливо, я встигну попрацювати сьогодні, перш ніж ти знову затягнеш мене сюди.\w8\w8"
+ 				}
+ 			elseif timeslot == "lunch"
+ 				{
+ 					"\0\s[0]\i[2]\i[61]\i[77]Ну, нарешті. \w5Можливо, я скористаюся нагодою і перекушу... \w5\0\s[5]\i[58]можливо.\w8\w8"
+					
+ 					"\0\s[0]\i[2]\i[61]\i[77]Я думав, тобі ніколи не набридне. \w5\s[0]\i[68]\i[75]\i[90]Півдня майже минуло. \w5Мені треба повертатися до роботи...\w8\w8"
+ 				}
+ 			elseif timeslot == "afternoon"
+ 				{
+ 					"\0\s[0]\i[6]\i[93]Можливо, тобі є чим зайнятися? \w6\0\s[0]Принаймні, я знаю, що хочу. \w5\s[6]\i[58]Стільки роботи, від якої мене забрали...\w8\w8"
+					
+ 					"\0\s[0]\i[68]\i[75]\i[90]Ну... \w5Думаю, як повернуся відразу візьмуся за роботу., \s[6]\i[68]Я ще можу врятувати частину дня...\w8\w8"
+ 				}
+  			elseif timeslot == "evening"
+ 				{
+ 					"\0\s[0]Там, де ти зараз, мабуть, уже стемніло. \w5Певне, зручно. \w5\i[66]\i[93]Під землею нам доводиться покладатися на власне внутрішнє відчуття часу. \w5\0\s[5]\i[68]Тож, я знаю, що вже втратив багато робочого часу, поки був тут...\w8\w8"
+					
+					"\0\s[0]\i[68]\i[75]\i[90]Хмм... \w5що ж, мій офіційний робочий день, напевно, вже закінчився... \w5але, можливо, я зможу щось надолужити, коли повернуся.\w8\w8"
+ 				}
+			elseif timeslot == "latenight"
+			 	{
+ 						"\0\s[0]\i[66]\i[93]Уже дуже пізно, людино. \w5\s[5]\i[68]Поки ти спиш, \w5я спробую трохи попрацювати...\w8\w8"
+						
+						"\0\s[0]\i[93]Зрештою, уже дуже пізно. \w5\s[6]\i[98]\i[68]Мені потрібно надолужити так багато роботи...\w8\w8"
+ 				}
+			else //like above, this is the midnight time slot since it's the last one left.
+ 				{
+						"\0\s[0]Нарешті. \w5\i[93]Затримуєшся допізна? \w5\s[6]Не мені судити. \w5Я зроблю те ж саме, коли повернуся додому...\w8\w8"
+						
+						"\0\s[0]\i[85]\i[68]\i[93]Хмм. \w5Цікаво, чи не дезінформують мене про особливості людського сну... \w5уже дуже пізно. \w5\s[0]\i[80]\i[68]\i[93]Цікаво, що тут сталося, поки мене не було...\w8\w8"
+						
+						"\0\s[0]\i[68]Добре. \w5Чим раніше я зможу розпочати сьогоднішню роботу, \w5тим краще.\w8\w8"
+				}
+			}
+				
+ 		}
+ 	else //This dialogue is for when he hasn't been open for at least five minutes.
+ 	{
+ 		"\0\s[0]\i[68]\i[93]Ну, що ж. \w5Принаймні, це було недовго.\w8\w8"
+		"\0\s[0]\i[68]\i[93]Ти випадково викликав мене сюди, чи не так?\w8\w8"
+		
+ 		"\0\s[0]\i[68]\i[93]Я не проти. \w5Принаймні, це була лише невелика перерва.\w8\w8"
+ 	}
+ 	--
+	"\-\e" //this bit of code actually closes and ends the ghost.
+ }
+
+
+ //-------------------------State Changing--------------------
+ //From here on, most of the dialogue will have to do with changing shells, ghosts, or states in some way.
+ 
+
+//--OnWindowStateRestore
+
+//This will run when you minimize them and then bring them back up.
+
+
+OnWindowStateRestore
+ {
+	 sleeping = 0
+	 
+	 if skelefamily == 1
+	 {
+		 "\0\s[0]\1\s[251]\i[2]\i[56]\i[50]\i[71]%(p)ЩО ЦЕ БУЛО?? \w5ЩО ТРАПИЛОСЬ?\w8\0\s[57]\i[62]Не звертай уваги. \w6Не варто про це думати.\e"
+	 }
+	 elseif solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1\s[250]\_s%(p)H%(s)nnn%(p)NN%(s)нннннх...\e"
+		 }
+		 else
+		 {
+			sansissleeping = 0
+		 
+		 "\1\s[202]\i[58]\i[53]\i[81]??\e" 
+		 }
+	 }
+	 elseif destroyed == 1
+	 {
+		 "\s[21]..."
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]"
+	 }
+	 else
+	 {
+	"\s[0]\i[83]\i[92]\i[58]\i[61]...ех.\e"
+	 }
+}
+
+
+//--OnGhostChanging
+
+//This runs whenever you change or reload the ghost. You can change ghosts by going into the right click menu and going to Change Ghost, but this dialogue will also be called if you reload them using Utilities->Reload Ghost.
+//Note: If you reload your ghost using the developer console instead of Utilities->Reload Ghost, it won't do this dialogue, so don't freak out if it doesn't show up.
+ 
+OnGhostChanging
+ {
+	if reference0 == "Gaster" //Reload dialogue.
+	{
+		if skelefamily == 1
+		{
+			"\0\s[57]Гаразд, ви двоє, \w5приготуйтеся.\w8\1\s[251]\i[103]\i[56]\i[50]%(p)ДЛЯ ЧОГО?\w8\e"
+		}
+		elseif solobro == 1
+		{
+			if Sixbones == "on"
+			{
+				"\1\s[250] * (Можливо, вони не будуть такими, якщо перезавантажити...)\w8\w8\e"
+			}
+			elseif sansissleeping == 1
+			{
+				"%(sleepysansidles)\w8\w8\e"
+			}
+			else
+			{
+			"%(broidles)\w8\w8\e"	
+			}	
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]...\w8\w8\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]Хочеш перезавантажити? \w4Звичайно. \w4Секундочку.\w8\w8\e"
+		}
+		elseif wherearemyclones == 1
+		{
+			"\s[51]...\w8\w8\e"
+			"\s[52]...\w8\w8\e"
+		}
+		elseif googlied == 1
+		{
+			"%(googly)Гаразд, я перезавантажу.\w8\w8\e"
+		}
+		elseif sleeping == 1
+		{
+			"Zzzz....\w8\w8\e"
+		}
+		else
+		{
+		"\0\s[0]Гаразд, я перезавантажу.\w8\w8\e"
+		}
+	}
+ 	else //If you're switching to another Ghost.
+	{
+		if skelefamily == 1
+		{
+			"\1\s[251]\i[100]\i[73]хто '%(reference0)'?\w8\0\s[57]Нікого, про кого вам треба турбуватися.\w8\w8\e"
+			
+			"\1\s[251]\i[56]\i[101]\i[103]ЧИ ПОБАЧИМО МИ %(reference0)?\w8\0\s[57]Ні. Це людина.\w8\1\s[251]\i[100]\i[73]\n\nможна нам теж їх побачити?\w8\0\s[57]\i[62]\i[91]\n\nНі. Ходімо.\w8\w8\e"
+			
+			"\1\s[202]\i[83]\i[55]%(p)ОООХ, МИ ЙДЕМО?\w7\n\n\s[200]%(s)привітайся з %(reference0) для нас.\w8\0\s[0]\i[68]\i[90]Не роби цього, дякую.\w8\w8\e"
+		}
+		elseif solobro == 1
+		{
+			if Sixbones == "on"
+			{
+				"\1\s[250] * (Можливо, вони не будуть такими, якщо ви перейдете до когось іншого...)\w8\w8\e"
+			}
+			elseif sansissleeping == 1
+			{
+				"%(sleepysansidles)* (Ти вирішуєш дати їм перепочинок.)\w8\w8\e"
+			}
+			else
+			{
+			"%(broidles)* (Ти вирішив трохи відпочити від них.)\w8\w8\e"	
+			}
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]..."
+		}
+		elseif Pastel == "on"
+		{
+			if reference0 == "Temmie"
+			{
+				"\s[58]\i[60]\i[2]Будь ласка, обережніше з Теммі, мій друже людино! \w5\s[58]\i[3]\i[61]Вона може бути дуже лютою, коли голодна!\w8\w8\e"
+			}
+			else
+			{
+				"\0\s[58]\i[2]\i[61]Передавай привіт  %(reference0) від мене, добре?\w8\w8\e"
+			}	
+		}
+		elseif wherearemyclones == 1
+		{
+			"\s[51]...\w8\w8\e"
+			"\s[52]...\w8\w8\e"
+		}
+		elseif googlied == 1
+		{
+			if reference0 == "Temmie" //Хой!
+			{
+				"%(googly)\i[68](зіхт)\w6 Що ж, принаймні Теммі, мабуть, сподобалось як ти витріщаєшся.\w8\w8\e"
+			}
+			else
+			{
+			"%(googly)Збираєшся ще й на %(reference0) повитріщатися?\w8\w8\e"
+			"%(googly)Я не проти.\w5 Удачі, %(reference0).\w8\w8\e"
+			}	
+		}
+		elseif gasterpunch > 7
+		{
+			if reference0 == "Temmie"
+			{
+				"\s[31]\i[11]\i[21]\i[42]\i[64]Oх... \w5oх, будь ласка, не чіпайте її. \w5Будь ласка. \w5Вона тобі нічого не зробила. Не треба...\e"
+				
+				"\s[31]\i[31]\i[64]Теммі? \w4Будь ласка... не роби їй боляче...\e"
+				
+				"\s[31]\i[11]\i[21]\i[64]Теммі, ні... \w4будь ласка, тільки не Теммі, вона нічого не зробила...\e"
+			}
+			else
+			{
+				"%(fearful)...\w5Щасти, %(reference0).\w8\w8\e"
+			}
+			
+		}
+		elseif sleeping == 1
+		{
+			"Zzzz....\w8\w8\e"
+		}
+		else
+		{
+			if reference0 == "Temmie"
+			{
+				"\s[0]\i[3]\i[91]Передавай привіт Теммі від мене. \w4Я планую відвідати поселення Теммі пізніше, коли повернуся. \w4Я б хотів дещо продати...\w8\w8\e"
+				
+				"\s[0]\i[63]\i[91]Передавай привіт Теммі. \w4Упевнений, вона буде рада побачити людину.\w8\w8\e"
+				
+				"\s[0]\i[68]\i[91]Теммі? \w4Хмм... \w4\s[9]\i[103]\i[40]Сподіваюся, ти ставитимешся до неї добре, людино.\w8\w8\e"
+			}
+			else
+			{
+				if REALLYwantacig == 1
+					{
+					"\0\s[23]* (Коли ви відводите погляд, він дістає сигарету...)\w7\n\nНарешті.\w8\w8\e"
+					}
+				
+				"\0\s[0]\i[93]\i[68]Чудово. \w4Поки ти граєшся з  %(reference0) я спробую трохи попрацювати.\w8\w8\e"
+				"\0\s[5]\i[88]\i[70]\i[37]\i[6]Проводь з %(reference0) стільки часу, скільки хочеш. \w5Я спробую трохи попрацювати.\w8\w8\e"
+				"\0\s[0]\i[62]\i[85]Хммм.\w8\n\n* (Здається, він не зацікавлений у тому, щоб ти переключився на %(reference0)... \w5він одразу ж повернувся до роботи.)\w8\w8\e"
+				"\0\s[0]\i[56]\i[85]\i[93]Добре. Можливо, тепер я зможу зосередитися на чомусь важливому.\w8\w8\e"
+				"\0\s[0]\i[68]Я не проти.\w5 Хай щасти, %(reference0).\w8\w8\e"
+			}
+		}
+		//In OnGhostChanging, %(reference0) stores the name of the ghost being swapped to.
+	}
+}
+
+
+//--OnGhostChanged
+//A sister to the above, this runs after the ghost has either reloaded itself, or when you switch from another ghost to this ghost.
+
+OnGhostChanged
+{
+	sleeping = 0
+	googlied = 0
+	
+	if reference0 == "Gaster" //As above, this should be the name of your ghost as in install.txt or descript.txt.
+	{
+		if skelefamily == 1
+		{
+			"\0\s[0]\1\s[251]\i[2]\i[56]\i[50]\i[71]\i[100]oh!\w6\n\n\i[101]%(p)ЩО ТРАПИЛОСЯ??\w8\0\s[57]\i[62]Ти б нічого не зрозумів. \w5Just forget about it.\e"
+		}
+		elseif solobro == 1
+		{
+			if Sixbones == "on"
+			{
+				"\1\s[250]\0\s[-1]* (Ні... \w7ні...)\w8\w8\e"
+			}
+			elseif sansissleeping == 1
+			{
+				"%(sleepysansidles)\0\s[-1]* (Він справді все ще спить...?)\w8\w8\e"
+			}
+			else
+			{
+			"%(broidles)\0\s[-1]\w8\w8\e"	
+			}
+		}
+		elseif destroyed == 1
+		{
+			"\0\s[21]..."
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]А ось і ми.\w8\w8\e"
+		}
+		elseif wherearemyclones == 1
+		{
+			"\s[51]...\w8\w8\e"
+			"\s[52]...\w8\w8\e"
+		}
+		else
+		{
+		"\0\s[0]Готово.\e"
+		}
+	}
+	else //If you're switching to them from another ghost...
+	{
+		if skelefamily == 1
+		{
+			"\0\s[0]\i[68]\i[90]Справді? Я сподівався, що ми можемо просто покінчити з цим.\w8\1\s[251]\i[2]\i[39]\i[101]%(p)МЕНІ ПОДОБАЄТЬСЯ! УСЕ ІНАКШЕ.\w8\1\s[251]\i[72]\i[100]\n\n%(s)Так, ми не зобов'язані робити тут тести.\w8\0\s[0]\i[90]\i[6]\n\n%(d)Бачиш? Через тебе ми вістаємо від графіку, людино. Ти не можеш повернутися до %(reference0)?\e"
+			
+			"\0\s[48](зіхт)\w8\1\s[202]\i[1]\i[55]%(p)ОХ! ЗНОВУ ПРИВІТ!\w8\s[200]\i[73]\i[50]\i[55]\n\n%(s)ти з кимось розмовляв? \w5хто %(reference0)?\w8\0\s[57]\i[62]\n\n%(d)Ні з ким. \w5Shh. \w5\s[0]\i[68]\i[90]Поквапся з цим, людино.\e"
+			
+			"\0\s[0]\i[68]\i[90](зіхт) \w5Хіба тебе не влаштовує %(reference0)? \w4Це так непотрібно.\w8\1\s[202]\i[37]\i[55]%(p)НУМО ПОГРАЄМО У ВЕСЕЛІ ІГРИ!\w8\s[212]\n\n%(s)чи вміють вони грати в ігри...?\w8\s[202]\i[55]\i[83]\n\n%(p)А ТИ ВМІЄТЕ ГРАТИ В ГРУ З МЕТАННЯ КІСТОК?\w8\0\s[57]\i[2]\n\n%(d)Люди не можуть грати в ігри з кістками. Спокійніше.\w8\1\s[251]\i[57]\i[101]\i[103]\n\n%(p)АВВ...\e"
+			
+			"\0\s[0]\1\s[202]\i[81]\i[73]\i[55]%(p)ОХ! \w5МИ ЗНОВУ ТУТ! \w5ПРИВІТ!\w8\0\s[0]\i[68]\i[93](зіхт) \w5Ти впевнені, що не хочеш і далі грати з %(reference0)? \w5Ми вже збиралися закінчити роботу...\w8\1\s[251]%(s)\n\n\i[100]ахх, ну, ти просто писав на паперах.\w9\0\s[57]\i[62]\n\nЦе І Є моя робота.\e"
+		}
+		elseif solobro == 1
+		{
+			if Sixbones == "on"
+			{
+				"\1\s[250]\0\s[-1]* (Ні... \w7ні...)\w8\w8\e"
+			}
+			elseif sansissleeping == 1
+			{
+				"%(sleepysansidles)\0\s[-1]* (Він справді все ще спить?...?)\w8\w8\e"
+			}
+			else
+			{
+			"%(broidles)\0\s[-1]\w8\w8\e"	
+			}
+		}
+		elseif destroyed == 1
+		{
+			"\0\s[21]..."
+		}
+		elseif Pastel == "on"
+		{
+			if reference0 == "Temmie"
+			{
+				"\s[58]О, я радий, що з тобою все гаразд! \w4Мало хто може вирватися з лап Теммі, коли вона розлючена! \w4\s[58]\i[3]\i[61]Можливо, твоя добра поведінка заспокоїла її, мій друже людино.\e"
+			}
+			else
+			{
+				"\s[58]Передай %(reference0) мої вітання, мій друже людино.\e"
+			"\s[58]Сподіваюся, ви добре провели час з %(reference0), мій друже людино.\e"
+			}		
+		}
+		elseif wherearemyclones == 1
+		{
+			"\s[51]Де вони... де вони...\w8\w8\e"
+			"\s[52]...\w8\w8\e"
+		}
+		elseif gasterpunch > 7
+		{
+			if reference0 == "Temmie"
+			{
+				"\0%(fearful)Ах... \w4Сподіваюся, ти хоча б не зашкодив їй.\e"
+				"\0%(fearful)...Ну, краще я, ніж вона, гадаю.\e"
+				"\0%(fearful)* (Він виглядає занепокоєним.)\e"
+			}
+			else
+			{
+				"\0%(fearful)Ох... \w5ну... \w5Сподіваюся, ти не затримаєш мене тут надовго.\e"
+			"\0%(fearful)* (Він не виглядає щасливим від того, що знову тут.)\e"
+			"\0%(fearful)Ти справді покінчіли з %(reference0)? \w5Упевнені...?\e"
+			"\0%(fearful)...Ти впевнені, що не хочеш б обрати %(reference0)? \w5Можливо, вони краще підходять твоєму темпераменту...\e"
+			}
+		}
+		else
+		{
+			if reference0 == "Temmie"
+			{
+				if gasterpunch > 0
+				{
+					"\s[0]\i[68]\i[90]Ти був з Теммі? \w5Я дуже сподіваюся, що ти не бив її без причини. \w5Тобі ж це подобається.\e"
+				}
+				
+				"\s[0]\i[91]\i[76]\i[58]Ох? \w5Ти бачився з Теммі? \w5Як вона? \w5Сподіваюся, ти був добрим з нею.\e"
+				"\s[0]\i[32]\i[94]Проводив час з Теммі? \w4Припускаю, що вона, мабуть, займалася своїми звичними витівками.\e"
+				"\s[0]\i[91]\i[3]Як поживає Теммі? \w4Я давно збирався відвідати поселення, але був дуже зайнятий...\e"
+			
+			}
+			else
+			{
+				"\s[0]\i[68]\i[78](зіхт) \w5І я думав, що ми закінчили... \w5\s[0]\i[6]\i[93]ти впевнені, що немає нічого іншого, чим би ти хотіли зайнятися з %(reference0) замість цього?\e"
+				"\s[0]\i[6]\i[93](зіхт) \w5Я сподівався, що  %(reference0) зацікавить тебе довше. \w5\s[0]\i[3]\i[93]Знаєш, у мене дуже багато справ, і жодну з них я не можу зробити тут.\e"
+				"\s[0]\i[68]\i[93]Що таке? \w5Я дуже зайнятий, знаєш.\e"
+				
+				if gasterpunch > 0
+				{
+					"\s[0]\i[68]\i[90]Хм? \w4Знову повернувся? \w4%(reference0) був тобі неприємний? \w4Скільки разів ти їх вдарили? \w4\0\s[5]\i[101]\i[88]\i[68]Я знаю, що так ти показуєш своє невдоволення."
+				}
+				
+				if nametold == 1
+				{
+					"\s[0]\i[91]\i[63]Ох, %(username). \w5Покінчено з %(reference0)? \w5Сподіваюся, це не займе багато часу."	
+				}
+			
+				"\0\s[0]\i[6]\i[93]Ти впевнені, що не хочеш продовжити грати з %(reference0)? \w5\s[5]\i[68]\i[100](зіхт) \w5Я дійсно дуже зайнятий...\e"
+			}
+			
+		}
+		//Again, %(reference0) in this function is the name of the ghost in question.
+	}
+}
+
+
+//--OnShellChanging
+
+//This will run when you change your ghost's shell.
+
+OnShellChanging
+ {
+	if reference0 == "Lost Soul" //reference0 in OnShellChanging is the name of the shell you're swapping to. It should be defined in the descript.txt file in your shell folder.
+	{
+		if destroyed == 1
+		{
+			"\s[21]...\w8\e"
+		}
+		else
+		{
+			"* (Він виглядає трохи стурбованим.)\w8\e"
+		}	
+	}
+	else //if you don't have any specific dialogue for a specific shell
+	{
+		if destroyed == 1
+		{
+			"\s[21]...\w8\e"
+		}
+		else
+		{
+			"\0\s[0]\i[93]Справді? \w5Ну... \w5хм. \w5Гаразд, продовжуй.\w8\e"
+		}
+	}
+ }
+ 
+ 
+ //--OnShellChanged
+ 
+ //The sister to the above, this is the dialogue after you've changed the shell.
+ 
+OnShellChanged
+ {
+ 	if reference0 == "Normal Head" //Again, this is the name of your shell as you put in the descript.txt file for that shell.
+ 	{
+ 		nowshell = "normal_head" //This is the folder name for your shell. Not the same as the above! 
+		
+		if destroyed == 1
+		{
+			"\s[21]...\w8\e"
+		}
+		else
+		{
+ 		"\0\s[0]\i[93]* (Він піднімає брову.)\e"
+		}
+ 	}
+ 	elseif reference0 == "Lost Soul" //You can use as many elseifs for as many shells as you've got.
+ 	{
+ 		nowshell = "lost_soul"
+		
+		if destroyed == 1
+		{
+			"\s[21]...\w8\e"
+		}
+		else
+		{
+ 		"* (Виглядає знайомим.)\e"
+		
+ 		"\0\s[5]\i[58]...Hmm...\e"
+		}
+ 	}
+ 	else //For any shell without a specific name, or if you don't want to bother with individual responses to a shell.
+ 	{
+		if destroyed == 1
+		{
+			"\s[21]...\w8\e"
+		}
+		else
+		{
+		"\0\s[0]\i[93]%(reference[0])? \w5Ну... \w5гаразд...\e"
+		}
+	//Note the %(reference[0]) here! This time that should store the name of whatever shell you're switching to.
+	}
+ }
+
+
+ //--OnDressupChanged
+ 
+ //This runs whenever you fiddle with their clothing via the dress-up option. I really doubt Gaster will have clothes, so I'm just going to skip this.
+
+OnDressupChanged
+{
+if reference0 == 0 //in OnDressupChanged, reference0 refers to the character, therefore this is evaluating which character in question is getting dressed up. 0 is the main character.
+	{
+	if reference1 == "Clothing for Girl" //This is the name of the clothing item in the descript.txt file.
+		{
+			if reference2 == 1 //This checks if you're putting it on.
+			{
+			"\0\s[0]Ти вдягнув на мене мою річ.\e"
+			}
+			else // This checks if you're taking it off.
+			{
+			"\0\s[0]Ти зняв цей предмет одягу.\e"
+			}
+		}		
+	}
+else //if reference0 isn't the main character, then it has to be the side character.
+	{
+	if reference1 == "some kind of clothing for triangle??" //The name of the item of clothing in the descript.txt file in your shell folder.
+		{
+			if reference2 == 1 //If you put it on
+			{
+			"\1\s[10]На мене щось наділи.\w8\0\s[8]Може, капелюх?\e"
+			}
+			else //When you take it off.
+			{
+			"\1\s[10]Ти зняв цей одяг.\e"
+			}
+		}
+	elseif reference1 == "i'm gonna say a propeller beanie"
+		{
+			if reference2 == 1 //if you're putting it on
+			{
+			"\1\s[10]Ти надів на мене капелюх.\w8\0\s[6]lol.\w8\1\n\n[half]\s[11]Shaddap.\e"
+			}
+			else //when you take it off
+			{
+			"\1\s[10]Ти зняв капелюх.\e"
+			}
+		}
+	}
+}

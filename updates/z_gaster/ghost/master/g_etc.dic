@@ -1,0 +1,2796 @@
+﻿//---------------------------Miscellaneous Functions--------------------------
+//This .dic file is concerned with a number of functions that didn't quite fit in anywhere else. If you're adding new functions, this may be the place to do it! This also has the functions related to updating your ghost, among others.
+
+//Future self, do a check for email stuff for if he's asleep or not
+
+
+//--OnFileDrop2
+//OnFileDrop2 handles how your ghost will set an image as the desktop background when someone drags and drops an image on them.
+
+OnFileDrop2
+{
+	_filepath = SPLITPATH(reference0)
+	_filename = _filepath[2]
+	_fileext = TOLOWER(_filepath[3])
+	
+	if solobro == 1
+	{
+		if Sixbones == "on"
+		{
+			"\1\s[250]* (Невже настав той самий час...?)\e"
+		}
+		elseif sansissleeping == 1
+		{
+			"%(sleepysansidles)* (Він нічого не знає про розширення файлів для шпалер на вашому комп'ютері...)\e"
+		}
+		else
+		{
+			"%(broidles)* (Він нічого не знає про розширення файлів для шпалер на вашому комп'ютері...)\e"
+		}
+	}
+	else
+	{
+		case _fileext
+		{
+			when ".jpg", ".jpeg", ".bmp" //These are the formats your ghost will recognize as image files to set as the background. I tested this with .png files and it does not work, so don't bother adding that as an option.
+			{
+				if googlied == 1
+				{
+				googlied = 0
+
+				"\0\s[0]\i[79]* Він знімає іграшкові очі.\n\n\w5"	
+				}
+				--
+				if sleeping == 1
+				{
+				sleeping = 0
+			
+				"\s[36]Умг-! \w5Що? \w5Я не спав. \w6Гмх... поглянемо...\![raise,OnWakingUp]\w7\w7\n\n"
+				}
+				--
+				if wherearemyclones == 1
+				{
+					"* (Схоже, від занадто розсіяний...)\e"
+				}
+				--
+				if Pastel == "on"
+				{
+					"\0\s[58]\i[3]\i[61]У природі існують речі, котрі не піддаються змінам.\n\n\w8* (...Схоже, твої шпалери одні з цих речей.)\e"
+				}
+				--
+				Wallpaperfile = reference0
+				
+				if destroyed == 1
+				{
+					"%(destroy)\n\n\w5* (Він і так нічого не вартий. \w5Якщо хочеш встановити %(_filename)%(_fileext) як шпалери, то зроби це самі.)\n\n\w5* (Ти хочеш...)\n\n"
+					--
+					"\![*]\q[Вирівняти,SetWallpaper_0]\n/
+					\![*]\q[Редагувати,SetWallpaper_1]\n/
+					\![*]\q[Розтягнути,SetWallpaper_2]\n\n/
+					\![*]\q[Нічого,SetWallpaper_Cancel]\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)%(_filename)%(_fileext) це зображення... \w5що я маю з ним зробити?\n\n\w5* (Ти кажеш, що хочеш його встановити як шпалери. \w5І ти хочеш...)\n\n/
+					\![*]\q[Вирівняти,SetWallpaper_0]\n/
+					\![*]\q[Редагувати,SetWallpaper_1]\n/
+					\![*]\q[Розтягнути,SetWallpaper_2]\n\n/
+					\![*]\q[Нічого,SetWallpaper_Cancel]\e"
+				}
+				else
+				{
+					"\0\s[0]\i[68]\i[93]%(_filename)%(_fileext) ,схоже, це зображення. \w5І що я маю з ним зробити?\n\n\w5* (Ти кажеш, що хочеш його встановити як шпалери. \w5І ти хочеш...)\n\n/
+					\![*]\q[Вирівняти,SetWallpaper_0]\n/
+					\![*]\q[Редагувати,SetWallpaper_1]\n/
+					\![*]\q[Розтягнути,SetWallpaper_2]\n\n/
+					\![*]\q[Нічого,SetWallpaper_Cancel]\e"
+				}
+			}
+			when ".mid", ".wav", ".mp3", ".wma", ".au" //Other file formats you might want to give your ghost a specific response to.
+			{
+				if googlied == 1
+				{
+				googlied = 0
+
+				"\0\s[0]\i[79]* Він знімає іграшкові очі.\n\n\w5"	
+				}
+				--
+				if sleeping == 1
+				{
+				sleeping = 0
+			
+				"\s[36]Умг-! \w5Що? \w5Я не спав. \w6Гмх... поглянемо...\![raise,OnWakingUp]\w7\w7\n\n"
+				}
+				--
+				if Pastel == "on"
+				{
+					"\0\s[58]\i[61]\i[3]Шановний, краще використай плеєр, щоб відтворити цей файл.\e"
+				}
+				--
+				if destroyed == 1
+				{
+					"%(destroy)\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)Це файл з музикою... \w5Я з ним нічого не вдію."
+				}
+				else
+				{
+				"\0\s[0]%(_filename)%(_fileext) це музичний файл. \w5Що я з ним зроблю?"
+				--
+				if skelefamily == 1
+				{
+					"\w8\1\s[251]\i[103]\i[56]\i[50]%(p)ЩО ТАКЕ ФАЙЛ?\w8\0\s[57]\i[62]\n\nНічого такого. \w5Не думай про це."
+				}
+				--
+				"\e"
+				}
+			}
+			others //Any other file format. If you drop something ghost-related on them that does not have an install.txt, then they won't install it and will just say this response. If you are testing your balloon or nar files and you get this response instead of a proper installation, you should check and make sure you have an install.txt in the file!
+			{
+				if googlied == 1
+				{
+				googlied = 0
+
+				"\0\s[0]\i[79]* Він знімає іграшкові очі.\n\n\w5"	
+				}
+				--
+				if sleeping == 1
+				{
+				sleeping = 0
+			
+				"\s[36]Умг-! \w5Що? \w5Я не спав. \w6Гмх... поглянемо...\![raise,OnWakingUp]\w7\w7\n\n"
+				}
+				--
+				if Pastel == "on"
+				{
+					"На жаль, я нічого не зроблю з цим файлом.\e"
+				}
+				--
+				if destroyed == 1
+				{
+				"%(destroy)\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)%(_filename)%(_fileext)... \w5Я нічого з цим не вдію."
+				}
+				else
+				{
+				"Я нічого не можу зробити з %(_filename)%(_fileext)."
+				--
+				if skelefamily == 1
+				{
+					"\w8\1\s[251]\i[73]\i[56]\i[50]%(s)\i[100]що за %(_fileext)?\w8\0\s[57]\i[62]\n\nНічого важливого. \w5Не звертай уваги."
+				}
+				--
+				"\e"
+				}	
+			}
+		}
+	}
+}
+
+//This set of options sets the wallpaper up.
+
+Select.SetWallpaper_0
+{
+	if destroyed == 1
+	{
+		"\![set,wallpaper,%(Wallpaperfile),center]%(destroy)\n\n* (Готово.)\e"
+	}
+	elseif gasterpunch > 7
+	{
+		"\![set,wallpaper,%(Wallpaperfile),center]%(fearful)Готово.\e"
+	}
+	else
+	{
+		if skelefamily == 1
+		{
+			"\1\s[251]\i[103]\i[73]\i[100]* (Вони уважно за ним спостерігають.)\w8\0"
+		}
+		--
+		"\![set,wallpaper,%(Wallpaperfile),center]\0\s[3]Усе.\e"
+	}
+}
+Select.SetWallpaper_1
+{
+	if destroyed == 1
+	{
+		"\![set,wallpaper,%(Wallpaperfile),tile]%(destroy)\n\n* (Готово.)\e"
+	}
+	elseif gasterpunch > 7
+	{
+		"\![set,wallpaper,%(Wallpaperfile),tile]%(fearful)Готово.\e"
+	}
+	else
+	{
+		if skelefamily == 1
+		{
+			"\1\s[251]\i[103]\i[73]\i[100]* (Вони уважно за ним спостерігають..)\w8\0"
+		}
+		--
+		"\![set,wallpaper,%(Wallpaperfile),tile]\0\s[3]Усе.\e"
+	}
+}
+Select.SetWallpaper_2
+{
+	if destroyed == 1
+	{
+		"\![set,wallpaper,%(Wallpaperfile),stretch]%(destroy)\n\n* (Готово.)\e"
+	}
+	elseif gasterpunch > 7
+	{
+		"\![set,wallpaper,%(Wallpaperfile),stretch]%(fearful)Готово.\e"
+	}
+	else
+	{
+		if skelefamily == 1
+		{
+			"\1\s[251]\i[103]\i[73]\i[100]* (Вони уважно за ним спостерігають..)\w8\0"
+		}
+		--
+		"\![set,wallpaper,%(Wallpaperfile),stretch]\0\s[3]Готово.\e"
+	}
+}
+Select.SetWallpaper_Cancel
+{
+	if destroyed == 1
+	{
+		"%(destroy)\e"
+	}
+	elseif gasterpunch > 7
+	{
+		"%(fearful)* (Ти передумали.)\e"
+	}
+	else
+	{
+		"%(idles)* (Ти передумали.)\e"
+	}
+}
+
+
+ //---- OnInstallBegin -------------------------------------------------------
+ //OnInstallBegin is called when a file with an included install.txt is dropped on your ghost. This primarily means things like .nar files for other ghosts or .zip files containing balloons or shells for your ghosts. Primarily ghost-related things.
+ 
+OnInstallBegin
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1\s[250]* (Ти не відводиш погляд, поки встановлюєш файл.)\e"
+		 }
+		 elseif sansissleeping == 1
+		 {
+			"%(sleepysansidles)* (Він не розуміє, що робити з цим файлом... \w5розбирайся самі.)\e" 
+		 }
+		 else
+		 {
+			"%(broidles)* (Вони не розуміють, що робити з цим файлом... \w5розбирайся самі.)\e" 
+		 }
+	 }
+	 else
+	 {
+		if googlied == 1
+		{
+		googlied = 0
+		
+		"\0\s[0]\i[79]* Він знімає іграшкові очі.\n\n\w5"	
+		}
+		--
+		if sleeping == 1
+		{
+		sleeping = 0
+		
+		"\s[36]Умг-! \w5Що? \w5Я не спав. \w6Гмх... поглянемо...\![raise,OnWakingUp]\w7\w7\n\n"
+		}
+		--
+		 if destroyed == 1
+		 {
+			 "%(destroy)\n\n* (Він нездара. \w5Самі встанови.)\e"
+		 }
+		 elseif Pastel == "on"
+		 {
+			 "\0\s[58]\i[61]\i[3]Ох, файл? \w5Можу встановити для тебе.\e"
+		 }
+		 elseif gasterpunch > 7
+		 {
+			 "%(fearful)Хмм... \w5цей файл пов'язаний з Привидом...\e"
+		 }
+		 else
+		 {
+			"\0\s[5]\i[68]\i[88]Хмм. \w5Добре, встановлю це для тебе,\n\w5так як нема іншого вибору...\e"
+		}
+	 }
+	
+ }
+
+ //---- OnInstallComplete -------------------------------------------------------
+ //OnInstallComplete runs once the file above has finished installing.
+ 
+OnInstallComplete
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1* (%(reference1) встановлено.)\e"
+		 }
+		 elseif sansissleeping == 1
+		 {
+			 "%(sleepysansidles)* (%(reference1) встановлено.)\e"
+		 }
+		 else
+		 {
+			"%(broidles)* (%(reference1) встановлено.)\e" 
+		 }
+	 }
+	 else
+	{	 
+		"\0"
+		--
+		if reference0 == "shell" //This is checking to see if what you installed is classified as a shell in the install.txt.
+		{	
+			if reference1 == "Lost Soul" //This is the name of your shell as you defined in descript.txt in the shell folder.
+			{
+				if destroyed == 1
+				{
+					"%(destroy)\n\n* (Інстальовано оболонку 《Загублена душу》.)\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)Добре... \w5інсталюю оболонку 《Загублена душа》.\e"
+				}
+				else
+				{
+					"\0\s[0]\i[62]\i[85]Добре, оболонка інстальована. \w9\n\n\s[5]\i[58]\i[100]...《Загублена душа》, \w5хмм...?\e"
+				}
+			}
+			else //For any other shell they may install. I doubt Gaster will have any.
+			{
+				if destroyed == 1
+				{
+					"%(destroy)\n\n* (%(reference1) оболонку інстальовано.)\e" //%(reference1) here would be the name of the shell they installed.	
+				}
+				elseif Pastel == "on"
+				{
+					"\0\s[58]Готово. \w6Насолоджуйся.\\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)Це оболонка %(reference1)... \w5її встановлено.\e"
+				}
+				else
+				{
+				"\s[0]\i[62]\i[85]Добре, інсталюю. \w5Встановлена оболонка %(reference1). \w5\s[0]\i[68]Раді?\e"
+				}
+			}
+		}
+		elseif reference0 == "ghost" //if the type of the file they're installing is a ghost.
+		{
+			if destroyed == 1
+			{
+				"%(destroy)\n\n* (%(reference1) Привид інстальований.\e" //Reference1 here would be the name of the ghost.
+			}
+			elseif Pastel == "on"
+				{
+					"\0\s[58]%(reference1) інстальовано. \w6Насолоджуйся.\e"
+				}
+			elseif gasterpunch > 7
+			{
+				"%(fearful)Це Привид %(reference1).\w5 Я інсталював його.\w6 Сподіваюсь, відношення буде кращим ніж до мене...\e"
+			}
+			else
+			{
+				"\s[0]\i[62]\i[85]Ще одна невинна істота яка тут лише для твоєї розваги. \w5Ім'я бідолаги, схоже, %(reference1)."
+				--
+				if skelefamily == 1
+				{
+				"\w7\1\s[251]\i[103]\i[73]%(p)ЩО ЦЕ ТАКЕ?\w8\0\s[57]\n\nДай бог, тобі таке не знадобиться."
+				}
+				--
+				"\e"
+			}
+		}
+		elseif reference0 == "balloon" //if the type of file is a balloon
+		{
+			if destroyed == 1
+			{
+				"%(destroy)\n\n* (%(reference1) бульбашка встановлено.)\e" //Reference1 here would be the name of the balloon.
+			}
+			elseif Pastel == "on"
+				{
+					"\0\s[58]%(reference1) інстальовано. \w6Насолоджуйся новою бульбашкою.\e"
+				}
+			elseif gasterpunch > 7
+			{
+				"%(fearful)Це бульбашка з назвою %(reference1). \w5Її встановлено.\e"
+			}
+			else
+			{
+				"\s[0]\i[62]\i[85]Я встановив для тебе бульбашку %(reference1).\n\w5\s[0]\i[68]Розважайся."
+				--
+				if skelefamily == 1
+				{
+					"\w7\1\s[251]\i[103]\i[73]%(p)ЩО ТАКЕ БУЛЬБАШКА?\w8\0\s[57]\n\nНічого такого. \w6Не хвилюйся."
+				}
+				--
+				"\e"
+			}
+		}
+		elseif reference0 == "plugin" //if the type of file is a plug-in, like a saori of some kind.
+			{
+				if destroyed == 1
+				{
+					"%(destroy)\n\n* (%(reference1) плагін встановлено.)\e" //Reference1 here would be the name of the plug-in.	
+				}
+				elseif Pastel == "on"
+						{
+							"\0\s[58]%(reference1) встановлено. \w6Обачніше з ним, людино.\e"
+						}
+				elseif gasterpunch > 7
+				{
+			"%(fearful)Хмм... \w5%(reference1). \w5Схоже, це якийсь плагін... \w5уже встановлений.\e"
+				}
+				else
+				{
+					if skelefamily == 1
+					{
+					"\1\s[251]\i[103]\i[73]\i[100]* (Вони пильно за ним спостерігають.)\w8\0"
+					}
+					--
+					"\s[0]\i[62]\i[91]Плагін? \w5А ми хіба не технологічно підковані? \w5\i[85]Цей називається %(reference1). \w5Тільки нічого не зламай.\e"
+				}
+			}
+			elseif reference0 == "calendar skin"
+			{
+				if destroyed == 1
+				{
+					"%(destroy)\n\n* (%(reference1) встановлено скін календаря.)\e" 
+				}
+				elseif Pastel == "on"
+				{
+					"\0\s[58]%(reference1) встановлено. \w6Сподіваюсь, він чудовий.\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)%(reference1) мав би вже бути доступним у календарі.\e"
+				}
+				else
+				{
+					if skelefamily == 1
+					{
+					"\1\s[251]\i[103]\i[73]\i[100]* (Вони пильно спостерігають за ним.)\w8\0"
+					}
+					--
+					"\s[0]\i[68]\i[93]Скін на календар? \w5люди справді витрачають купу часу споглядаючи на календар? \w5\s[6]\i[6]\i[70]Безглузда трата часу.\e"
+				}
+			}
+			elseif reference0 == "headline"
+			{
+				if destroyed == 1
+				{
+					"%(destroy)\n\n* (%(reference1) заголовок встановлено.)\e" 
+				}
+				elseif Pastel == "on"
+				{
+					"\0\s[58]%(reference1) встановлено. \w6Бути в курсі новин дуже важливо.\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)Тепер ти можеш відстежити %(reference1)...\e"
+				}
+				else
+				{
+					if skelefamily == 1
+					{
+					"\1\s[251]\i[103]\i[73]\i[100]* (Вони пильно спостерігають за ним.)\w8\0"
+					}
+					--
+					"\s[0]\i[68]\i[93]Ти взагалі знаєш, що таке заголовок? Якщо так, то ти значно обізнаніший в цьому ніж Zarla.\e"
+				}
+			}
+			elseif reference0 == "rss"
+			{
+				if destroyed == 1
+				{
+					"%(destroy)\n\n* (%(reference1) RSS стрічка встановлена.)\e" 
+				}
+				elseif Pastel == "on"
+				{
+					"\0\s[58]%(reference1) RSS стрічка встановлена. \w6Як чудово мати такий зручний спосіб відстежувати інформацію. про свої захоплення.\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)Стрічка %(reference1) вже доступна...\e"
+				}
+				else
+				{
+					if skelefamily == 1
+					{
+					"\1\s[251]\i[103]\i[73]\i[100]* (Вони пильно спостерігають за ним.)\w8\0"
+					}
+					--
+					"\s[0]\i[68]\i[91]RSS? \w4Гадаю, я можу поважати використання чогось оптимізованого для певної мети. \w4\s[0]\i[62]\i[85]Мені не подобається, коли щось виходить з-під мого контролю.\e"
+					}
+			}
+		else
+		{
+			"\0\s[0]\i[100]* (%(reference1) істальовано.)\e"
+		}
+	}
+}
+
+//---- OnInstallFailure -------------------------------------------------------
+//If the file you dropped fails to install for one reason or another.
+
+OnInstallFailure
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1* (Не встановилось.)\n\n\w5"
+		 }
+		 elseif sansissleeping == 1
+		 {
+			 "%(sleepysansidles)* (Не встановилось.)\n\n\w5"
+		 }
+		 else
+		 {
+			"%(broidles)* (Не встановилось.)\n\n\w5" 
+		 }
+			--
+			if reference0 == "unsupported" //This checks if the reason it failed is because it was unsupported.
+			{
+			"* (Цей файл не підтримується.)\e"
+			}	
+			elseif reference0 == "extraction" //This checks if the file didn't extract properly.
+			{
+			"* (Файл не вдалося розпакувати належним чином.)\e"
+			} 
+	 }
+	 else
+	 {
+			if destroyed == 1
+		{
+			"%(destroy)* (Не встановилось.)\n\n\w5"
+			--
+			if reference0 == "unsupported" //This checks if the reason it failed is because it was unsupported.
+			{
+			"* (Цей файл не підтримується.)\e"
+			}	
+			elseif reference0 == "extraction" //This checks if the file didn't extract properly.
+			{
+			"* (Файл не вдалося розпакувати належним чином.)\e"
+			}
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]На жаль, мені не вийшло встановити файл...  \w5"
+			--
+			if reference0 == "unsupported"
+			{
+			"it doesn't seem to be supported.\e"
+			}	
+			elseif reference0 == "extraction"
+			{
+			"Мені не вдалося розпакувати його... \w6файл пошкоджено.\e"
+			}
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Не вдалося встановити... \w5"
+			--
+			if reference0 == "unsupported"
+			{
+			"it doesn't see to be a supported file.\e"
+			}	
+			elseif reference0 == "extraction"
+			{
+			"Мені не вдалося розпакувати його... \w6файл пошкоджено.\e"
+			}
+		}
+		else
+		{
+			"\s[0]\i[68]\i[75]\i[90]Я не зміг встановити... \w5" //this first bit of dialogue begins the explanation of what happened.
+			--
+			if reference0 == "unsupported" //These if statements determine how it happened to finish the piece of dialogue. This checks if the reason it failed is because it was unsupported.
+			{
+			"this file appears to be unsupported."
+			}	
+			elseif reference0 == "extraction" //This checks if the file didn't extract properly.
+			{
+			"Мені не вдалося розпакувати його. \w6Файл пошкоджено."
+			}
+			--
+			if skelefamily == 1
+			{
+				"\w8\1\s[251]\i[73]\i[56]\i[50]%(s)\i[100]а як це 《встановити》?\w8\0\s[57]\i[62]\n\nНічого такого про що вам потрібно хвилюватися."
+			}
+			--
+			"\e"
+		} 
+	 }
+	
+ }
+ 
+ //--OnInstallRefuse
+ //If the file you dropped can't be installed with this ghost.
+ 
+OnInstallRefuse
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1* (Цей файл не може бути встановлений Привидом.)\n\n\w5* (Схоже, він призначений для %(reference0).)\e"
+		 }
+		 elseif sansissleeping == 1
+		 {
+			 "%(sleepysansidles)* (Цей файл не може бути встановлений Привидом.)\n\n\w5* (Схоже, він призначений для %(reference0).)\e"
+		 }
+		 else
+		 {
+			"%(broidles)* (Цей файл не може бути встановлений Привидом.)\n\n\w5* (Схоже, він призначений для %(reference0).)\e" 
+		 }
+		 
+	 }
+	 elseif destroyed == 1
+	 {
+		 "%(destroy)\n\n* (Цей файл не може встановити Ґастер.)\n\n\w5* (Схоже, він призначений для %(reference0).)\e"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]На жаль, цей файл призначений для %(reference0), а не для мене.\e"
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)Я не можу встановити цей файл... \w5І це не моя провина. \w6Він просто не призначений для мене. \w5Гадаю, він підійде %(reference0)...\e"
+	 }
+	 else
+	 {
+		"\s[0]\i[68]\i[93]Я не можу встановити цей файл, \w5так як він не для мене. \w5Я не можу встановити те, що не можу використати. \w5\s[5]\i[6]\i[70]Гадаю, він підходить для %(reference0)... \w5Спробуй встановити цей файл іншим привидом."
+		--
+		if skelefamily == 1
+			{
+				"\w8\1\s[251]\i[73]\i[56]\i[50]%(s)\i[100]а як це 《встановити》?\w8\0\s[57]\i[62]\n\nНічого такого про що вам потрібно хвилюватися."
+			}
+		--
+		"\e"
+	 }
+	 //reference0 in this function refers to the ghost this file is associated with, probably the name of the ghost listed in its install.txt file. You would see this if you dropped a shell made for a different ghost on your current ghost, for example. They can't install a shell for themselves they can't use, right?
+ }
+
+
+//**** Uninstallation ******************************************
+//You may have noticed in the configuration menus in menu.dic an option to turn Uninstall on or off, as well as a greyed out option to uninstall in the right click menu. These following functions relate to the uninstallation process when it's on.
+
+
+//--OnVanishSelecting
+//When you select the uninstall option in the menu.
+
+OnVanishSelecting
+{
+	if uninstalledhim == 1
+	{
+		"* ((Знову, хмг...?)\w6\n\n"
+	}
+	--
+	if destroyed == 1
+	{
+		"\s[21]* (Ти думаєш про те, щоб позбути його назавжди.)\e"
+	}
+	elseif Pastel == "on"
+	{
+		"\0\s[58]* (Якщо його видалити, то це наврядчи вирішить ситуацію...)\e"
+	}
+	elseif gasterpunch > 7
+	{
+		"%(fearful)...\e"
+	}
+	else
+	{
+		if googlied == 1
+		{
+			"%(googly)\e"
+		}
+		elseif sleeping == 1
+		{
+			"Хррр...\e"
+		}
+		else
+		{
+		"%(idles)\e"	
+		}	
+	}
+}
+
+//OnVanishSelected
+//When you decide to uninstall him. 
+
+OnVanishSelected
+{
+	if destroyed == 1
+	{
+		"* (Прощавай.)\w9\w9\e"
+	}
+	elseif Pastel == "on"
+	{
+		"\0\s[58]Ми ще побачимось, людино.\w9\w9\e"
+	}
+	elseif gasterpunch > 7
+	{
+		"%(fearful)* (Він зітхає з полегшенням.)\w9\w9\e"
+	}
+	else
+	{
+		if googlied == 1
+		{
+		"%(googly)Нарешті ти знудились. \w5Може, тепер вийде спокійно попрацювати.\w9\w9\e"
+		}
+		elseif sleeping == 1
+		{
+			"Хрр... \w6гмм...? \w6Хрр.... \w6хрррр...\w9\w9\e"
+		}
+		else
+		{
+		"\s[3]Нарешті ти знудились. \w5Може, тепер вийде спокійно попрацювати.\w9\w9\e"	
+		}	
+	}
+}
+
+
+//--OnVanishCancel
+//If you select Uninstall from the menu, but decide not to do it.
+
+OnVanishCancel
+{
+	if destroyed == 1
+	{
+		"\s[21]* (Ще ні.)\e"
+	}
+	elseif Pastel == "on"
+	{
+		"\0\s[58]...\e"
+	}
+	elseif gasterpunch > 7
+	{
+		"%(fearful)* (Тобі цікаво, чи він не розчарувався.)\e"
+	}
+	else
+	{
+		if googlied == 1
+		{
+		"%(googly)* (Він зітхає.)\n\n\w6Гаразд. \w5Схоже, мені доведеться почекати, поки тобі не стане настільки нудно, що ти відстанеш від мене ннзавжди.\e"
+		}
+		elseif sleeping == 1
+		{
+			"Мммф... \w6хррр.... \w6хррр...\w9\w9\e"
+		}
+		else
+		{
+		"\s[0]\i[68]\i[91]\i[75]* (Він зітхає.)\n\n\w6Гаразд. \w5Схоже, мені доведеться почекати, поки тобі не стане настільки нудно, що ти відстанеш від мене ннзавжди.\e"
+		}
+	}
+}
+
+//--TalkVanishButtonHold
+//I believe this calls if you click and hold the button on either the menu option for uninstalling them, or possibly the option itself in the window that comes up.
+
+TalkVanishButtonHold
+{
+	"...\e"
+}
+
+
+ //---- OnVanished -----------------------------------------
+ //OnVanished is a weird little function. Basically, if you uninstall a ghost, it'll automatically go back to the last ghost you were using. They'll then say this line of dialogue about the ghost you just uninstalled. Make sure to specify a surface immediately.
+ 
+OnVanished
+ {
+	 if destroyed == 1
+	 {
+		 "\0\s[21]* (%(reference0) впав.)\n\n\w6* (Можливо, він буде наступним.)\e"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]Ох, %(reference0)... \w6гадаю, у тебе були на це причини.\e"
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "\0%(fearful)* (Тобі цікаво, чи бачив він, що ти зробили з %(reference0).)\e"
+	 }
+	 else
+	 {
+		 if skelefamily == 1
+		 {
+			 "\1\s[251]\i[56]\i[50]%(p)\i[103]ОВ! А ЩО СТАЛОСЬ?\w8\n\n%(s)\i[72]\i[100]де вони?\w8\0\s[57]\i[90]%(reference0)? \w5Людина від них втомилася.\w8\1\s[251]\i[100]\i[71]\i[55]\i[61]\n\n%(s)а від нас втомиться?\w8\0\s[0]\i[68]\n\nНе можу знати напевне.\w8\1\s[202]\i[57]\i[52]\n\n%(p)ОВ, СПОДІВАЮСЬ, ЩО НІ...\e"
+		 }
+		 else
+		 {
+			"\0\s[0]\i[68]\i[93]%(reference0) повезло, так як ти більше не мучитимеш їх. \w5\s[0]\i[93]\i[63]Не підкажеш, скільки EXP ти втратили?\e"	 
+		 } 
+	 }
+	//reference0 here is the name of the other ghost.
+}
+
+
+//**** Mail Checking *******************************************************************
+//The next set of functions have to do with checking your email.
+
+
+//*********************Advanced User Info*******************************
+//To set this up, you're going to need to find your POP settings for your email account. Googling your provider + POP should bring it up pretty quick. Once you have the info, you'll go to the right click menu, options, then preferences. A big menu should pop up, and you should see POP in the left side. Click that, and input all the info from the POP page you looked up for your account. Tell your ghost to check your email, and if it works, then congratulations!
+//***********************************************************************
+
+
+//Note to self: do brother versions for mail checking. Wait... how are they doing mail checks without the right click menu...?
+
+
+ //---- OnBIFFBegin ---------------------------------------------------------------
+ //When you first tell the ghost to check your email.
+ 
+OnBIFFBegin
+ {
+	if googlied == 1
+	{
+	googlied = 0
+
+	"\0\s[0]\i[79]* Він знімає іграшкові очі.\n\n\w5"	
+	}
+	--
+	if sleeping == 1
+	{
+	sleeping = 0
+
+	"\s[36]Умг-! \w5Що? \w5Я не спав. \w6Гмх... поглянемо...\![raise,OnWakingUp]\w7\w7\n\n"
+	}
+	--
+	if solobro == 1
+	{
+		if Sixbones == "on"
+		{
+			"* (Нє.)\w8\w8\-"
+		}
+		else
+		{
+			"\1\s[200]\i[81]\i[73]\i[56]\i[53]* (Ти просиш перевірити електронну пошту.)"
+			--
+			if sansissleeping == 1
+			{
+				sansissleeping = 0
+				
+				"\w7\n\n\s[233]* (Здається, ти його розбудили...)\n\n"
+			}
+			--
+			"\w8\s[202]\i[81]\i[73]\i[56]\i[53]\n\n%(p)ТО ЩО?\w6\n\n\s[200]\i[81]\i[73]\i[56]\i[53]%(s)що це значить?\w7\n\n%(d)* (Ти думаєш, як це пояснити... \w5а потім вирішуєш, що все зробиш самотужки.)\e"
+		}
+	}
+	elseif destroyed == 1
+	 {
+		 "%(destroy)\n\n* (Нікчемний. \w5Ти можеш перевірити самотужки.)\e"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]Людино, я з радістю перевірю твою пошту...\e"
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)Ти просиш мене перевірити твою пошту...? \w5Це... \w5звучить дивно, але... \w5гаразд...\e"
+	 }
+	 else
+	 {
+		 if wherearemyclones == 1
+		 {
+			 "Що? Неважливо. Ну і добре.\e"
+		 }
+		 else
+		 {
+			"\0\s[0]\i[68]\i[93]Впадлу самим перевірити? \w5\s[5]\i[88]\i[6]\i[70]\i[100]Звісно, просто пошли вірного песика-монстра це зробити. \w5Інших справ у мене ж немає...\e"
+			 
+			 "\0\s[0]\i[68]\i[93]Хочеш, щоб я перевірив твою пошту? \w5\s[0]\i[93]\i[6]\i[70]\i[76]Люди НАСТІЛЬКИ ліниві? \w4\w5\s[9]\i[51]\i[2]Добре, схоже, у мене нема вибору...\e" 
+		 }	 
+	 }
+ }
+
+ 
+ //---- OnBIFFComplete ---------------------------------------------------------------
+ //After they've succeeded in checking your mail, they'll report back with how many new emails you have.
+ 
+OnBIFFComplete
+ {
+	if reference0 == 0 //If you have no new mail.
+ 	{
+		if solobro == 1
+		{
+			"%(broidles)* (Нема нових листів.)\e"
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (Нема нових листів.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]На жаль, нових листів не надійшло.\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Я не побачив нових листів...\e"
+		}
+		else
+		{
+			"\0\s[0]\i[68]\i[93]У тебе нема нових листів.\e"
+			--
+			if skelefamily == 1
+				{
+					"\w7\1\s[251]\i[103]\i[73]%(p)ЩО ТАКЕ 《ПОШТА》?\w8\0\s[57]\n\nТшш."
+				}
+			--
+			"\e"
+		}
+	}
+	elseif reference0 == 1 //If you have one new email.
+ 	{
+		if solobro == 1
+		{
+			"%(broidles)* (Один новий лист.)\e"
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (Один новий лист.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]\i[61]\i[3]Там новий лист.\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Тобі надійшов новий лист.\e"
+		}
+		else
+		{
+			"\0\s[0]\i[62]\i[85]Вітаю, \haу тебе один непрочитаний лист.\e"
+			--
+			if skelefamily == 1
+				{
+					"\w7\1\s[251]\i[103]\i[73]%(p)ЩО ТАКЕ 《ПОШТА》?\w8\0\s[57]\n\nТшш."
+				}
+			--
+			"\e"
+		}
+	}
+	elseif reference0 > 1 && reference0 < 11 //If you have more than one email but less than eleven.
+	{
+		if solobro == 1
+		{
+			"%(broidles)* (%(reference0) нових листів.)\e"
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (%(reference0) нових листів.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]\i[61]\i[3]У тебе %(reference0) нових листів.\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Я помітив %(reference0) нових листів.\e"
+		}
+		else
+		{
+			"\0\s[0]\i[62]\i[85]%(reference0) нових листів, \w5за моїми підрахунками."
+			--
+			if skelefamily == 1
+				{
+					"\w7\1\s[251]\i[103]\i[73]%(p)ЩО ТАКЕ 《ПОШТА》?\w8\0\s[57]\n\nТшш."
+				}
+			--
+			"\e"
+		}
+		//reference0 here stores the amount of new email it finds.
+	}
+	elseif reference0 > 50
+	{
+		if solobro == 1
+		{
+			"%(broidles)* (%(reference0) нових листів.)\e"
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (%(reference0) нових листів.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]У тебе так багато не прочинатих листів, мій друже людино. \w5%(reference0) за моїми підрахунками.\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)%(reference0) нових лисиів... \w6Я мало в них не втонув.\e"
+		}
+		else
+		{
+			"\0\s[0]\i[62]\i[84]\i[93]%(reference0) нових листів? \w6Ти коли в останнє перевіряли пошту?"
+			--
+			if skelefamily == 1
+				{
+					"\w7\1\s[251]\i[103]\i[73]%(p)ЩО ТАКЕ 《ПОШТА》?\w8\0\s[57]\n\nТшш."
+				}
+			--
+			"\e"
+		}
+	}
+ 	else //For any other number of emails.
+	{
+		if solobro == 1
+		{
+			"%(broidles)* (%(reference0) нових листів.)\e"
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (%(reference0) нових листів.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]\i[61]\i[3]%(reference0) нових листів.\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)%(reference0) нових листів.\e"
+		}
+		else
+		{
+			"\0\s[0]\i[62]\i[85]%(reference0) нових листів. \w6\s[0]\i[68]Це все?"
+			--
+			if skelefamily == 1
+				{
+					"\w7\1\s[251]\i[103]\i[73]%(p)ЩО ТАКЕ 《ПОШТА》?\w8\0\s[57]\n\nТшш."
+				}
+			--
+			"\e"
+		}
+ 	}
+}
+
+ //---- OnBIFFFailure ---------------------------------------------------------------
+ //Various error messages that can happen when your ghost tries to connect to an email account.
+ 
+OnBIFFFailure
+ {
+	if reference0 == "timeout" //If the connection times out.
+ 	{
+		if solobro == 1
+		{
+			"%(broidles)* (З'єднання обірвалось.)\e"
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (З'єднання обірвалось.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]На жаль, з'єднання обірвалось...\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)З'єднання обірвалось... \w5до речі, я не можу на це впливати...\e"
+		}
+		else
+		{
+ 		"\0\s[0]\i[68]\i[90]З'єднання обірвалось. \w5\i[80]Яка ж марна трата часу.\e"
+		}
+	}
+ 	elseif reference0 == "kick" //If the account blocks the ghost from accessing it. I think gmail may do this at first to try and protect your account from unapproved applications using it.
+	{
+		if solobro == 1
+		{
+			"%(broidles)* (До акаунту відсутній доступ.)\e"
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (До акаунту відсутній доступ.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]Не можу отримати доступ... \w5перевір доступність у налаштуваннях пошти.\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Не можу отримати доступ... \w5І я безпоняття чому, \w5можливо, це через налаштування безпеки.\w5 Без сенсу звинувачувати мене у цьому чи якось за це карати, \w5усе одно це не вирішить проблему...\e"
+		}
+		else
+		{
+			"\0\s[0]\i[68]\i[90]Не можу отримати доступ. \w5Упевнені, що не стоїть блокування доступу від сторонніх програм? \w5\s[0]\i[3]\i[91]Можеш перевірити цей параметр у налаштуваннях безпечи. \w6\s[6]\i[68]Хоча, мені все одно.\e"
+		}	
+ 	}
+	elseif reference0 == "defect" //If the information put into the POP menu is wrong.
+ 	{
+		if solobro == 1
+		{
+			"%(broidles)* (Дані пошти введені неправильно.)\n\n\w5* (Тобі слід перевірити POP меню.)\![open,configurationdialog]\e"
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (Дані пошти введені неправильно.)\n\n\w5* (Тобі слід перевірити POP меню.)\![open,configurationdialog]\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]Здається, в деяких налаштуваннях ти ввели неправильно обликовий запис. \w5Може перевіриш їх?\![open,configurationdialog]"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Схоже, ти допустили помилку при введенні даних пошти. \w5Можеш перевірити POP меню, щоб упевнитись у цьому.\![open,configurationdialog]\e"
+		}
+		else
+		{
+			"\0\s[0]\i[68]\i[90]Не можу отримати доступ, \w5бо, скоріш за все, ти ввели неправильні дані у POP меню. \w5Перевір їх і спробуй ще раз.\![open,configurationdialog]\e"	
+		}
+		//Note that this ends with \![open,configurationdialog]. This will open up the preferences menu I described above automatically.
+	}
+ 	else //if there's some other kind of error.
+	{
+		if solobro == 1
+		{
+			"%(broidles)* (Сталася помилка з %(reference[0]).)\e"
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (Сталася помилка з %(reference[0]).)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]Не можу підключитися до облікового запису... \w5Усе що я знаю, виникла помилка %(reference[0]).\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Не виходить підключитися до облікового запису... \w5Видає помилку %(reference[0])... \w5Це все, що мені відомо.\e"
+		}
+		else
+		{
+		"\0\s[0]\i[68]\i[75]\i[90]Не виходить підключитися. \w5Видає помилку %(reference[0]). \w5\0\s[0]\i[93]Можливо перевіриш, що це значить, перш ніж пробувати ще раз.\e"
+		}
+		//reference0 here stores the error message the email server would have given the ghost, hopefully.
+ 	}
+}
+
+
+ //**** Network Update *****************************************************************
+ //The following functions are for the Network Update of your ghost, where it will connect to your website, check for new files, and update itself.
+ //You can easily test these messages using the Developer panel. Go to Open at the bottom of it and choose one of the four Update Event options to simulate a Ghost's update process.
+
+ 
+ //---- OnUpdateBegin -------------------------------------------------------------
+ //When you first tell your ghost to update. Note that they end with \w8 to give a little breather time.
+ 
+OnUpdateBegin
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1\s[250]* (Можливо, вийде оновлення, яке це виправить...)\w8\e"
+		 }
+		 elseif sansissleeping == 1
+		 {
+			 "%(sleepysansidles)* (Він зараз дуже заклопотаний.. \w5можеш перевірити оновлення самотужки.)\w8\e" 
+		 }
+		 else
+		 {
+			 "\1\s[202]\i[58]\i[53]\i[81]%(p)ЩО САМЕ ПОТРІБНО ЗРОБИТИ?\w8\n\n\s[200]\i[58]\i[53]\i[81]%(d)* (Вони не розуміють... \w5краще перевірь оновлення самостійно.)\w8\e" 
+		 }
+	 }
+	 else
+	 {
+			if googlied == 1
+			{
+			googlied = 0
+
+			"\0\s[0]\i[79]* Він знімає іграшкові очі.\n\n\w5"	
+			}
+			--
+			if sleeping == 1
+			{
+			sleeping = 0
+		
+			"\s[36]Умг-! \w5Що? \w5Я не спав. \w6Гмх... поглянемо...\![raise,OnWakingUp]\w7\w7\n\n"
+			}
+			--
+		 if destroyed == 1
+		 {
+			 "\s[21]* (Він нездара.)\n\n\w6* (Краще перевір оновлення самостійно.)\w8\e"
+		 }
+		 elseif Pastel == "on"
+		 {
+			 "\0\s[58]Друже, зараз перевірю оновлення для тебе.\w6\e"
+		 }
+		 elseif gasterpunch > 7
+		 {
+			 "%(fearful)Цікаво, чи є оновлення...? \w5Що ж... \w5зараз перевірю...\w8\e"
+		 }
+		 else
+		 {
+			 if wherearemyclones == 1
+			 {
+				 "\s[51]Що? Ага. Байдуже. Зараз гляну...\w8\e"
+			 }
+			 else
+			 {
+				 if skelefamily == 1
+				 {
+					 "\0\s[57]\i[2]Гараз, я зараз це зроблю. А ви обоє, поки ведіть себе тихо.\w8\1\s[251]\i[103]%(p)А ЩО ТИ РОБИТИМЕШ?\w8\0\s[57]\n\nЛюдина просить перевірити оновлення.\w8\1\s[251]\i[72]\i[100]\n\n%(s)може помогти?\w8\0\s[57]\i[62]\n\nНі, тому й попросив вас тихо посидіти.\w8\1\s[251]\i[50]\i[56]\i[103]\n\n%(p)А МОЖНА ПОДИВИТИСЯ, ЯК ТИ ЦЕ РОБИШ?\w8\0\s[100]\i[53]\i[39]\i[105]\n\n.\w5.\w5.\w5Так.\w8\e"
+					 
+					 "\1\s[251]\i[50]\i[73]%(s)\i[100]можна поглянути, як ти робиш оновлення?\w8\0\s[100]\i[53]\i[39]\i[105]...Як хочете.\w9\1\s[251]\i[103]\i[60]\n\n%(p)А ЩО ТАКЕ ОНОВЛЕННЯ?\w9\0\s[57]\i[62]\n\nВи все одно не розумієте, навіть якщо поясню. \w5Тому посидіть тихо і не відволікайте.\w8\e"
+				 }
+				 else
+				 {
+					"\0\s[0]\i[68]\i[93]Гадаєш, щось нове вийшло? \w5Малоймовірно, але перевірю.\w8\e"
+		
+					"\0\s[0]\i[68]\i[93]Перевірити, чи є оновлення? \w5Та добре, якщо наполягаєш.\w8\e"	 
+				} 
+			 }	 
+		 }	 
+	 }
+ }
+
+ //---- OnUpdateReady ---------------------------------------------------------
+ //If the ghost finds new files to update with.
+ 
+OnUpdateReady
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			"\1\s[250]* (Вийшло оновлення... \woа працює?)\w8\e" 
+		 }
+		 elseif sansissleeping == 1
+		 {
+			 "%(sleepysansidles)* (Є оновлення.)\w8\e"
+		 }
+		 else
+		 {
+			 "%(broidles)* (Є оновлення.)\w8\e"
+		 }
+	 }
+	 elseif destroyed == 1
+	 {
+		 "\s[21]* (Є оновлення.)\w8\e"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]\i[61]\i[3]Ох, щось змінилося.\w8\e"
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)Хммпомінялочщось помінялось.\w8\e"
+	 }
+	 else
+	 {
+		 if wherearemyclones == 1
+			 {
+				 "\s[51]Ага, нові файли... скоро додам...\n\n\w7* (Він часто відволікається...)\w8\e"
+			 }
+		else
+			 {
+				"\0\s[0]\i[62]\i[85]Хмм...схоже, все ж є оновлення.\w8\e"
+		 
+				"\0\s[0]\i[62]\i[85]\i[91]Схоже, є все ж є якісь оновлення. \w5Хмм.\w8\e" 
+			 }	
+	 }
+
+	//%(reference0) stores the number of new files. Avoided to duck around the files/file(s) problem.
+ }
+
+ //---- OnUpdate.OnDownloadBegin ------------------------------------------------
+ //This dialogue plays when they begin downloading a new file.
+ //reference0 - file being downloaded
+ //reference1 - number of file being downloaded, as in "this is file 1 out of 9"
+ //reference2 - overall number of files to download, counting zero. so if there are ten files, it'll display as 9.
+ //reference3 - what's being updated - ghost, shell, balloon, plugin, headline, baseware
+
+ //can't believe i had to try and untangle kawari from a totally different ghost to get this going. What a giant headache this was! Big thanks to Malakin for helping me figure it out and also helping me set up the pretty ascii box.
+
+ //Reference starting point, man kawari is weird.
+ /*
+ TalkDownloadBegin : (
+	\t\_q【更新プロセス】：${System.Request.Reference0}\n\n
+	$(inc Update_Process 1)
+	$(set Update_Rest ${UpdateFileTotal})$(dec Update_Rest ${Update_Process})
+	$(set PointA 1)$(while $[ ${PointA} <= ${Update_Process} ] "■"$(inc PointA 1) )
+	$(set PointB 1)$(while $[ ${PointB} <= ${Update_Rest} ] "□"$(inc PointB 1) )
+	\_q)\e
+*/
+ 
+ 
+OnUpdate.OnDownloadBegin
+ { 
+ 
+		"\_qDownloading: %(reference0)\n\n"
+		 --
+		 //okay, you can use the %(reference) envelope here to display the value, but you can't actually DO anything with it as is. You have to convert it into an integer using TOINT, THEN you can use it in functions and such. I should get back to that one person trying to do that whack a mole game with this info, this was the exact same problem they ran into.
+		 //+ 1 because otherwise the count starts at 0 and it looks weird. Basic format is variablename = TOINT(target you're turning into an integer, in this case the references)
+		 
+		Update_Process = TOINT(reference1) + 1
+		Update_Total = TOINT(reference2) + 1
+		Update_Remaining = Update_Total - Update_Process
+		
+		//defining starting points
+		PointA = 1 
+		PointB = 1
+		PointC = 1
+		PointD = 1
+		
+		//defining text buffers beforehand, otherwise they don't display right
+		_txt = ""
+		_lowerbar = "└"
+		_topbar = "┌"
+		
+		//loop calculates how many check boxes to display based on the variables above, the if check is for displaying the ascii border on the sides
+		while PointA <= Update_Process 
+		{
+		if PointD == 19
+			{
+			_txt += "││"
+			PointD = 2
+			}
+		else
+			{
+			PointD++
+			}
+		
+		_txt += "☑" 
+		PointA++ 
+		} 
+		//see above except for blank boxes
+		while PointB <= Update_Remaining 
+		{
+			if PointD == 19
+			{
+			_txt += "││"
+			PointD = 2
+			}
+		else
+			{
+			PointD++
+			}
+		_txt += "☐" 
+		PointB++ 
+		}
+		//top and bottom border
+		while PointC <= Update_Total && PointC <= 18
+		{
+		_topbar += "─"
+		_lowerbar += "─"
+		PointC++ 
+		}
+		//finishing corners
+		_lowerbar += "┘"
+		_topbar += "┐" //this is the problem
+		//spacing for long updates
+		if Update_Total > 18
+		{
+			while PointD <= 18
+			{
+			_txt += "－" //so is this
+			PointD++
+			} 	
+		}
+		--
+		//using the text buffers to display the correct number of boxes
+		"%(_topbar)\n│%(_txt)│\n%(_lowerbar)\n%(Update_Process) of %(Update_Total)"
+		--
+		//flavortext - i don't want to lose this, i hope there's a way i can keep all of it
+		
+		 	if "aitalk" _in_ reference0 //this is checking to see what kind of files are being downloaded. In this case, it's looking for files called aitalk in the download queue.
+			//Pretty sure you can't add operators to this line.
+			{
+				if solobro == 1
+				{
+					""
+				}
+				elseif Pastel == "on"
+				{
+					"\n\n\_q\0\s[58]* (Схоже, він може сказати, ще кілька випадкових фраз.)"
+				}
+				else
+				{
+						if gasterpunch > 7
+					{
+						"\n\n\_q%(fearful)* (Схоже, він може сказати, ще кілька випадкових фраз.)"
+					}
+					else
+					{
+					"\n\n\_q\0\s[0]\i[62]\i[85]* (Схоже, він може сказати, ще кілька випадкових фраз.)"
+					}
+				}
+			}
+			elseif "mouse" _in_ reference0
+			{
+				if solobro == 1
+				{
+					""
+				}
+				elseif Pastel == "on"
+				{
+					"\n\n\_q\0\s[58]* (Ти відчуваєш, що він по різному реагуватиме на поглажування та удари.)"
+				}
+				else
+				{
+					if gasterpunch > 7
+					{
+						"\n\n\_q%(fearful)* (Ти відчуваєш, що він по різному реагуватиме на поглажування та удари.)"
+					}
+					else
+					{
+					"\n\n\_q\0\s[0]\i[62]\i[85]* (Ти відчуваєш, що він по різному реагуватиме на поглажування та удари.)"
+					}
+				}
+			}
+			elseif "menu" _in_ reference0
+			{
+				if solobro == 1
+				{
+					""
+				}
+				elseif Pastel == "on"
+				{
+					"\n\n\_q\0\s[58]* (Здається, меню змінилося.)"
+				}
+				else
+				{
+					if gasterpunch > 7
+					{
+						"\n\n\_q%(fearful)* (Здається, меню змінилося.)"
+					}
+					else
+					{
+					"\n\n\_q\0\s[0]\i[62]\i[85]* (Здається, меню змінилося.)"
+					}
+				}
+			}
+			elseif "bootend" _in_ reference0
+			{
+				if solobro == 1
+				{
+					""
+				}
+				elseif Pastel == "on"
+				{
+					"\n\n\_q\0\s[58]* (Тобі здається, що він може розмовляти на різні теми, коли завантажуєш, або закриваєш його.)"
+				}
+				else
+				{
+					if gasterpunch > 7
+					{
+						"\n\n\_q%(fearful)* (Тобі здається, що він може розмовляти на різні теми, коли завантажуєш, або закриваєш його.)"
+					}
+					else
+					{
+					"\n\n\_q\0\s[0]\i[62]\i[85]* (Тобі здається, що він може розмовляти на різні теми, коли завантажуєш, або закриваєш його.)"
+					}
+				}
+			}
+			else //for files not specified above
+			{
+			""
+			} 
+		
+		--
+		"\w5\e"
+
+	 /*
+	 if solobro == 1
+	 {
+		 "...\e"
+	 }
+	 else
+	 {
+		 	if "aitalk" _in_ reference0 //this is checking to see what kind of files are being downloaded. In this case, it's looking for files called aitalk in the download queue.
+			{
+				if destroyed == 1
+				{
+					"...\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)* (Здається, він може сказати щось випадкове.)\e"
+				}
+				else
+				{
+				"\0\s[0]\i[62]\i[85]* (Здається, він може сказати щось випадкове.)\e"
+				}
+			}
+			elseif "mouse" _in_ reference0
+			{
+				if destroyed == 1
+				{
+					"...\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)* (Ти відчуваєш, що він по різному реагуватиме на поглажування та удари.)\e"
+				}
+				else
+				{
+				"\0\s[0]\i[62]\i[85]* (Ти відчуваєш, що він по різному реагуватиме на поглажування та удари.)\e"
+				}
+			}
+			elseif "menu" _in_ reference0
+			{
+				if destroyed == 1
+				{
+					"...\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)* (Здається, меню змінилося.)\e"
+				}
+				else
+				{
+				"\0\s[0]\i[62]\i[85]* (Здається, меню змінилося.)\e"
+				}
+			}
+			elseif "bootend" _in_ reference0
+			{
+				if destroyed == 1
+				{
+					"...\e"
+				}
+				elseif gasterpunch > 7
+				{
+					"%(fearful)* (Тобі здається, що він може розмовляти на різні теми, коли завантажуєш, або закриваєш його)\e"
+				}
+				else
+				{
+				"\0\s[0]\i[62]\i[85]* (Тобі здається, що він може розмовляти на різні теми, коли завантажуєш, або закриваєш його)\e"
+				}
+			}
+			else //for files not specified above
+			{
+			"...\e"
+			}  
+	 }
+	 */
+ }
+
+ //---- OnUpdate.OnMD5CompareBegin ---------------------------------------------------
+ //This checks the hash value of the files in the directory and the files listed in updates.dau, I believe. It will do this for every file the user downloads.
+ 
+OnUpdate.OnMD5CompareBegin
+ {
+	""
+ }
+
+ //---- OnUpdate.OnMD5CompareComplete --------------------------------------------------
+ //After they've checked the MD5 value and it matches.
+ 
+OnUpdate.OnMD5CompareComplete
+ {
+	""
+}
+
+ //---- OnUpdate.OnMD5CompareFailure ---------------------------------------------------
+ //If the MD5 values don't match.
+ 
+OnUpdate.OnMD5CompareFailure
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1\s[250](%(reference0) не збігається.)\e"
+		 }
+		 elseif sansissleeping == 1
+		 {
+			 "%(sleepysansidles)* (%(reference0) не збігається.)\e"
+		 }
+		 else
+		 {
+			 "%(broidles)* (%(reference0) не збігається.)\e"
+		 }
+	 }
+	 elseif destroyed == 1
+	 {
+		 "\s[21]* (%(reference0) не збігається.)\w8\w8\e"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]Здається, %(reference0) не збігається...\w8\w8\e"
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)Виникла проблема з %(reference0)...\w8\w8\e"
+	 }
+	 else
+	 {
+		if wherearemyclones == 1
+		{
+			"\s[51]%(reference0) не збігається...\w8\w8\e"
+		}
+		else
+		{
+			"\0\s[0]\i[68]\i[75]\i[90]%(reference0) належним чином не співпадає... \w5і це проблема.\w8\w8\e"
+		} 
+	 }
+ }
+
+ //---- OnUpdateFailure -------------------------------------------------------------
+ //Error messages if the update process fails in some way.
+ 
+OnUpdateFailure
+ {
+	 
+	 _file = SPLITPATH(reference1)[2] + SPLITPATH(reference1)[3] //This gets the name and extension of the offending file
+	 
+	if reference0 == "timeout" //if the connection times out
+ 	{
+		if solobro == 1
+		{
+			if Sixbones == "on"
+			{
+				"\1\s[250]* (З'єднання перервалось.)\e"
+			}
+			elseif sansissleeping == 1
+			{
+				"%(sleepysansidles)* (Схоже, з'єднання перервалося.)\e"
+			}
+			else
+			{
+				"%(broidles)* (Схоже, з'єднання перервалося.))\e"
+			}
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (З'єднання перервалось.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]Мій друже людино, на жаль, зв'язок перервався.\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)До речі, \w5я не можу це контролювати, \w5але, \w5з'єднання обірвалось...\e"
+		}
+		else
+		{
+			if wherearemyclones == 1
+			{
+				"\s[51]З'єднання перервалось... \w8\n\n* (Він усе ще майже не звертає уваги...)\w8\w8\e"
+			}
+			else
+			{
+				"\0\s[0]\i[68]\i[90]\i[75]Хмм... \w5з'єднання обірвалось."
+				--
+				if skelefamily == 1
+				{
+				"\w8\1\s[251]\i[53]\i[72]\i[61]%(s)\i[100]ти зробив щось не так?\w8\0\s[57]\i[62]\i[91]\n\nНі, я не можу ніяк на це вплинути."	
+				}
+				--
+				"\e"
+			}
+		}	
+	}
+ 	elseif reference0 == "md5 miss" //This is the final message displayed when you've run into an md5 error below at some point.
+	{
+		if solobro == 1
+		{
+			if Sixbones == "on"
+			{
+				"\1\s[250]* (Оновлення не вийде завершити, якщо не збережеться файл %(_file). \w5краще повідом про це Лорі.)\e"
+			}
+			elseif sansissleeping == 1
+			{
+				"%(sleepysansidles)* (Оновлення не вийде завершити, якщо не збережеться файл %(_file). \w5краще повідом про це Лорі.)\e"
+			}
+			else
+			{
+				"%(broidles)* (Оновлення не вийде завершити, якщо не збережеться файл %(_file). \w5краще повідом про це Лорі.)\e"	
+			}
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (Оновлення не вийде завершити, якщо не збережеться файл %(_file))\n\n\w5* (Можеш написати про це Лорі.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]Схоже, що файл %(_file) не співпадає... \w6\i[3]\i[61]Рекомендую зв'язатися з Лорі щодо цього... \w5Але без грубощів. \w5Робота над привидом дуже кропітка, особливо для копит.\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Я не зможу завершити оновлення, якщо файл %(_file) не оновиться... \w6тобі слід звернутися до Лорі, щоб розібратися з цим. \w6Сам я нічого не вдію...\e"
+		}
+		else
+		{
+			if wherearemyclones == 1
+			{
+				"\s[51]%(_file) не зберігається... Поясни ситуацію Лорі.\w7\n\n* (Він не відривається від телефону...)\e"
+			}
+			else
+			{
+			"\0\s[0]\i[68]\i[90]\i[75]Я не зможу завершити оновлення, так як файл %(_file) не зберігається... \w5\0\s[0]\i[3]\i[91]зв'яжися з Лорі щодо цього. \w5Скоріш за все, вона десь не там наклацала копитами."
+				--
+				if skelefamily == 1
+				{
+				"\w8\1\s[251]\i[103]\i[60]%(p)ХТО ТАКА ЛОРІ?\w8\0\s[57]\i[62]\n\nПоговоримо про це якось іншим разом."	
+				}
+				--
+				"\e"			
+			}	
+		}
+ 	}
+	else //for other errors
+ 	{
+		if solobro == 1
+		{
+			if Sixbones == "on"
+			{
+				"\1\s[250]* (Оновлення не вдалося .)\n\n\w5* (Виникла помилка %(reference0).)"
+			}
+			elseif sansissleeping == 1
+			{
+				"%(sleepysansidles)* (Не вийшло завершити оновлення.)\n\n\w5* (Виникла помилка %(reference0).)\e"
+			}
+			else
+			{
+				"%(broidles)* (Не вийшло завершити оновлення.)\n\n\w5* (Виникла помилка %(reference0).)\e"
+			}
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (Неможливо завершити оновлення.)\n\n\w5* (Виникла помилка %(reference0).)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]На жаль, через помилку %(reference0) неможливо завершити оновлення...\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Не виходить завершити оновлення... \w5Виникла помилка %(reference0). \w5Тобі доведеться самостійно вияснити причину... \w5Бо я не можу.\e"
+		}
+		else
+		{
+			if wherearemyclones == 1
+			{
+				"\s[51]Помилка %(reference0)...\w7\n\n* (Це все що він сказав...won'не відриваючись від телефону.)\e"
+			}
+			else
+			{
+				"\0\s[0]\i[68]\i[90]\i[75]Хмм... \w5Виникла помилка %(reference0). \w5\0\s[0]Займись виправленням."
+				--
+				if skelefamily == 1
+				{
+				"\w8\1\s[251]\i[53]\i[72]\i[61]%(s)\i[100]ти зробив щось не так?\w8\0\s[57]\i[62]\i[91]\n\nНі, я не можу це контролювати."	
+				}
+				--
+				"\e"
+			}
+		}
+	}
+ }
+
+ 
+ //---- OnUpdateComplete -------------------------------------------------------------
+//When the ghost has finished the update process.
+
+OnUpdateComplete
+ {
+	if reference0 == "none" //if the ghost had nothing to update with
+ 	{
+		if solobro == 1
+		{
+			if Sixbones == "on"
+			{
+				"\1\s[250]* (Це вже не виправити... \w6ніяк...)\e"
+			}
+			elseif sansissleeping == 1
+			{
+				"%(sleepysansidles)* (Нема оновлених файлиів.)\e"
+			}
+			else
+			{
+				"%(broidles)* (Нема оновлених файлів.)\e"	
+			}
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (Немає змін у файлах.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]На жаль, оновлених файлів немає.\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Не схоже, що файли міняли.\e"
+		}
+		else
+		{
+			if wherearemyclones == 1
+			{
+				"\s[51]Нема оновлень.\w6\n\n* (Він знову залип у телефон.)\e"
+			}
+			else
+			{
+			"\0\s[0]\i[68]Файли не оновлювали.\e"
+			
+			"\0\s[0]\i[68]\i[93]Нема оновлень.\e"	
+			}
+			
+		}
+	}
+ 	else //if the ghost has updated successfully
+	{
+		if ISVAR("petstuck") == 0; petstuck = 0
+		--
+		if solobro == 1
+		{
+			if Sixbones == "on"
+			{
+				"\1\s[250]* (Оновлення пройшло як слід, але чому усе досі виглядає так...? \w5Чому...?)%(changelogask)\e"
+			}
+			elseif sansissleeping == 1
+			{
+				"%(sleepysansidles)* (Оновлення завершено.)%(changelogask)\e"
+			}
+			else
+			{
+				"%(broidles)* (Оновлення завершено.)%(changelogask)\e"
+			}
+		}
+		elseif destroyed == 1
+		{
+			"\s[21]* (Оновлення завершено.)%(changelogask)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]Оновлення завершено!%(changelogask)\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Усе успішно оновилося. \w4Сподіваюсь, ти задоволені.%(changelogask)\e"
+		}
+		else
+		{
+			if wherearemyclones == 1
+			{
+				"\s[51]Готово.\w7\n\n* (Він не те щоб звертає увагу...)%(changelogask)\e"
+			}
+			else
+			{
+			"\0\s[0]\i[62]\i[85]Оновлення пройшло успішно."
+			--
+			if skelefamily == 1
+			{
+				"\w7\1\s[251]\i[103]\i[73]%(p)А ЦЕ ЯК?\w8\0\s[57]\n\nЯ не зможу вам пояснити. \w5Просто поводьтесь як завжди."
+			}
+			--
+			"%(changelogask)\e"
+			}	
+		}
+ 	}
+}
+
+changelogask
+{
+"\n\n\w8* (Відкрити журнал змін?)\n\n\![*]\q[Так,OnWhatChanged]\n\![*]\q[Ні,Nothin]\e"
+}
+
+OnWhatChanged
+{
+	"\![open,file,changelog.txt]\e"
+}
+
+Nothin
+{
+	""
+}
+
+
+ //**** Headlines and RSS Feeds *********************************************************
+ //This section has to do with the RSS feeds option on your ghost. If you drag and drop a url on them, they'll add it to a list you can access via the right-click menu, and they'll tell you the last set of updates for the site. This works best with RSS feeds I think, but you can experiment with other sites to see how it works.
+ //The headlines you see under the tab are in the headline folder under your base SSP install. So it'd be SSP\headlines. You should see the folders for each linked headline in there. I've very rarely ever messed with them or used them. Likewise, your RSS feeds you've added will be under SSP\rss and I don't think that option will appear in the headlines/RSS tab until you add an RSS feed to a ghost. If you want to clear your RSS feeds or headlines, just delete either of those two folders.
+ 
+
+ //---- OnHeadlinesenseBegin -----------------------------------------------------------
+ //This dialogue comes up when you select something in your RSS feed as an intro, like the other On[Thing]Begin things we've seen so far.
+ 
+OnHeadlinesenseBegin
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+			{
+				"\1\s[250]* (Здається, що ще не час, але...)"
+			}
+			elseif sansissleeping == 1
+			{
+				"%(sleepysansidles)* (Він спить... \w5можеш перевірити %(reference0) самостійно.)\e"
+			}
+			else
+			{
+				"%(broidles)* (Вони не знають, як перевірити %(reference0)... \w5глягь самі.)\e"
+			}
+	 }
+	 else
+	{
+		 if destroyed == 1
+		 {
+			 "%(destroy)\e"
+		 }
+		 elseif Pastel == "on"
+		 {
+			 "\0\s[58]Ах, %(reference0)...\e"
+		 }
+		 elseif gasterpunch > 7
+		 {
+			 "%(fearful)%(reference0)... \w5поглянемо...\e"
+		 }
+		 else
+		 {
+			 if googlied == 1
+			 {
+				 "%(googly)%(reference0), хмм?\e"
+			 }
+			 elseif sleeping == 1
+			 {
+				 "\s[36Угмм! \w6Що? \w6Що? \w5Я не сплю. \![raise,OnWakingUp]\w6Ммх... %(reference0), хмм...?\w6"
+			 }
+			 else
+			 {
+				"\0\s[3]%(reference0), хмм?\e"  
+			 }
+		 }
+	 }
+ }
+
+ //---- OnHeadlinesense.OnFind --------------------------------------------------------
+ //This actually displays the feed. My set-up for it is pretty simple but gets the job done, it just has the name of the feed, a line space, then a list of links.
+ 
+OnHeadlinesense.OnFind
+{
+	//----  What page You're on
+ 	if reference2 == "First" || reference2 == "First and Last"
+	{
+ 		//---- First page
+		"\0\b2%(reference0):"
+ 	}
+	elseif reference2 == "Next"
+ 	{
+		//---- Second page
+ 		"\0\b2%(reference0):"
+	}
+ 	elseif reference2 == "Last"
+	{
+ 		//---- Last page
+		"\0\b2%(reference0):"
+ 	}
+	--
+ 	//---- Headlines
+	"\n\n%reference3\n"
+ 	--
+	//---- Pages
+ 	if reference2 == "First" || reference2 == "Next"
+	{
+ 		//---- Bottom buttons
+		"\![*]\q[Наступний,] - \![*]\q[Досить,Headline_Cancel]\e"
+ 	}
+	else
+ 	{
+		//---- Bottom buttons
+ 		"\![*]\q[Досить,Headline_Cancel]\e"
+ 	}
+}
+
+
+Select.Headline_Cancel
+{
+	""
+}
+
+ //---- OnHeadlinesenseComplete -------------------------------------------------------
+ //This is an odd function. As far as I can gather, this is if the headline information gathering was successful, but there's no new information to report. Possibly if none of the feeds have updated? I'm a little fuzzy on this one.
+ 
+OnHeadlinesenseComplete
+ {
+	"\0\s[0]Нема оновлень. %(reference0).\e"
+	//reference0 here supposedly always stores the value no update? Again this isn't hugely clear from what I can see. Anyway, this dialogue has never come up for me while using a ghost, so perhaps someone else who runs into it can offer more clarity. For now, you can leave it as is, or write up something else in here if you like.
+ }
+
+ //---- OnHeadlinesenseFailure ---------------------------------------------------------
+ //This one is more clearly for when the ghost can't get the information it needs about the RSS feed in question.
+ 
+OnHeadlinesenseFailure
+  {
+	  googlied = 0
+	  
+	  if solobro == 1
+	  {
+			
+				"\1* (Стрічку неможливо вивести.)\w5\n\n"
+				--
+				if reference0 == "can't download" //if they can't download the rss feed for some reason
+				{
+					"* (Неможливе завантаження належним чином.)"
+				}
+				elseif reference0 == "can't analyze" //if they can't read the file for some reason
+				{
+					"* (Аналіз стрічки неможливий.)\n\n\w5* (Можливо, у тебе вийде її прочитати.)"
+				}
+				else //other errors
+				{
+					"* (Ти не знаєш чому.)"
+				}
+				--
+				"\e"
+	  }
+	  else
+	  {
+		  if destroyed == 1
+		  {
+				"\s[21]* (Стрічку неможливо вивести.)\w5\n\n"
+				--
+				if reference0 == "can't download" //if they can't download the rss feed for some reason
+				{
+					"* (Неможливе завантаження належним чином.)"
+				}
+				elseif reference0 == "can't analyze" //if they can't read the file for some reason
+				{
+					"* (Аналіз стрічки неможливий.)\n\n\w5* (Можливо, у тебе вийде її прочитати.)"
+				}
+				else //other errors
+				{
+					"* (Ти не знаєш чому.)"
+				}
+				--
+				"\e"
+		  }
+		  elseif Pastel == "on"
+		  {
+			  "\0\s[58]Ох, перепрошую. Не можу показати стрічку... \w6"
+			  --
+				if reference0 == "can't download"
+				{
+					"бо не завантажується належним чином."
+				}
+				elseif reference0 == "can't analyze"
+				{
+					"бо інформація, схоже, некоректна... \w6може вартувало б перевірити у чому проблема."
+				}
+				else
+				{
+					"і не знаю чому... \w5Вибач, друже."
+				}
+				--
+				"\e"
+		  }
+		  elseif gasterpunch > 7
+		  {
+				"%(fearful)Я не можу відобразити стрічку...\w5"
+				--
+				if reference0 == "can't download"
+				{
+					"бо вона не провантажується як слід."
+				}
+				elseif reference0 == "can't analyze"
+				{
+					"бо інформація, схоже, некоректна... \w6може вартувало б перевірити у чому проблема."
+				}
+				else
+				{
+					"не знаю чому... \w6і, якщо-що, звинувачення в мій бік не допоможуть..."
+				}
+				--
+				"\e"
+		  }
+		  else
+		  {
+			  "\0\s[0]\i[68]\i[75]\i[90]Хмм... \w5У мене не виходить відобразити стрічку як слід. \w5"
+				--
+				if reference0 == "can't download"
+				{
+					"Бо вона не проватажується, як треба."
+				}
+				elseif reference0 == "can't analyze"
+				{
+					"Інформація не виглядає коректною. \w5\s[0]\i[3]\i[91]Можливо, канал перемістився, або перестав функціонувати. \w6Можливо, краще спробувати додати канал повторно, \w5або ж видаліть його з папки rss в корені SSP і повторно завантажити.\w5"
+				}
+				else
+				{
+					"Не знаю чому. \w6І це дратує..."
+				}
+				--
+				"\e"
+		  }
+	  }
+	  
+}
+
+
+//**** Ghost Creation and Updating ******************************************************
+//These next few are related to creating updates2.dau and .nar files for your ghosts.
+
+
+ //---- OnUpdatedataCreating -----------------------------------------------------------
+ //This will begin the creation of the updates2.dau file.
+ 
+OnUpdatedataCreating
+ {
+	"* (Створення файлу для оновлення...)\e"
+ }
+
+ //---- OnUpdatedataCreated -------------------------------------------------------------
+ //After the updates2.dau file has been successfully created.
+ 
+OnUpdatedataCreated
+ {
+	"* (Створено оновлений файл.)\e"
+ }
+
+ //---- OnNarCreating ------------------------------------------------------------------
+ //Along the same lines, this is when they begin creating a .nar file for your ghost.
+ 
+OnNarCreating
+ {
+	"* (Створення файлу .nar...)\e"
+ }
+
+ //---- OnNarCreated -------------------------------------------------------------------
+ //After the nar file has been successfully created.
+ 
+OnNarCreated
+ {
+	"* (%(reference0) створено.)\e"
+	//reference0 here will be the filename of the nar you just created. It should drop the nar in the folder where all your ghosts are listed, ssp\ghost\.
+ }
+
+ 
+ //****　Clock Synchronization　******************************************************
+//**** 미카 (http://homepage2.nifty.com/ko-ki/)의 사전을 참고했습니다．감사＞こ 나무 성
+//This set of functions was done by the above Korean coder, I think. I'll leave their comment there untouched. 
+//If you right click your ghost and go into the Utilities menu, there's an option called NTP Time Sync. That's what this is for!
+ 
+
+ //----OnSNTPBegin ------------------------------------------------------------------
+ //As with the others you've seen above, this is the beginning bit of dialogue for this process.
+ 
+OnSNTPBegin
+ {
+	 if googlied == 1
+		{
+		googlied = 0
+
+		"\0\s[0]\i[79]* Він знімає іграшкові очі.\n\n\w5"	
+		}
+	--
+	if sleeping == 1
+		{
+		sleeping = 0
+	
+		"\s[36]Гмм-! \w5Що? \w5Я не сплю. \![raise,OnWakingUp]\w6Арм... гляньмо, що тут...\w7\w7\n\n"
+		}
+	--
+	 if destroyed == 1
+	 {
+		 "\s[21]* (Він марний. \w5Ти самостійно перевіряєш час.)\e"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]Проблеми з годинником? \w6З радістю допоможу.\e"
+	 }
+	 elseif solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1\s[250]Мгм.\w8\w8\-"
+		 }
+		 elseif sansissleeping == 1
+		 {
+			 "%(sleepysansidles)* (Він спить... ти самостійно звіряєш годину, тихесенько.)\e"
+		 }
+		 else
+		 {
+			"%(broidles)* (Вони навіть не розуміють, що таке година... \w6тож ти вирішуєш самі перевірити.)\e" 
+		 }
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)Хочеш, щоб я звірив годину? \w5Це... \w5дивно... \w5але, здається, легко.\e"
+	 }
+	 else
+	 {
+		 if wherearemyclones == 1
+		 {
+			 "Га? Година? Емм... так. Перевірю.\e"
+		 }
+		 else
+		 {
+			"\0\s[0]\i[68]\i[93]Хочеш, щоб я звірив годину? \w5Невже для мене задачки скінчились? \w5\s[0]\i[85]\i[62](зітх) \w5Гаразд. \w5Використаю %(reference0) щоб поглянути."
+			--
+			if skelefamily == 1
+			{
+				"\w7\1\s[251]\i[103]\i[73]%(p)А ЩО ТАКЕ ГОДИННИК?\w8\0\s[57]\n\nНічого такого, щоб ти переймався. \w4І не відволікай."
+			}
+			--
+			"\e"
+		 }
+	 }
+	//%(reference0) here is the site they'll be using to check your clock. I wouldn't worry too much about what the site is or where it's defined, it should be accurate.
+ }
+
+
+ //----　OnSNTPCompare----------------------------------------------------------
+ //Now the ghost is going to compare the current time of your computer's system to the time of the site they connected to.
+ 
+OnSNTPCompare
+ {
+ 	"Точний час: %reference1[1]/%reference1[2]/%reference1[0] %reference1[3]:%reference1[4]:%reference1[5]\w2\n/
+	Твій час: %reference2[1]/%reference2[2]/%reference2[0] %reference2[3]:%reference2[4]:%reference2[5]\w2\n/
+ 	\n"
+	--
+ 	if reference3 == 0 //if your clock is already accurate.
+	{
+		if destroyed == 1
+		{
+			"* (Тобі не потрібно нічого виправляти.)\e"
+		}
+		elseif solobro == 1
+		{
+			"* (Схоже, ваш годинник справний.)\e"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]Ну звісно проблем нема. \w5Марна трата часу.\e"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Схоже, годинник йде точно.\e"
+		}
+		else
+		{
+			"\0\s[0]\i[68]\i[93]Годинник точний.\e"
+		}
+	}
+	else //if your clock doesn't match
+	{
+		if destroyed == 1
+		{
+			"* (Годинник має похибку.)"
+		}
+		elseif Pastel == "on"
+		{
+			"\0\s[58]\i[61]\i[3]Годинник трохи збився... \w6Можу виправити, якщо хочеш."
+		}
+		elseif solobro == 1
+		{
+			"* (Схоже, годинник не точний.)"
+		}
+		elseif gasterpunch > 7
+		{
+			"%(fearful)Здається, година не збігається."
+		}
+		else
+		{
+			if wherearemyclones == 1
+			{
+				"Не схоже, що він показує правильно. Мені поправити?"
+			}
+			else
+			{
+			"\0\s[0]\i[68]\i[93]Годинник не точний. \w5Прекрасна демонстрація людського хронометра. \w5Можу його налаштувати. \w5Мені не складно."	
+			}		
+		}
+		--
+		"\n\n/
+		\![*]\q[Налаштувати,OnSNTPEXECUTE]\n/
+ 		\![*]\q[Не чіпати,OnSNTPCANCEL]\e"
+	}
+ }
+
+ //----　OnSNTPEXECUTE ------------------------------------------------------------------
+ //After they've fixed your clock. Note the \6 tag - that's what actually changes the clock. Do not remove that tag. Update the template about this, self.
+ 
+OnSNTPEXECUTE
+ {
+	 "\6"
+	 --
+	 if destroyed == 1
+	 {
+		 "* (Можеш самостійно виправити.)"
+	 }
+	 elseif solobro == 1
+	 {
+		 if sansissleeping == 1
+		 {
+			 "%(sleepysansidles)* (Готово.)\w7\n\n* (Вони навіть не помітили, що саме сталось.)"
+		 }
+		 else
+		 {
+			"%(broidles)* (Готово.)\w7\n\n%(p)\s[202]\i[55]А ЩО ТИ РОБИШ?\w6\n\n\s[200]\i[55]\i[50]%(s)можна глянути?\w7\n\n%(d)* (Ти починаєш розповідати їм про годинники,... \s[214]але вони швидко знудились.)" 
+		 }
+		 
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]Ось і ми."
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)Простіше простого. \w5Готово ."
+	 }
+	 else
+	 {
+		 if wherearemyclones == 1
+		 {
+			 "Готово."
+		 }
+		 else
+		 {
+			"\0\s[0]\i[85]\i[62]Гаразд, уже виправив. \w6Насолоджуйся тепер точністю годинника."
+				--
+				if skelefamily == 1
+				{
+					"\w7\1\s[251]\i[2]\i[59]%(p)А ЩО ТИ ЗРОБИВ?\w8\0\s[57]\n\nТшш."
+				}
+		 }	 
+	 }
+	 --
+	 "\e"
+ }
+
+ //----　OnSNTPCANCEL ------------------------------------------------------------------
+ //If you decide not to change your clock when they tell you it doesn't match. Replace with what you want.
+ 
+OnSNTPCANCEL
+ {
+	 if destroyed == 1
+	 {
+		 "* (Ти вирішуєш, що краще лишити все як є.)\e"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]Ну, як хочеш.\e"
+	 }
+	 elseif solobro == 1
+	 {
+		 "* (Ти вирішуєш лишити все як є.)\e"
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)Добре.\e"
+	 }
+	 else
+	 {
+		 if wherearemyclones == 1
+		 {
+			 "Ага, гаразд."
+		 }
+		 else
+		 {
+			"%(idles)* (Він роздратовано зітхає.)\e"	 
+		 } 
+	 }
+ }
+
+ //----　OnSNTPFailure ------------------------------------------------------------------
+ //If they can't change the clock for some reason, possibly because the site timed out but it could be anything.
+ 
+OnSNTPFailure
+ {
+	 if destroyed == 1
+	 {
+		 "* (Годинник не вийшло перевести. \w5Щось пішло не так.)\e"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]Ох, схоже, мені його не виправити... \w5перепрошую.\e"
+	 }
+	 elseif solobro == 1
+	 {
+		 "* (Годинник не вийшло перевести... \w5щось пішло не так.)\e"
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)Я не зміг перевести годинник... \w6щось пішло не так, на що я не здатний вплинути... \w6Це все, що я можу сказати.\e"
+	 }
+	 else
+	 {
+		"\0\s[0]\i[68]\i[93]Мені не вдалося налаштувати годинник. \w6Виникла якась помилка. \w6Це все, що мені відомо.\e" 
+	 }
+ }
+
+
+ //--OnDisplayChange----------------------------------------------------------------
+ //This is when you change the resolution of your monitor while your ghost is running. Don't mess with any of this, it should be fine as is.
+ 
+OnDisplayChange
+ {
+	displaybpp    = reference0
+ 	displaywidth  = reference1
+	displayheight = reference2
+ }
+
+
+
+ //---- OnScreenSaverStart -------------------------------------------------------
+ //This happens if your ghost is running when your screensaver starts up.
+ 
+OnScreenSaverStart
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1\s[250]\_s%(s)hnnn%(p)HH%(s)nnnn%(p)NNNN%(s)nnn\e"
+		 }
+		 else
+		 {
+			 sansissleeping = 0
+		 
+		 "\1\s[202]\i[58]\i[53]\i[81]??\e" 
+		 }
+	 }
+	 elseif destroyed == 1
+	{
+		 "\0\s[21]\e"
+	}
+	elseif Pastel == "on"
+	{
+		"...\e"
+	}
+	else
+	{
+		if googlied == 1
+		{
+			"%(googly)?\e"
+		}
+		elseif sleeping == 1
+		{
+			"Zzz...\e"
+		}
+		else
+		{
+			if skelefamily == 1
+			{
+				"\1\s[202]\i[81]\i[55]%(p)УЖЕ ЧАС СПАТИ?\w8\0\s[57]\i[2]Просто будьте поряд зі мною.\e"
+				"\1\s[214]\i[73]\i[55]\i[50]чому потемніло?\w8\0\s[57]\i[2]Ви обоє, стійте на місці. \w5І не відходьте.\e"
+			}
+			else
+			{
+			"\s[0]\i[83]\i[91]\i[2]\i[61]?\e"
+			"\s[6]\i[97]\i[2]\i[61]?\e"
+			"\s[5]\i[89]\i[2]\i[61]\i[100]?\e"		
+			}
+		}
+	}
+ }
+
+ //---- OnScreenSaverEnd -------------------------------------------------------
+ //When you wiggle your mouse and stop your screensaver.
+ 
+OnScreenSaverEnd
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1\s[250]* (Ти ще тут. \w5Бачу, що так.)\e"
+		 }
+		 else
+		 {
+			"\1\s[221]\i[56]\i[51]%(s)що це було?\e" 
+		 }
+	 }
+	 elseif destroyed == 1
+	 {
+		 "\s[21]"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "...\e"
+	 }
+	 else
+	 {
+		 if googlied == 1
+		 {
+			 "%(googly)...?\e"
+		 }
+		 elseif sleeping == 1
+		 {
+			 "Хрр...\e"
+		 }
+		 else
+		 {
+			 if skelefamily == 1
+			 {
+				 "\0\s[0]\i[68]\1\s[202]\i[55]%(p)ООО! СВІТЛО ЗНОВУ УВІМКНУЛИ!\e"
+			 }
+			 else
+			 {
+				"\s[0]\i[83]\i[92]\i[58]\i[61]...?\e"
+				"\s[6]\i[97]\i[58]\i[61]...?\e"
+				"\s[5]\i[89]\i[58]\i[61]\i[100]...?\e" 
+			 }
+		 }
+	 }
+ }
+
+
+ //---- OnApplicationBoot ---------------------------------------------------------------
+ //This supposedly is for when a program starts but I have honestly never gotten it to work or seen it happen. Even hooking in a program via the preferences menu doesn't seem to get these messages to appear. I must be missing something...
+ 
+OnApplicationBoot
+ {
+	"\0\s[0]%(reference0) щойно запрацювало.\e"
+ }
+
+ //---- OnApplicationClose --------------------------------------------------------------
+ //See above, but for the program closing.
+ 
+OnApplicationClose
+ {
+	"\0\s[0]%(reference0) було закрито.\e"
+ }
+
+ //---- OnApplicationFileOpen ----------------------------------------------------------
+ //I believe this is for when the program detailed above opens a document file of some kind.
+ 
+OnApplicationFileOpen
+ {
+	"\0\s[0]Opening %(reference1).\e"
+ }
+
+
+
+
+ //---- OnBatteryLow -----------------------------------------------------------------
+ //This is for when your laptop's battery is low.
+ 
+OnBatteryLow
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			"\1\s[250]* (Батарея майже сіла...)\e"
+		 }
+		 elseif sansissleeping == 1
+		 {
+			 "%(sleepysansidles)* (Вони не помічають, але акумулятор скоро сяде...)\e"
+		 }
+		 else
+		 {
+			 "\1\s[224]* (Вони не помічають, що батарея \s[223]майже розрядилася...)\e"
+		 }
+	 }
+	 elseif destroyed == 1
+	 {
+		 "\s[21]* (Батарея майже повністю сіла.)\e"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]Мій друже людино, батарея майже сіла.\e"
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)Людино, батарея майже сіла. \w4Може варто поставити ноутбук на зарядку?\e"
+	 }
+	 else
+	 {
+		 if googlied == 1
+		 {
+			 "%(googly)Людино, батарея майже сіла. \w4Краще постав ноутбук на зарядку.\e"
+		 }
+		 elseif sleeping == 1
+		 {
+			 "* (Слухай... \w7а батарея майже не сіла...?)\e"
+		 }
+		 else
+		 {
+			"\0\s[0]\i[93]\i[3]Людино, батарея майже сіла. \w4Краще постав ноутбук на зарядку."
+				--
+				if skelefamily == 1
+				{
+					"\w9\1\s[251]\i[103]%(p)А ЦЕ ЯК? \w5ЩО ТАКЕ НОУТБУК?\w7\n\n%(s)\i[73]\i[100]що таке батарея?\w8\0\s[57]\i[5]\n\nЯкщо людина не вчинить так, як я кажу, то світ засне.\w7\1\s[251]\i[73]\i[100]\i[50]\i[56]%(s)\n\nзвучить цікаво. \w4а можна глянути?\w8\0\s[57]\n\nНі, бо нас зразу ж відправить додому.\w8\1\s[251]\i[55]\i[61]\n\n%(s)\i[100]овв..."
+				}
+				--
+				"\e"
+		 }
+	 }
+	//%(reference0) here is the amount of battery power.
+ }
+ 
+ //--OnBatteryCritical-----------------------------------------------------------------
+ //Likewise, this is for if your battery is REALLY low. Replace as you like.
+ 
+OnBatteryCritical
+{
+	if solobro == 1
+	{
+		if Sixbones == "on"
+		{
+			"\1\s[250]* (Батарея скоро сяде. \w5Тобі справді треба поставити ноутбук на зарядку.)\e"
+		}
+		elseif sansissleeping == 1
+		{
+			"%(sleepysansidles)* (Заряд батареї СПРАВДІ низький...)\e"
+		}
+		else
+		{
+			"%(broidles)* (Заряд батареї СПРАВДІ низький...)\e"
+		}
+	}
+	elseif destroyed == 1
+	{
+		"\s[21]* (Заряд батареї критично низький.)\e"
+	}
+	elseif Pastel == "on"
+	{
+		"\0\s[58]Мій друже людино,тобі справді краще поставити ноутбук на зарядку... \w5батарея майже сіла.\e"
+	}
+	elseif gasterpunch > 7
+	{
+		"%(fearful)Людино, батарея майже повністю сіла. \w6Не те, щоб я не хотів пошвидше забратись, \w5проте припускаю, якщо ти втратиш якісь важливі дані, бо ноутбук різко вимкнувся, \w5то ти на мені відіграєшся.\e"
+	}
+	else
+	{
+		if googlied == 1
+		{
+		"%(googly)Людино, заряд ноутбука критично низький. \w5Певне, тобі варто щось з цим зробити.\e"
+		}
+		elseif sleeping == 1
+		{
+			"* (Тобі справді потрібно поставити ноутбук на зарядку... \w6бо більше не зможеш дивитися як він спить. \w6Батарея майже сіла.)\e"
+		}
+		else
+		{
+		"\0\s[0]\i[93]\i[3]Людино, у тебе майже сів ноутбук. \w5Може щось з цим зробиш?"
+			--
+			if skelefamily == 1
+			{
+				"\w8\1\s[202]\i[83]%(p)ТИ ДОЗВОЛИШ СВІТУ ЗАСНУТИ!"
+			}
+			--
+			"\e"
+		}
+		
+	}
+}
+ 
+
+ //---- OnSysResourceLow -----------------------------------------------------------
+ //A notification for if your system resources are low. I've never seen this happen and my system resources can run pretty low sometimes, so I suspect this one also may not work without the right plug-in. but I could be wrong.
+ 
+OnSysResourceLow
+ {
+	 if solobro == 1
+	 {
+		 if Sixbones == "on"
+		 {
+			 "\1\s[250]* (Ресурси закінчуються... \w5тобто, ресурси твоєї системи.)\e"
+		 }
+		 elseif sansissleeping == 1
+		 {
+			 "%(sleepysansidles)* (Вони не можуть про це повідомити, але системні ресурси вичерпуються...)\e"
+		 }
+		 else
+		 {
+			 "%(broidles)* (Вони не можуть про це повідомити, але системні ресурси вичерпуються...)\e"
+		 }
+	 }
+	 elseif destroyed == 1
+	 {
+		 "\s[21]* (Недостатньо системних ресурсів.)\e"
+	 }
+	 elseif Pastel == "on"
+	 {
+		 "\0\s[58]Мій друже людино, схоже, ресурси системи вичерпуються.\e"
+	 }
+	 elseif gasterpunch > 7
+	 {
+		 "%(fearful)Людино, на пристрої надто мало системних ресурсів. \w6Я не проти, якщо ти відпустиш мене пошвидше, щоб трохи розвантажити систему.\e"
+	 }
+	 else
+	 {
+		 if googlied == 1
+		 {
+			"%(googly)У твого слабенького людського замало ресурсів. \w6Якщо треба звільнити пам'ять, \w5то я не проти, щоб ти мене зараз відпустив...\e" 	 
+		 }
+		 elseif sleeping == 1
+		 {
+			 "* (Ти помітив... \w5що у системі вичерпуються ресурси? \w6З цим ж можна щось вдіяти...?)\e"
+		 }
+		 else
+		 {
+			"\0\s[0]\i[68]У твого слабенького людського комп'ютера вичерпуються ресурси. \w6Ти завжди модеш відпустити мене, \w5щоб щвільнити пам'ять..."
+				--
+				if skelefamily == 1
+				{
+					"\w8\1\s[251]\i[61]\i[55]\i[103]\i[73]\i[100]* (Вони виглядають дуже розгубленими.)"
+				}
+				--
+				"\e"
+		 }
+	 }
+ }
+
+
+ //--OnShellScaling
+ //If you right click the ghost, you can go to Shell Scaling, which lists a number of different percentages. Those are the percentages your ghost can be scaled in size up or down. This adds dialogue whenever you change their scale.
+ 
+OnShellScaling
+{
+	if skelefamily == 1
+	{
+		""
+	}
+	elseif solobro == 1
+	{
+		if Sixbones == "on"
+		{
+			""
+		}
+		elseif sansissleeping == 1
+		{
+			"\1\s[237]\i[47]%(p)?\e"
+		}
+		else
+		{
+			"\1\s[202]\i[58]\i[53]\i[81]?\e"
+		}
+	}
+	elseif destroyed == 1
+	{
+		"\s[21]\e"
+	}
+	elseif Pastel == "on"
+	{
+		"...\e"
+	}
+	elseif sleeping == 1
+	{
+		"Ммммф.... \w5хррр...\e"
+	}
+	elseif wherearemyclones == 1
+	 {
+		 "\s[51]...\e"
+		 "\s[52]...\e"
+	 }
+	elseif googlied == 1
+	{
+		"%(googly)?\e"
+	}
+	elseif gasterpunch >= 10
+	{
+		"%(fearful)\e"
+	}
+	else
+	{
+		/*if reference0 >= 150 //this number is the percentage that you're scaling the ghost up to. In this case, it's 150%.
+		{
+			"\0\s[0]Зараз наш розмір складає 150% від початкового.\w8\1\s[10]Великі.\e"
+		}
+		elseif reference0 == 100 //this is 100%
+		{
+			"\1\s[10]Ми нормального розміру.\e"
+		}
+		elseif reference0 == 50 //this is 50%. You can add any percentage that's listed under shell scaling if you want using more elseifs.
+		{
+			"\0\s[0]Зараз розмір складає 50% від початкового..\w8\1\s[10]Маленькі.\e"
+		}
+		*/
+		
+		if reference0 == 100
+		{
+			"\s[3]* (Ти не впевнені, що він взагалі помітив, що повернувся до нормального розміру...)\e"
+		}
+		else
+		{
+		"\s[3]* (Ти не впевнені, що він хоча б помітив свій новий розмір...)\e"
+		"\s[3]* (Та він хоч помітив, що змінився у розмірі...?)\e"
+		"\s[3]* (Він не звертає уваги на те, що ти робиш...)\e"
+		}
+	}
+}

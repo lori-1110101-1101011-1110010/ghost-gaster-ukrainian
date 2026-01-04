@@ -1,0 +1,91 @@
+4-1-24
+
+-Pastel Gaster can talk to EVIL Temmie on April Fools! He has a lot of new dialogue with her, hehe.
+-Cleaned up the coding in his surfaces.txt file so he should hopefully load faster.
+-Removed all his .pna files, so he should have a smaller file size.
+-Added the undertale balloon so he should install it alongside him.
+-Changed the poses for him having a panic attack on the negative route.
+-Added a small thing to make the brothers' fonts show up more reliably if they weren't before. Maybe.
+-Added responses for installing calendar skins, headlines, RSS feeds, and other general things.
+
+
+11-23-22
+
+-Added more things he can draw.
+-Added more general idle dialogue.
+-Added more idle thoughts about Asgore and Alphys.
+-Added dialogue for switching to and from Temmie.
+-Added an option in his settings to turn the screen-boundary check on and off. You might have to flip this on and off once to make it register and take effect.
+
+
+2-16-22
+Not a lot of content this time but I should push this update anyway since there are a number of bugfixes.
+
+-Fixed some typos
+-Fixed it so you can't drag him by the throat if the brothers are out.
+-Fixed it so if he's sitting and sleeping when another ghost talks to him, he'll stay sitting.
+-Added a tooltip for smacking his cigarette out of his hand while he's smoking.
+-Added a chance for him to leave for a late-night snack, if certain requirements are met.
+-Added a thing so he'll tell you which file he's stuck on if an update fails.
+-Fixed a thing where two of him would appear if you reset under certain circumstances.
+
+
+
+10-25-21
+
+-Fixed a typo for some changing ghost dialogue.
+-Minor change to install.txt.
+-Added a pool for pet dialogue above 50 but below 400 so the dialogue comes up more frequently.
+-FINALLY fixed it (I think) so he'll wear the scarves you give him randomly or boot/close wearing them, it turned out I mixed up two variable names oops.
+-Fixed a thing where he sometimes wouldn't do his OnFirstBoot dialogue, oops.
+
+--
+
+8-25-21
+
+-Added dialogue when you ask him about yourself for if you haven't pet Gaster, but HAVE pet the brothers.
+-Added more dialogue for switching to and from other ghosts.
+
+
+--
+
+7-23-21
+
+-Added a warning when you try to turn on his ability to comment on programs on your computer that it only works for Windows users and may cause errors for Linux or Mac users. Also added a thing in the readme about it.
+-Added some more sites to his right-click menu.
+-Added a line to his item menu and when you ask him about you if you've punched Temmie and she tattled on you to him.
+
+--
+
+7-2-21
+
+-Bundled up some of his pet rejection (if you try to pet him when he doesn't know you) dialogue so hints that you should try other ways to get to know him are more frequent.
+-Added a line in his check menu that'll tell you how many pets he's rejected.
+
+---
+
+6-20-21
+
+-Added a check so Gaster won't look at what programs you have running if you've hit him, or if he's afraid of you.
+
+---
+
+6-19-21
+
+-Added some more idle dialogue on the negative route.
+-Opened up the item menu for when you've betrayed him (got his relationship up really high, then hit him), so he should have responses now for all the items.
+-Reworked the dialogue pools for asking about the Asgore/Toriel plushes in general (not in a negative route) so you should see more of it more evenly.
+
+---
+
+6-15-2021
+
+-Added this changelog lol
+-Reworked the idle dialogue pools for Gaster, the brothers, and the three of them together so specialized dialogue should appear much more often. Thanks to Zi for the pool function!
+-Also used the pool reorganization to make dialogue related to if you've been hitting Gaster a lot (10+) come up more often if you ask the brothers about Gaster.
+-Used the pool reorganization to make it so dialogue about you petting the bros, Sans falling asleep on your computer, and punching Gaster will come up more often if you ask Gaster about the brothers.
+-Rewrote some of the dialogue on the negative route relating to Toriel, Asgore, the brothers, umbrellas, and plushes, and added a few new lines here and there. Made the dialogue for hitting him a LOT (25+) a lot more frequent.
+-Added a neat wobbly text effect for Sixbones (again thanks to Zi!) that should make their text all weird looking. Each line should look different each time! Some of it overruns the balloon but that's intentional, haha. Technically added a few more lines to them just by breaking up some longer bits of dialogue into two pieces so they'd display better.
+-Rephrased something in his back-up menu to make it more clear that you can load back-ups from there as well.
+-Added a check for pastel gaster for checking what you have running.
+-Fixed some typos here and there.

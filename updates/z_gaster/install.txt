@@ -1,0 +1,8 @@
+﻿//This file tells SSP and possibly other ghost programs how to install your ghost when a user drags and drops the .nar file on an existing ghost.
+
+
+charset,UTF-8
+type,ghost
+name,Др. В.Д. Ґастер
+directory,z_gaster
+balloon.directory,z_undertale

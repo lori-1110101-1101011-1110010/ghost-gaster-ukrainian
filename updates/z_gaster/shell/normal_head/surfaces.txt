@@ -1,0 +1,8331 @@
+﻿//---------------------------Surfaces.txt--------------------------
+
+
+
+//--Gaster's Poses---------------------------------------------------------
+
+//Default pose
+surface0
+{
+
+
+//-----Right arms beneath the body.
+
+//Right hand in pocket
+1interval,runonce
+1pattern0,1500,0,overlay,0,0
+
+//Right hand down
+2interval,never
+2pattern0,0,0,stop,1
+2pattern1,1501,0,overlay,0,0
+
+//Finger up
+3interval,never
+3pattern0,0,0,stop,1
+3pattern1,1502,0,overlay,0,0
+
+//Arm out
+4interval,never
+4pattern0,0,0,stop,1
+4pattern1,1503,0,overlay,0,0
+
+//Phone chatting
+5interval,never
+5pattern0,0,0,stop,1
+5pattern1,1504,0,overlay,0,0
+
+//Shrug
+6interval,never
+6pattern0,0,0,stop,1
+6pattern1,1505,0,overlay,0,0
+
+
+//----Body
+10interval,runonce
+10pattern0,1000,0,overlay,0,0
+
+
+//----Heads
+
+//--Default head
+20interval,runonce
+20pattern0,1600,0,overlay,0,0
+
+
+//----Mouths
+
+
+//Broader mouth
+31interval,never
+31pattern2,1301,0,overlay,0,0
+
+//--Smile
+32interval,never
+32pattern2,1302,0,overlay,0,0
+
+//--Pursed
+33interval,never
+33pattern2,1303,0,overlay,0,0
+
+//--:s
+34interval,never
+34pattern2,1304,0,overlay,0,0
+
+
+
+//--Blinking---------------------------------------------------------------------------
+
+50interval,random,4
+50pattern0,-1,10,overlay,0,0
+50pattern1,1201,5,overlayfast,0,0
+50pattern2,1202,10,overlayfast,0,0
+50pattern3,-1,3,overlay,0,0
+
+
+//Right arms above body
+//Thoughtful arm
+55interval,never
+55pattern0,0,0,stop,1
+55pattern1,1506,0,overlay,0,0
+
+//Checking phone
+56interval,never
+56pattern0,0,0,stop,1
+56pattern1,1507,0,overlay,0,0
+
+//Hand on hip
+57interval,never
+57pattern0,0,0,stop,1
+57pattern1,1508,0,overlay,0,0
+
+//Hand thoughtful, head turned
+58interval,never
+58pattern0,0,0,stop,1
+58pattern1,1509,0,overlay,0,0
+
+//--Left arms
+//Left hand in pocket
+60interval,runonce
+60pattern0,1400,0,overlay,0,0
+
+//Left hand down
+61interval,never
+61pattern0,0,0,stop,60
+61pattern1,1401,0,overlay,0,0
+
+//Clipboard
+62interval,never
+62pattern0,0,0,stop,1
+62pattern1,0,0,stop,60
+62pattern2,1402,0,overlay,0,0
+
+//Gesturing
+63interval,never
+63pattern0,0,0,stop,60
+63pattern1,1403,0,overlay,0,0
+
+//Hand on hip
+64interval,never
+64pattern0,0,0,stop,60
+64pattern1,1404,0,overlay,0,0
+
+//Hand out
+65interval,never
+65pattern0,0,0,stop,60
+65pattern1,1405,0,overlay,0,0
+
+//Finger up
+66interval,never
+66pattern0,0,0,stop,60
+66pattern1,1406,0,overlay,0,0
+
+//Thoughtful
+67interval,never
+67pattern0,0,0,stop,60
+67pattern1,1407,0,overlay,0,0
+
+//Arms crossed
+68interval,never
+68pattern0,0,0,stop,1
+68pattern1,0,0,stop,60
+68pattern2,1408,0,overlay,0,0
+
+//Stop
+69interval,never
+69pattern0,0,0,stop,60
+69pattern1,1409,0,overlay,0,0
+
+//Shrug
+70interval,never
+70pattern0,0,0,stop,60
+70pattern1,1410,0,overlay,0,0
+
+//Braghand
+71interval,never
+71pattern0,0,0,stop,60
+71pattern1,1419,0,overlay,0,0
+
+//Taking hand
+72interval,never
+72pattern0,0,0,stop,60
+72pattern1,1422,0,overlay,0,0
+
+
+//----Eyes
+
+//Default - Closed
+75interval,never
+75pattern0,1201,0,overlay,0,0
+
+//Default - More open
+76interval,never
+76pattern0,1202,0,overlay,0,0
+
+//Default - Sigh
+77interval,never
+77pattern0,1203,0,overlay,0,0
+
+//Default - u_u
+78interval,never
+78pattern0,1204,0,overlay,0,0
+
+//Default - ><
+79interval,never
+79pattern0,1205,0,overlay,0,0
+
+//Default - Looking right
+80interval,never
+80pattern0,1206,0,overlay,0,0
+
+//Default - Looking left
+81interval,never
+81pattern0,1207,0,overlay,0,0
+
+//Default - Open
+82interval,never
+82pattern0,1208,0,overlay,0,0
+
+//Default - Open right
+83interval,never
+83pattern0,1209,0,overlay,0,0
+
+//Default - Open left
+84interval,never
+84pattern0,1210,0,overlay,0,0
+
+//Default - Looking down
+85interval,never
+85pattern0,1211,0,overlay,0,0
+
+//Googly eye
+108interval,never
+108pattern0,1230,0,overlay,0,0
+
+//Googly eye 2
+109interval,never
+109pattern0,1231,0,overlay,0,0
+
+//Googly eye 3
+110interval,never
+110pattern0,1243,0,overlay,0,0
+
+//Googly eye 4
+111interval,never
+111pattern0,1244,0,overlay,0,0
+
+
+
+//Brows
+
+//Default - angry
+90interval,never
+90pattern0,1100,0,overlay,0,0
+
+//Default - raised
+91interval,never
+91pattern0,1101,0,overlay,0,0
+
+//Default - up down
+92interval,never
+92pattern0,1102,0,overlay,0,0
+
+//Default - down up
+93interval,never
+93pattern0,1103,0,overlay,0,0
+
+//Default - concerned
+94interval,never
+94pattern0,1104,0,overlay,0,0
+
+//Default - sad
+95interval,never
+95pattern0,1105,0,overlay,0,0
+
+//Default - angrier
+96interval,never
+96pattern0,1106,0,overlay,0,0
+}
+
+
+//Idle pose - looking to the left
+surface1
+{
+1interval,runonce
+1pattern0,1500,0,overlay,0,0
+
+2interval,runonce
+2pattern0,1000,0,overlay,0,0
+
+3interval,runonce
+3pattern0,1602,0,overlay,0,0
+
+4interval,runonce
+4pattern0,1400,0,overlay,0,0
+
+//frown
+40interval,random,10
+40pattern0,-1,500,overlay,0,0
+40pattern2,1307,30,overlayfast,0,0
+40pattern3,-1,1000,overlay,0,0
+
+//raised brows
+41interval,random,10
+41pattern0,-1,0,overlay,0,0
+41pattern2,1110,0,overlayfast,0,0
+41pattern3,-1,1000,overlay,0,0
+
+//blink
+50interval,random,4
+50pattern0,-1,10,overlay,0,0
+50pattern1,1216,5,overlayfast,0,0
+50pattern2,1217,10,overlayfast,0,0
+50pattern3,-1,3,overlay,0,0
+}
+
+//Idle pose - looking to the right
+surface2
+{
+1interval,runonce
+1pattern0,1500,0,overlay,0,0
+
+2interval,runonce
+2pattern0,1000,0,overlay,0,0
+
+3interval,runonce
+3pattern0,1601,0,overlay,0,0
+
+4interval,runonce
+4pattern0,1400,0,overlay,0,0
+}
+
+//Idle pose - checking phone
+surface3
+{
+element0,overlay,surface1000.png,0,0
+element1,overlay,surface1600.png,0,0
+element2,overlay,surface1211.png,0,0
+element3,overlay,surface1400.png,0,0
+
+//arm
+10interval,always
+10pattern0,1510,0,overlay,0,0
+10pattern1,1507,105,overlay,0,0
+10pattern2,1510,10,overlay,0,0
+10pattern3,1507,37,overlay,0,0
+10pattern4,1510,9,overlay,0,0
+10pattern5,1507,27,overlay,0,0
+10pattern6,1510,13,overlay,0,0
+10pattern7,1507,7,overlay,0,0
+
+//raised brows
+41interval,random,10
+41pattern0,-1,0,overlay,0,0
+41pattern2,1103,0,overlayfast,0,0
+41pattern3,-1,500,overlay,0,0
+
+//smile
+42interval,random,10
+42pattern0,-1,0,overlay,0,0
+42pattern2,1303,0,overlayfast,0,0
+42pattern3,-1,500,overlay,0,0
+
+//blink
+20interval,random,4
+20pattern0,-1,10,overlay,0,0
+20pattern1,1201,5,overlayfast,0,0
+20pattern2,1202,10,overlayfast,0,0
+20pattern3,-1,3,overlay,0,0
+}
+
+//Landing after a reset/firstboot
+surface4
+{
+
+	
+1interval,runonce
+1pattern0,1604,0,overlay,0,0
+1pattern1,1605,13,replace,0,0
+1pattern2,1001,15,replace,0,0
+1pattern3,1002,20,replace,0,0
+
+//blink
+20interval,sometimes
+20pattern0,-1,10,overlay,0,0
+20pattern1,1219,7,overlayfast,0,0
+20pattern2,1218,12,overlayfast,0,0
+
+20pattern3,1219,7,overlayfast,0,0
+20pattern4,1218,12,overlayfast,0,0
+20pattern5,-1,3,overlay,0,0
+}
+
+//Default pose, head left
+surface5
+{
+
+//-----Right arms beneath the body.
+
+//Right hand in pocket
+1interval,runonce
+1pattern0,1500,0,overlay,0,0
+
+//Right hand down
+2interval,never
+2pattern0,0,0,stop,1
+2pattern1,1501,0,overlay,0,0
+
+//Finger up
+3interval,never
+3pattern0,0,0,stop,1
+3pattern1,1502,0,overlay,0,0
+
+//Arm out
+4interval,never
+4pattern0,0,0,stop,1
+4pattern1,1503,0,overlay,0,0
+
+//Phone chatting
+5interval,never
+5pattern0,0,0,stop,1
+5pattern1,1504,0,overlay,0,0
+
+//Shrug
+6interval,never
+6pattern0,0,0,stop,1
+6pattern1,1505,0,overlay,0,0
+
+
+//----Body
+10interval,runonce
+10pattern0,1000,0,overlay,0,0
+
+//--Default head
+20interval,runonce
+20pattern0,1602,0,overlay,0,0
+
+//----Mouths
+
+//Head left default
+37interval,never
+37pattern0,1307,0,overlayfast,0,0
+
+//Head left broader
+38interval,never
+38pattern0,1308,0,overlayfast,0,0
+
+
+//blink
+50interval,random,4
+50pattern0,-1,10,overlay,0,0
+50pattern1,1216,5,overlayfast,0,0
+50pattern2,1217,10,overlayfast,0,0
+50pattern3,-1,3,overlay,0,0
+
+
+//Right arms above body
+//Thoughtful arm
+55interval,never
+55pattern0,0,0,stop,1
+55pattern1,1506,0,overlay,0,0
+
+//Checking phone
+56interval,never
+56pattern0,0,0,stop,1
+56pattern1,1507,0,overlay,0,0
+
+//Hand on hip
+57interval,never
+57pattern0,0,0,stop,1
+57pattern1,1508,0,overlay,0,0
+
+//Hand thoughtful, head turned
+58interval,never
+58pattern0,0,0,stop,1
+58pattern1,1509,0,overlay,0,0
+
+//--Left arms
+//Left hand in pocket
+60interval,runonce
+60pattern0,1400,0,overlay,0,0
+
+//Left hand down
+61interval,never
+61pattern0,0,0,stop,60
+61pattern1,1401,0,overlay,0,0
+
+//Clipboard
+62interval,never
+62pattern0,0,0,stop,1
+62pattern1,0,0,stop,60
+62pattern2,1402,0,overlay,0,0
+
+//Gesturing
+63interval,never
+63pattern0,0,0,stop,60
+63pattern1,1403,0,overlay,0,0
+
+//Hand on hip
+64interval,never
+64pattern0,0,0,stop,60
+64pattern1,1404,0,overlay,0,0
+
+//Hand out
+65interval,never
+65pattern0,0,0,stop,60
+65pattern1,1405,0,overlay,0,0
+
+//Finger up
+66interval,never
+66pattern0,0,0,stop,60
+66pattern1,1406,0,overlay,0,0
+
+//Thoughtful
+67interval,never
+67pattern0,0,0,stop,60
+67pattern1,1407,0,overlay,0,0
+
+//Arms crossed
+68interval,never
+68pattern0,0,0,stop,1
+68pattern1,0,0,stop,60
+68pattern2,1408,0,overlay,0,0
+
+//Stop
+69interval,never
+69pattern0,0,0,stop,60
+69pattern1,1409,0,overlay,0,0
+
+//Shrug
+70interval,never
+70pattern0,0,0,stop,60
+70pattern1,1410,0,overlay,0,0
+
+//Braghand
+71interval,never
+71pattern0,0,0,stop,60
+71pattern1,1419,0,overlay,0,0
+
+//Taking hand
+72interval,never
+72pattern0,0,0,stop,60
+72pattern1,1422,0,overlay,0,0
+
+//----Eyes
+
+//Head left - closed
+88interval,never
+88pattern0,1216,0,overlay,0,0
+
+//Head left - moreopen
+89interval,never
+89pattern0,1217,0,overlay,0,0
+
+
+//Brows
+
+//Head left - raised
+100interval,never
+100pattern0,1110,0,overlay,0,0
+
+//Head left - angry
+101interval,never
+101pattern0,1111,0,overlay,0,0
+
+//Head left - concerned
+102interval,never
+102pattern0,1112,0,overlay,0,0
+}
+
+//Default pose, head right
+surface6
+{
+
+
+//-----Right arms beneath the body.
+
+//Right hand in pocket
+1interval,runonce
+1pattern0,1500,0,overlay,0,0
+
+//Right hand down
+2interval,never
+2pattern0,0,0,stop,1
+2pattern1,1501,0,overlay,0,0
+
+//Finger up
+3interval,never
+3pattern0,0,0,stop,1
+3pattern1,1502,0,overlay,0,0
+
+//Arm out
+4interval,never
+4pattern0,0,0,stop,1
+4pattern1,1503,0,overlay,0,0
+
+//Phone chatting
+5interval,never
+5pattern0,0,0,stop,1
+5pattern1,1504,0,overlay,0,0
+
+//Shrug
+6interval,never
+6pattern0,0,0,stop,1
+6pattern1,1505,0,overlay,0,0
+
+
+//----Body
+10interval,runonce
+10pattern0,1000,0,overlay,0,0
+
+//----Heads
+
+//--Default head
+20interval,runonce
+20pattern0,1601,0,overlay,0,0
+
+//----Mouths
+
+
+//Head right default
+35interval,never
+35pattern0,1305,0,overlayfast,0,0
+
+//Head right broader
+36interval,never
+36pattern0,1306,0,overlayfast,0,0
+
+
+//Right arms above body
+//Thoughtful arm
+55interval,never
+55pattern0,0,0,stop,1
+55pattern1,1506,0,overlay,0,0
+
+//Checking phone
+56interval,never
+56pattern0,0,0,stop,1
+56pattern1,1507,0,overlay,0,0
+
+//Hand on hip
+57interval,never
+57pattern0,0,0,stop,1
+57pattern1,1508,0,overlay,0,0
+
+//Hand thoughtful, head turned
+58interval,never
+58pattern0,0,0,stop,1
+58pattern1,1509,0,overlay,0,0
+
+//--Left arms
+//Left hand in pocket
+60interval,runonce
+60pattern0,1400,0,overlay,0,0
+
+//Left hand down
+61interval,never
+61pattern0,0,0,stop,60
+61pattern1,1401,0,overlay,0,0
+
+//Clipboard
+62interval,never
+62pattern0,0,0,stop,1
+62pattern1,0,0,stop,60
+62pattern2,1402,0,overlay,0,0
+
+//Gesturing
+63interval,never
+63pattern0,0,0,stop,60
+63pattern1,1403,0,overlay,0,0
+
+//Hand on hip
+64interval,never
+64pattern0,0,0,stop,60
+64pattern1,1404,0,overlay,0,0
+
+//Hand out
+65interval,never
+65pattern0,0,0,stop,60
+65pattern1,1405,0,overlay,0,0
+
+//Finger up
+66interval,never
+66pattern0,0,0,stop,60
+66pattern1,1406,0,overlay,0,0
+
+//Thoughtful
+67interval,never
+67pattern0,0,0,stop,60
+67pattern1,1407,0,overlay,0,0
+
+//Arms crossed
+68interval,never
+68pattern0,0,0,stop,1
+68pattern1,0,0,stop,60
+68pattern2,1408,0,overlay,0,0
+
+//Stop
+69interval,never
+69pattern0,0,0,stop,60
+69pattern1,1409,0,overlay,0,0
+
+//Shrug
+70interval,never
+70pattern0,0,0,stop,60
+70pattern1,1410,0,overlay,0,0
+
+//Braghand
+71interval,never
+71pattern0,0,0,stop,60
+71pattern1,1419,0,overlay,0,0
+
+//Taking hand
+72interval,never
+72pattern0,0,0,stop,60
+72pattern1,1422,0,overlay,0,0
+
+//Brows
+
+
+//Head right - raised
+97interval,never
+97pattern0,1107,0,overlay,0,0
+
+//Head right - concerned
+98interval,never
+98pattern0,1108,0,overlay,0,0
+
+//Head right - angry
+99interval,never
+99pattern0,1109,0,overlay,0,0
+
+//Head right - sad
+107interval,never
+107pattern0,1130,0,overlay,0,0
+}
+
+//Default pose, head forward
+surface7
+{
+
+//-----Right arms beneath the body.
+
+//Right hand in pocket
+1interval,runonce
+1pattern0,1500,0,overlay,0,0
+
+//Right hand down
+2interval,never
+2pattern0,0,0,stop,1
+2pattern1,1501,0,overlay,0,0
+
+//Finger up
+3interval,never
+3pattern0,0,0,stop,1
+3pattern1,1502,0,overlay,0,0
+
+//Arm out
+4interval,never
+4pattern0,0,0,stop,1
+4pattern1,1503,0,overlay,0,0
+
+//Phone chatting
+5interval,never
+5pattern0,0,0,stop,1
+5pattern1,1504,0,overlay,0,0
+
+//Shrug
+6interval,never
+6pattern0,0,0,stop,1
+6pattern1,1505,0,overlay,0,0
+
+
+//----Body
+10interval,runonce
+10pattern0,1000,0,overlay,0,0
+
+//----Heads
+
+//--Default head
+20interval,runonce
+20pattern0,1603,0,overlay,0,0
+
+//----Mouths
+
+//Head forward - Default mouth
+39interval,never
+39pattern0,1309,0,overlay,0,0
+
+//head forward smile
+40interval,never
+40pattern2,1310,0,overlay,0,0
+
+//head forward :S
+41interval,never
+41pattern2,1311,0,overlay,0,0
+
+
+//--Blinking---------------------------------------------------------------------------
+
+50interval,random,4
+50pattern0,-1,10,overlay,0,0
+50pattern1,1213,5,overlayfast,0,0
+50pattern2,1214,10,overlayfast,0,0
+50pattern3,-1,3,overlay,0,0
+
+
+//Right arms above body
+//Thoughtful arm
+55interval,never
+55pattern0,0,0,stop,1
+55pattern1,1506,0,overlay,0,0
+
+//Checking phone
+56interval,never
+56pattern0,0,0,stop,1
+56pattern1,1507,0,overlay,0,0
+
+//Hand on hip
+57interval,never
+57pattern0,0,0,stop,1
+57pattern1,1508,0,overlay,0,0
+
+//Hand thoughtful, head turned
+58interval,never
+58pattern0,0,0,stop,1
+58pattern1,1509,0,overlay,0,0
+
+//--Left arms
+//Left hand in pocket
+60interval,runonce
+60pattern0,1400,0,overlay,0,0
+
+//Left hand down
+61interval,never
+61pattern0,0,0,stop,60
+61pattern1,1401,0,overlay,0,0
+
+//Clipboard
+62interval,never
+62pattern0,0,0,stop,1
+62pattern1,0,0,stop,60
+62pattern2,1402,0,overlay,0,0
+
+//Gesturing
+63interval,never
+63pattern0,0,0,stop,60
+63pattern1,1403,0,overlay,0,0
+
+//Hand on hip
+64interval,never
+64pattern0,0,0,stop,60
+64pattern1,1404,0,overlay,0,0
+
+//Hand out
+65interval,never
+65pattern0,0,0,stop,60
+65pattern1,1405,0,overlay,0,0
+
+//Finger up
+66interval,never
+66pattern0,0,0,stop,60
+66pattern1,1406,0,overlay,0,0
+
+//Thoughtful
+67interval,never
+67pattern0,0,0,stop,60
+67pattern1,1407,0,overlay,0,0
+
+//Arms crossed
+68interval,never
+68pattern0,0,0,stop,1
+68pattern1,0,0,stop,60
+68pattern2,1408,0,overlay,0,0
+
+//Stop
+69interval,never
+69pattern0,0,0,stop,60
+69pattern1,1409,0,overlay,0,0
+
+//Shrug
+70interval,never
+70pattern0,0,0,stop,60
+70pattern1,1410,0,overlay,0,0
+
+//Braghand
+71interval,never
+71pattern0,0,0,stop,60
+71pattern1,1419,0,overlay,0,0
+
+//Taking hand
+72interval,never
+72pattern0,0,0,stop,60
+72pattern1,1422,0,overlay,0,0
+
+//----Eyes
+
+//Head forward - closed
+86interval,never
+86pattern0,1213,0,overlay,0,0
+
+//Head forward - moreopen
+87interval,never
+87pattern0,1214,0,overlay,0,0
+
+
+//Brows
+
+//Head forward - raised
+103interval,never
+103pattern0,1113,0,overlay,0,0
+
+//Head forward - concerned
+104interval,never
+104pattern0,1114,0,overlay,0,0
+
+//Head forward - up down
+105interval,never
+105pattern0,1115,0,overlay,0,0
+
+//Head forward - sad
+106interval,never
+106pattern0,1116,0,overlay,0,0
+}
+
+
+//Swatting your hand away
+surface8
+{
+collision0,77,15,136,40,Head
+
+0interval,runonce
+0pattern0,1003,0,overlay,0,0
+
+//swat
+1interval,runonce
+1pattern0,1411,0,overlay,0,0
+1pattern1,1412,13,overlay,0,0
+1pattern2,1413,15,overlay,0,0
+1pattern3,1411,20,overlay,0,0
+1pattern4,1412,13,overlay,0,0
+1pattern5,1413,15,overlay,0,0
+1pattern6,1411,24,overlay,0,0
+1pattern7,1412,18,overlay,0,0
+1pattern8,1413,19,overlay,0,0
+
+
+//----Mouths
+//wide
+39interval,never
+39pattern0,1312,0,overlay,0,0
+
+//small
+40interval,never
+40pattern2,1313,0,overlay,0,0
+
+//wider
+41interval,never
+41pattern2,1314,0,overlay,0,0
+
+
+//blush
+65interval,never
+65pattern2,1622,0,overlay,0,0
+
+
+//blink
+50interval,random,4
+50pattern0,-1,10,overlay,0,0
+50pattern1,1220,5,overlayfast,0,0
+50pattern2,1221,10,overlayfast,0,0
+50pattern3,-1,3,overlay,0,0
+
+//closed eye
+51interval,never
+51pattern2,1220,0,overlay,0,0
+
+//o0pen eye
+52interval,never
+52pattern2,1221,0,overlay,0,0
+
+//looking away
+53interval,never
+53pattern2,1228,0,overlay,0,0
+
+
+//Brows
+//raised
+103interval,never
+103pattern0,1117,0,overlay,0,0
+
+//concerned
+104interval,never
+104pattern0,1118,0,overlay,0,0
+
+//angy
+105interval,never
+105pattern0,1119,0,overlay,0,0
+
+//raised concerned
+106interval,never
+106pattern0,1120,0,overlay,0,0
+
+//raised angry
+107interval,never
+107pattern0,1121,0,overlay,0,0
+}
+
+
+//Slightly askew
+surface9
+{
+//bdoy
+0interval,runonce
+0pattern0,1004,0,overlay,0,0
+
+//---Arms
+
+//Arms crossed
+1interval,runonce
+1pattern0,1414,0,overlay,0,0
+
+//Loosely crossed
+2interval,never
+2pattern0,0,0,stop,1
+2pattern1,1415,0,overlay,0,0
+
+//Clutching arms
+3interval,never
+3pattern0,0,0,stop,1
+3pattern1,1416,0,overlay,0,0
+
+
+//----Mouths
+//wide
+39interval,never
+39pattern0,1312,0,overlay,0,0
+
+//small
+40interval,never
+40pattern2,1313,0,overlay,0,0
+
+//wider
+41interval,never
+41pattern2,1314,0,overlay,0,0
+
+
+//blush
+65interval,never
+65pattern2,1622,0,overlay,0,0
+
+
+//blink
+50interval,random,4
+50pattern0,-1,10,overlay,0,0
+50pattern1,1220,5,overlayfast,0,0
+50pattern2,1221,10,overlayfast,0,0
+50pattern3,-1,3,overlay,0,0
+
+//closed eye
+51interval,never
+51pattern2,1220,0,overlay,0,0
+
+//o0pen eye
+52interval,never
+52pattern2,1221,0,overlay,0,0
+
+//looking away
+53interval,never
+53pattern2,1228,0,overlay,0,0
+
+
+//---Brows
+//raised
+103interval,never
+103pattern0,1117,0,overlay,0,0
+
+//concerned
+104interval,never
+104pattern0,1118,0,overlay,0,0
+
+//angy
+105interval,never
+105pattern0,1119,0,overlay,0,0
+
+//raised concerned
+106interval,never
+106pattern0,1120,0,overlay,0,0
+
+//raised angry
+107interval,never
+107pattern0,1121,0,overlay,0,0
+}
+
+
+//Facing forward, arms crossed
+surface100
+{
+collision0,101,20,143,43,Head
+collision1,93,48,147,80,Face
+
+0interval,runonce
+0pattern0,1005,0,overlay,0,0
+
+//---Arms
+//Arms crossed
+1interval,always
+1pattern0,1606,0,overlay,0,0
+1pattern1,1606,1,overlay,0,0
+
+//Clutching arms
+2interval,never
+2pattern0,0,0,stop,1
+2pattern1,1607,0,overlay,0,0
+
+
+//-----mouths
+//small
+39interval,never
+39pattern0,1315,0,overlay,0,0
+
+//wide
+40interval,never
+40pattern2,1316,0,overlay,0,0
+
+
+//-------eyes
+//blink
+50interval,random,4
+50pattern0,-1,10,overlay,0,0
+50pattern1,1222,5,overlayfast,0,0
+50pattern2,1223,10,overlayfast,0,0
+50pattern3,-1,3,overlay,0,0
+
+//closed eye
+51interval,never
+51pattern2,1222,0,overlay,0,0
+
+//o0pen eye
+52interval,never
+52pattern2,1223,0,overlay,0,0
+
+//looking right
+53interval,never
+53pattern2,1224,0,overlay,0,0
+
+//looking forward
+54interval,never
+54pattern2,1225,0,overlay,0,0
+
+//blushu
+65interval,never
+65pattern2,1623,0,overlay,0,0
+
+//---Brows
+//anngy
+103interval,never
+103pattern0,1122,0,overlay,0,0
+
+//confused
+104interval,never
+104pattern0,1123,0,overlay,0,0
+
+//up down
+105interval,never
+105pattern0,1124,0,overlay,0,0
+
+//sad
+106interval,never
+106pattern0,1125,0,overlay,0,0
+}
+
+//Getting hit, first time
+surface11
+{
+element1,overlay,surface1006.png,0,0
+
+//hitting
+5interval, runonce
+5pattern0,1006,0,replace,0,0
+5pattern1,1007,15,replace,0,0
+5pattern2,1008,20,replace,0,0
+5pattern3,0,15,start,6
+
+//breathing
+6interval,never
+6pattern0,1009,40,replace,0,0
+6pattern1,0,0,start,9
+6pattern2,1010,45,replace,0,0
+6pattern3,1011,30,replace,0,0
+6pattern4,1010,30,replace,0,0
+6pattern5,1009,50,replace,0,0
+6pattern6,1010,70,replace,0,0
+6pattern7,1011,50,replace,0,0
+6pattern8,1010,30,replace,0,0
+6pattern9,1009,50,replace,0,0
+6pattern10,0,0,start,7
+
+//realization
+7interval,never
+7pattern0,0,0,stop,9
+7pattern1,0,0,start,10
+7pattern2,1009,40,replace,0,0
+7pattern3,1010,45,replace,0,0
+7pattern4,1011,30,replace,0,0
+7pattern5,1010,30,replace,0,0
+7pattern6,1009,50,replace,0,0
+7pattern7,1010,30,replace,0,0
+7pattern8,0,40,stop,10
+7pattern9,0,0,start,8
+
+//mouth
+8interval,never
+8pattern0,1012,0,replace,0,0
+8pattern1,0,0,start,15
+
+//brow?
+9interval,never
+9pattern0,1126,0,overlay,0,0
+
+//browlowering
+10interval,never
+10pattern0,1126,25,overlayfast,0,0
+10pattern1,1127,25,overlayfast,0,0
+10pattern2,1128,25,overlayfast,0,0
+
+//arms
+15interval,never
+15pattern0,1511,0,overlay,0,0
+15pattern1,1512,25,overlay,0,0
+15pattern2,1511,25,overlay,0,0
+15pattern3,1512,25,overlay,0,0
+15pattern4,1511,25,overlay,0,0
+}
+
+//Getting hit, first level
+surface12
+{
+//hitting
+5interval, runonce
+5pattern0,1006,0,replace,0,0
+5pattern1,1007,15,replace,0,0
+5pattern2,1008,20,replace,0,0
+5pattern3,0,15,start,6
+
+//breathing
+6interval,never
+6pattern0,1009,40,replace,0,0
+6pattern1,0,0,start,9
+6pattern2,1010,45,replace,0,0
+6pattern3,1011,30,replace,0,0
+6pattern4,1010,30,replace,0,0
+6pattern5,1009,50,replace,0,0
+6pattern6,1010,70,replace,0,0
+6pattern7,1011,50,replace,0,0
+6pattern8,1010,30,replace,0,0
+6pattern9,1009,50,replace,0,0
+6pattern10,0,0,stop,9
+6pattern11,0,0,start,8
+
+//mouth
+8interval,never
+8pattern0,1012,0,replace,0,0
+8pattern1,0,0,start,15
+
+//brow?
+9interval,never
+9pattern0,1128,0,overlay,0,0
+
+//arms
+15interval,never
+15pattern0,1511,0,overlay,0,0
+15pattern1,1512,25,overlay,0,0
+15pattern2,1511,25,overlay,0,0
+15pattern3,1512,25,overlay,0,0
+15pattern4,1511,25,overlay,0,0
+}
+
+//Getting hit, second level
+surface13
+{
+0interval,runonce
+0pattern0,1013,0,replace,0,0
+0pattern1,1014,20,replace,0,0
+0pattern2,1015,12,replace,0,0
+0pattern3,1016,12,replace,0,0
+0pattern4,1017,22,replace,0,0
+0pattern5,1018,30,replace,0,0
+0pattern6,1019,30,replace,0,0
+0pattern7,1018,60,replace,0,0
+0pattern8,1017,30,replace,0,0
+0pattern9,1018,40,replace,0,0
+0pattern10,1019,30,replace,0,0
+0pattern11,1018,60,replace,0,0
+0pattern12,1017,30,replace,0,0
+0pattern13,1020,40,replace,0,0
+0pattern14,1021,30,replace,0,0
+0pattern15,1022,45,replace,0,0
+0pattern16,1023,60,replace,0,0
+0pattern17,1024,70,replace,0,0
+}
+
+//Getting hit, final level
+surface14
+{
+0interval,runonce
+0pattern0,1025,0,replace,-30,0
+0pattern1,1026,20,replace,-30,0
+0pattern2,1027,12,replace,-30,0
+0pattern3,1028,12,replace,-30,0
+0pattern4,1029,15,replace,-30,0
+0pattern5,1030,15,replace,-30,0
+0pattern6,1031,160,replace,-30,0
+0pattern7,1032,50,replace,-30,0
+0pattern8,1033,32,replace,-30,0
+0pattern9,1034,30,replace,-30,0
+}
+
+//Getting hit final level, not getting back up
+surface15
+{
+0interval,runonce
+0pattern0,1025,0,replace,-30,0
+0pattern1,1026,20,replace,-30,0
+0pattern2,1027,12,replace,-30,0
+0pattern3,1028,12,replace,-30,0
+0pattern4,1029,15,replace,-30,0
+0pattern5,1030,15,replace,-30,0
+}
+
+//Getting hit final level, only getting back up
+surface16
+{
+0interval,runonce
+0pattern0,1030,0,replace,-30,0
+0pattern1,1031,160,replace,-30,0
+0pattern2,1032,50,replace,-30,0
+0pattern3,1033,38,replace,-30,0
+0pattern4,1034,30,replace,-30,0
+}
+
+//Flinching
+surface17
+{
+collision0,66,37,113,56,Head
+collision1,70,49,129,89,Face
+
+0interval,runonce
+0pattern0,1035,0,overlay,0,0
+}
+
+//Hands on Chest
+surface18
+{
+	0interval,runonce
+	0pattern0,1000,0,overlay,0,0
+	
+	1interval,runonce
+	1pattern0,1600,0,overlay,0,0
+	
+	2interval,runonce
+	2pattern0,1203,0,overlay,0,0
+	
+	3interval,runonce
+	3pattern0,1417,0,overlay,0,0
+	
+	4interval,runonce
+	4pattern0,1105,0,overlay,0,0
+}
+
+//Soul out
+surface19
+{
+collision0,90,96,115,122,Soul
+
+	0interval,runonce
+	0pattern0,1000,0,overlay,0,0
+	
+	1interval,runonce
+	1pattern0,1600,0,overlay,0,0
+	
+	2interval,runonce
+	2pattern0,1211,0,overlay,0,0
+	
+	3interval,runonce
+	3pattern0,1418,0,overlay,0,0
+	
+	4interval,runonce
+	4pattern0,1104,0,overlay,0,0
+	
+//Soul
+5interval,always
+5pattern0,1608,0,overlay,0,0
+5pattern1,1608,40,overlay,0,1
+5pattern2,1608,40,overlay,0,0
+5pattern3,1608,40,overlay,0,1
+5pattern4,1608,40,overlay,0,0
+5pattern5,1608,40,overlay,0,1
+5pattern6,1608,40,overlay,0,0
+5pattern7,1608,40,overlay,0,1
+5pattern8,1608,40,overlay,0,0
+5pattern9,1608,40,overlay,0,1
+5pattern10,1608,40,overlay,0,0
+}
+
+//Shielding soul
+surface20
+{
+	0interval,runonce
+	0pattern0,1036,0,overlay,0,0
+
+//blink
+5interval,random,4
+5pattern0,-1,10,overlay,0,0
+5pattern1,1226,5,overlayfast,0,0
+5pattern2,1227,10,overlayfast,0,0
+5pattern3,-1,3,overlay,0,0
+
+//blushu
+10interval,never
+10pattern0,1609,0,overlay,0,0
+}
+
+//Destroyed
+surface21
+{
+	collision1,75,43,124,82,Face
+	
+	0interval,runonce
+	0pattern0,1037,0,overlay,0,0
+	
+	//shivering - this doesn't quite look right. may not use.
+	5interval,never
+	5pattern0,1038,5,replace,0,0
+	5pattern1,-1,5,replace,0,0
+	5pattern2,1039,5,replace,0,0
+	5pattern3,-1,5,replace,0,0
+	
+	//shivering2
+	15interval,never
+	15pattern0,1039,5,replace,0,0
+	15pattern1,-1,5,replace,0,0
+	15pattern2,1038,5,replace,0,0
+	15pattern3,-1,5,replace,0,0
+}
+
+//Drinking a coffee
+surface22
+{
+	//body
+	0interval,runonce
+	0pattern0,1000,0,overlay,0,0
+	
+	//head
+	1interval,runonce
+	1pattern0,1600,0,overlay,0,0
+	
+	
+	//base arm
+	10interval,runonce
+	10pattern0,1420,0,overlay,0,0
+	
+	//closed eyes
+	15interval,runonce
+	15pattern0,1201,0,overlay,0,0
+	
+	//u_u eyes
+	16interval,never
+	16pattern0,1204,0,overlay,0,0
+
+	//drinking motion
+	20interval,random,10
+	20pattern0,0,0,stop,10
+	20pattern1,0,0,start,16
+	20pattern2,1421,1,overlay,0,0
+	20pattern3,1420,86,overlay,0,0
+	20pattern4,0,0,stop,16
+	20pattern5,0,0,start,10
+	
+	//brows
+	25interval,random,30
+	25pattern0,1101,0,overlay,0,0
+	25pattern1,-1,300,overlay,0,0
+}
+
+//Smoking
+surface23
+{
+	collision1,69,47,111,91,Cigarette
+	
+	
+	//body
+	0interval,runonce
+	0pattern0,1040,0,overlay,0,0
+	
+	//Stacking?
+	5interval,rarely
+	5pattern0,0,0,start,10
+	5pattern1,0,300,start,20
+	
+	//Inhale
+	10interval,never
+	10pattern0,1041,0,replace,0,0
+	
+	//Smoke
+	20interval,never
+	20pattern0,1610,40,overlay,0,0
+	20pattern1,1611,40,overlay,0,0
+	20pattern2,1612,40,overlay,0,0
+	20pattern3,1041,60,replace,0,0
+	20pattern4,1040,80,replace,0,0
+}
+
+//Cigarette SLAP
+surface24
+{
+	//body
+	0interval,runonce
+	0pattern0,1040,0,overlay,0,0
+	
+	5interval,runonce
+	5pattern0,1042,0,replace,0,0
+	5pattern1,1043,10,replace,0,0
+	5pattern2,1044,14,replace,0,0
+	5pattern3,1045,18,replace,0,0
+	5pattern4,1046,29,replace,0,0
+	5pattern5,1047,130,replace,0,0
+}
+
+//Fearful Smoking
+surface25
+{
+	collision1,69,47,111,91,Cigarette
+	
+	//body
+	0interval,runonce
+	0pattern0,1048,0,overlay,0,0
+	
+	//Stacking?
+	5interval,rarely
+	5pattern0,0,0,start,10
+	5pattern1,0,300,start,20
+	
+	//Inhale
+	10interval,never
+	10pattern0,1049,0,replace,0,0
+	
+	//Smoke
+	20interval,never
+	20pattern0,1610,40,overlay,0,0
+	20pattern1,1611,40,overlay,0,0
+	20pattern2,1612,40,overlay,0,0
+	20pattern3,1049,60,replace,0,0
+	20pattern4,1048,80,replace,0,0
+}
+
+//Cigarette SLAP 2
+surface26
+{
+	//body
+	0interval,runonce
+	0pattern0,1048,0,overlay,0,0
+	
+	5interval,runonce
+	5pattern0,1042,0,replace,0,0
+	5pattern1,1043,10,replace,0,0
+	5pattern2,1044,14,replace,0,0
+	5pattern3,1045,18,replace,0,0
+	5pattern4,1046,29,replace,0,0
+}
+
+//Getting a plush
+surface27
+{
+	//body
+	0interval,runonce
+	0pattern0,1000,0,overlay,0,0
+	
+	1interval,runonce
+	1pattern0,1600,0,overlay,0,0
+	
+	
+	//Get Toriel
+	10interval,runonce
+	10pattern0,1423,0,overlay,0,0
+	
+	//Get Asgore
+	11interval,never
+	11pattern0,0,0,stop,10
+	11pattern1,1425,0,overlay,0,0
+	
+	//Get Alphys
+	12interval,never
+	12pattern0,0,0,stop,10
+	12pattern1,1427,0,overlay,0,0
+	
+	//Get Asriel
+	13interval,never
+	13pattern0,0,0,stop,10
+	13pattern1,1429,0,overlay,0,0
+	
+	//Eyes - default
+	75interval,runonce
+	75pattern0,1229,0,overlay,0,0
+	
+	//Confused brows
+	90interval,runonce
+	90pattern0,1129,0,overlay,0,0
+	
+	//sad face
+	91interval,never
+	91pattern0,1239,0,overlay,0,0
+	91pattern1,1239,1,overlay,0,0
+	
+	//Do not want toriel
+	100interval,never
+	100pattern0,1613,0,replace,0,0
+	
+	//Do not want asgore
+	101interval,never
+	101pattern0,1614,0,replace,0,0
+	
+	//Do not want asriel
+	102interval,never
+	102pattern0,1615,0,replace,0,0
+}
+
+//Holding a plush
+surface28
+{
+
+//----Body
+10interval,runonce
+10pattern0,1000,0,overlay,0,0
+
+//----Heads
+
+//--Default head
+20interval,runonce
+20pattern0,1600,0,overlay,0,0
+
+//--Head right
+21interval,never
+21pattern1,0,0,stop,20
+21pattern2,0,0,stop,50
+21pattern3,1601,0,overlay,0,0
+
+//--Head left
+22interval,never
+22pattern1,0,0,stop,20
+22pattern2,0,0,stop,50
+22pattern3,1602,0,overlay,0,0
+
+//--Head forward
+23interval,never
+23pattern1,0,0,stop,20
+23pattern2,0,0,stop,50
+23pattern3,1603,0,overlay,0,0
+
+
+//----Mouths
+
+
+//Broader mouth
+31interval,never
+31pattern2,1301,0,overlay,0,0
+
+//--Smile
+32interval,never
+32pattern2,1302,0,overlay,0,0
+
+//--Pursed
+33interval,never
+33pattern2,1303,0,overlay,0,0
+
+//--:s
+34interval,never
+34pattern2,1304,0,overlay,0,0
+
+//Head right default
+35interval,never
+35pattern0,1305,0,overlayfast,0,0
+
+//Head right broader
+36interval,never
+36pattern0,1306,0,overlayfast,0,0
+
+//Head left default
+37interval,never
+37pattern0,1307,0,overlayfast,0,0
+
+//Head left broader
+38interval,never
+38pattern0,1308,0,overlayfast,0,0
+
+//Head forward - Default mouth
+39interval,never
+39pattern0,1309,0,overlay,0,0
+
+//head forward smile
+40interval,never
+40pattern2,1310,0,overlay,0,0
+
+//head forward :S
+41interval,never
+41pattern2,1311,0,overlay,0,0
+
+
+//--Blinking---------------------------------------------------------------------------
+
+50interval,random,4
+50pattern0,-1,10,overlay,0,0
+50pattern1,1201,5,overlayfast,0,0
+50pattern2,1202,10,overlayfast,0,0
+50pattern3,-1,3,overlay,0,0
+
+
+//Plushes
+//Holding Toriel
+55interval,runonce
+55pattern1,1424,0,overlay,0,0
+
+//Holding Asgore
+56interval,never
+56pattern0,0,0,stop,55
+56pattern1,1426,0,overlay,0,0
+
+//Holding Alphys
+57interval,never
+57pattern0,0,0,stop,55
+57pattern1,1428,0,overlay,0,0
+
+
+//----Eyes
+
+//Default - Closed
+75interval,never
+75pattern0,1201,0,overlay,0,0
+
+//Default - More open
+76interval,never
+76pattern0,1202,0,overlay,0,0
+
+//Default - Sigh
+77interval,never
+77pattern0,1203,0,overlay,0,0
+
+//Default - u_u
+78interval,never
+78pattern0,1204,0,overlay,0,0
+
+//Default - ><
+79interval,never
+79pattern0,1205,0,overlay,0,0
+
+//Default - Looking right
+80interval,never
+80pattern0,1206,0,overlay,0,0
+
+//Default - Looking left
+81interval,never
+81pattern0,1207,0,overlay,0,0
+
+//Default - Open
+82interval,never
+82pattern0,1208,0,overlay,0,0
+
+//Default - Open right
+83interval,never
+83pattern0,1209,0,overlay,0,0
+
+//Default - Open left
+84interval,never
+84pattern0,1210,0,overlay,0,0
+
+//Default - Looking down
+85interval,never
+85pattern0,1211,0,overlay,0,0
+
+//Head forward - closed
+86interval,never
+86pattern0,1213,0,overlay,0,0
+
+//Head forward - moreopen
+87interval,never
+87pattern0,1214,0,overlay,0,0
+
+//Head left - closed
+88interval,never
+88pattern0,1216,0,overlay,0,0
+
+//Head left - moreopen
+89interval,never
+89pattern0,1217,0,overlay,0,0
+
+
+//Brows
+
+//Default - angry
+90interval,never
+90pattern0,1100,0,overlay,0,0
+
+//Default - raised
+91interval,never
+91pattern0,1101,0,overlay,0,0
+
+//Default - up down
+92interval,never
+92pattern0,1102,0,overlay,0,0
+
+//Default - down up
+93interval,never
+93pattern0,1103,0,overlay,0,0
+
+//Default - concerned
+94interval,never
+94pattern0,1104,0,overlay,0,0
+
+//Default - sad
+95interval,never
+95pattern0,1105,0,overlay,0,0
+
+//Default - angrier
+96interval,never
+96pattern0,1106,0,overlay,0,0
+
+//Head right - raised
+97interval,never
+97pattern0,1107,0,overlay,0,0
+
+//Head right - concerned
+98interval,never
+98pattern0,1108,0,overlay,0,0
+
+//Head right - angry
+99interval,never
+99pattern0,1109,0,overlay,0,0
+
+//Head right - sad
+107interval,never
+107pattern0,1130,0,overlay,0,0
+
+//Head left - raised
+100interval,never
+100pattern0,1110,0,overlay,0,0
+
+//Head left - angry
+101interval,never
+101pattern0,1111,0,overlay,0,0
+
+//Head left - concerned
+102interval,never
+102pattern0,1112,0,overlay,0,0
+
+//Head forward - raised
+103interval,never
+103pattern0,1113,0,overlay,0,0
+
+//Head forward - concerned
+104interval,never
+104pattern0,1114,0,overlay,0,0
+
+//Head forward - up down
+105interval,never
+105pattern0,1115,0,overlay,0,0
+
+//Head forward - sad
+106interval,never
+106pattern0,1116,0,overlay,0,0
+}
+
+//Twirling umbrella
+surface29
+{
+	//----Body
+	0interval,runonce
+	0pattern0,1050,0,overlay,0,0
+	
+	//Twirl
+	10interval,rarely
+	10pattern0,1051,0,replace,0,0
+	10pattern1,1052,13,replace,0,0
+	10pattern2,1051,14,replace,0,0
+	10pattern3,1052,17,replace,0,0
+	10pattern4,1051,19,replace,0,0
+	10pattern5,1050,24,replace,0,0
+}
+
+//Scared/hurt
+surface30
+{
+	//----Body
+	0interval,runonce
+	0pattern0,1053,0,overlay,0,0
+	
+	
+	//squinch eye
+	10interval,never
+	10pattern0,1232,0,overlay,0,0
+	
+	//closed eye
+	11interval,never
+	11pattern0,1233,0,overlay,0,0
+	
+	
+	//holding arms
+	20interval,runonce
+	20pattern0,1616,0,overlay,0,0
+	
+	//holding toriel
+	21interval,never
+	21pattern0,0,0,stop,20
+	21pattern1,1617,0,overlay,0,0
+	
+	//holding asgore
+	22interval,never
+	22pattern0,0,0,stop,20
+	22pattern1,1618,0,overlay,0,0
+	
+	
+	//horrified mouth
+	30interval,never
+	30pattern0,1317,0,overlay,0,0
+	
+	//frown
+	31interval,never
+	31pattern0,1318,0,overlay,0,0
+	
+	//slightly openn
+	32interval,never
+	32pattern0,1319,0,overlay,0,0
+	
+	//less frown
+	33interval,never
+	33pattern0,1320,0,overlay,0,0
+}
+
+//Facing forward
+surface31
+{
+	collision0,84,18,142,38,Head
+	collision1,90,42,138,72,Face
+	
+	
+	//----Body
+	0interval,runonce
+	0pattern0,1054,0,overlay,0,0
+	
+	//--right arms
+	//in pocket
+	10interval,runonce
+	10pattern0,1513,0,overlay,0,0
+	
+	//pleading
+	11interval,never
+	11pattern0,0,0,stop,10
+	11pattern1,1514,0,overlay,0,0
+	
+	//on hip
+	12interval,never
+	12pattern0,0,0,stop,10
+	12pattern1,1515,0,overlay,0,0
+	
+	//pointing
+	13interval,never
+	13pattern0,0,0,stop,10
+	13pattern1,1516,0,overlay,0,0
+	
+	//taking
+	14interval,never
+	14pattern0,0,0,stop,10
+	14pattern1,1517,0,overlay,0,0
+	
+	
+	//--left arms
+	//in pocket
+	20interval,runonce
+	20pattern0,1431,0,overlay,0,0
+	
+	//pleading
+	21interval,never
+	21pattern0,0,0,stop,20
+	21pattern1,1432,0,overlay,0,0
+	
+	//on hip
+	22interval,never
+	22pattern0,0,0,stop,20
+	22pattern1,1433,0,overlay,0,0
+	
+	
+	//--dual arms
+	//shocked arms
+	31interval,never
+	31pattern0,0,0,stop,20
+	31pattern1,0,0,stop,10
+	31pattern2,1619,0,overlay,0,0
+	
+	//crossed arms
+	32interval,never
+	32pattern0,0,0,stop,20
+	32pattern1,0,0,stop,10
+	32pattern2,1620,0,overlay,0,0
+	
+	
+	//--mouths
+	//:O
+	40interval,never
+	40pattern0,1321,0,overlay,0,0
+	
+	//D:
+	41interval,never
+	41pattern0,1322,0,overlay,0,0
+	
+	//doubtful
+	42interval,never
+	42pattern0,1323,0,overlay,0,0
+	
+	//:o
+	43interval,never
+	43pattern0,1324,0,overlay,0,0
+	
+	//blink
+	47interval,random,4
+	47pattern0,-1,10,overlay,0,0
+	47pattern1,1236,5,overlayfast,0,0
+	47pattern2,1235,10,overlayfast,0,0
+	47pattern3,-1,3,overlay,0,0
+	
+	
+	//--eyes
+	//shocked eye
+	50interval,never
+	50pattern0,1234,0,overlay,0,0
+	
+	//half-closed
+	51interval,never
+	51pattern0,1235,0,overlay,0,0
+	
+	//closed
+	52interval,never
+	52pattern0,1236,0,overlay,0,0
+	
+	
+	//--brows
+	//raised
+	60interval,never
+	60pattern0,1131,0,overlay,0,0
+	
+	//up and down
+	61interval,never
+	61pattern0,1132,0,overlay,0,0
+	
+	//confused
+	62interval,never
+	62pattern0,1133,0,overlay,0,0
+	
+	//mad
+	63interval,never
+	63pattern0,1134,0,overlay,0,0
+	
+	//sad
+	64interval,never
+	64pattern0,1135,0,overlay,0,0
+	
+	//--blush
+	70interval,never
+	70pattern0,1621,0,overlay,0,0
+}
+
+
+//Checking on the brothers
+surface32
+{
+	//----Body
+	0interval,runonce
+	0pattern0,1000,0,overlay,0,0
+	
+	1interval,runonce
+	1pattern0,1600,0,overlay,0,0
+	
+	2interval,runonce
+	2pattern0,1211,0,overlay,0,0
+	
+	3interval,runonce
+	3pattern0,1400,0,overlay,0,0
+	
+	
+//arm
+10interval,always
+10pattern0,1510,0,overlay,0,0
+10pattern1,1507,105,overlay,0,0
+10pattern2,1510,10,overlay,0,0
+10pattern3,1507,37,overlay,0,0
+10pattern4,1510,9,overlay,0,0
+10pattern5,1507,27,overlay,0,0
+10pattern6,1510,13,overlay,0,0
+10pattern7,1507,7,overlay,0,0
+
+
+//blink
+20interval,random,4
+20pattern0,-1,10,overlay,0,0
+20pattern1,1201,5,overlayfast,0,0
+20pattern2,1202,10,overlayfast,0,0
+20pattern3,-1,3,overlay,0,0
+
+//looking up eye
+25interval,never
+25pattern2,1200,0,overlayfast,0,0
+
+//Broader mouth
+31interval,never
+31pattern2,1301,0,overlay,0,0
+
+//--Smile
+32interval,never
+32pattern2,1302,0,overlay,0,0
+
+//--Pursed
+33interval,never
+33pattern2,1303,0,overlay,0,0
+
+//--:s
+34interval,never
+34pattern2,1304,0,overlay,0,0
+
+
+//Default - angry
+90interval,never
+90pattern0,1100,0,overlay,0,0
+
+//Default - raised
+91interval,never
+91pattern0,1101,0,overlay,0,0
+
+//Default - up down
+92interval,never
+92pattern0,1102,0,overlay,0,0
+
+//Default - down up
+93interval,never
+93pattern0,1103,0,overlay,0,0
+
+//Default - concerned
+94interval,never
+94pattern0,1104,0,overlay,0,0
+
+//Default - sad
+95interval,never
+95pattern0,1105,0,overlay,0,0
+
+//Default - angrier
+96interval,never
+96pattern0,1106,0,overlay,0,0
+
+//Startled eye
+97interval,never
+97pattern0,1240,0,overlay,0,0
+
+
+//brothers sleepin
+100interval,always
+100pattern0,2000,0,overlay,-100,70
+100pattern1,2001,50,overlay,-100,70
+100pattern2,2000,50,overlay,-100,70
+
+//brothers sleepin alt
+101interval,never
+101pattern0,0,0,stop,100
+101pattern1,2002,0,overlay,-100,70
+101pattern2,2003,50,overlay,-100,70
+101pattern3,2002,50,overlay,-100,70
+101pattern4,2003,50,overlay,-100,70
+101pattern5,2002,50,overlay,-100,70
+101pattern6,2003,50,overlay,-100,70
+101pattern7,2002,50,overlay,-100,70
+101pattern8,0,0,start,101
+
+//sans listening to papyrus chat
+102interval,never
+102pattern0,0,0,stop,100
+102pattern1,2004,0,overlay,-100,70
+102pattern2,2005,50,overlay,-100,70
+102pattern3,2004,50,overlay,-100,70
+102pattern4,0,0,start,102
+
+//want! want!
+103interval,never
+103pattern0,0,0,stop,100
+103pattern1,2006,0,overlay,-100,70
+103pattern2,2007,50,overlay,-100,70
+103pattern3,2006,50,overlay,-100,70
+103pattern4,0,0,start,103
+
+//weeping
+104interval,never
+104pattern0,0,0,stop,100
+104pattern1,2020,0,overlay,-100,70
+104pattern2,2021,20,overlay,-100,70
+104pattern3,2022,20,overlay,-100,70
+104pattern4,2020,20,overlay,-100,70
+104pattern5,0,0,start,104
+
+//placated
+105interval,never
+105pattern0,0,0,stop,100
+105pattern1,2023,0,overlay,-100,70
+105pattern2,2024,50,overlay,-100,70
+105pattern3,2023,50,overlay,-100,70
+105pattern4,0,0,start,105
+
+//scarf thief
+106interval,never
+106pattern0,0,0,stop,100
+106pattern1,2025,0,overlay,-100,70
+106pattern2,2026,50,overlay,-100,70
+106pattern3,2025,50,overlay,-100,70
+106pattern4,0,0,start,106
+
+//wave at toriel
+107interval,never
+107pattern0,0,0,stop,100
+107pattern1,2027,0,overlay,-100,70
+107pattern2,2028,50,overlay,-100,70
+107pattern3,2027,50,overlay,-100,70
+107pattern4,0,0,start,107
+
+//hug toriel
+108interval,never
+108pattern0,0,0,stop,100
+108pattern1,2029,0,overlay,-100,70
+108pattern2,2030,50,overlay,-100,70
+108pattern3,2029,50,overlay,-100,70
+108pattern4,0,0,start,108
+
+//my cupcake!
+109interval,never
+109pattern0,0,0,stop,100
+109pattern1,2031,0,overlay,-100,70
+109pattern2,2032,50,overlay,-100,70
+109pattern3,2031,50,overlay,-100,70
+109pattern4,0,0,start,109
+
+//asgore who?
+110interval,never
+110pattern0,0,0,stop,100
+110pattern1,2033,0,overlay,-100,70
+110pattern2,2034,50,overlay,-100,70
+110pattern3,2033,50,overlay,-100,70
+110pattern4,0,0,start,110
+
+//talk to asgore
+111interval,never
+111pattern0,0,0,stop,100
+111pattern1,2035,0,overlay,-100,70
+111pattern2,2036,50,overlay,-100,70
+111pattern3,2035,50,overlay,-100,70
+111pattern4,0,0,start,111
+
+//who is alphys
+112interval,never
+112pattern0,0,0,stop,100
+112pattern1,2037,0,overlay,-100,70
+112pattern2,2038,50,overlay,-100,70
+112pattern3,2037,50,overlay,-100,70
+112pattern4,0,0,start,112
+
+//pet pet
+113interval,never
+113pattern0,0,0,stop,100
+113pattern1,2039,0,overlay,-100,70
+113pattern2,2040,50,overlay,-100,70
+113pattern3,2039,50,overlay,-100,70
+113pattern4,0,0,start,113
+
+//puzzle
+114interval,never
+114pattern0,0,0,stop,100
+114pattern1,2041,0,overlay,-100,70
+114pattern2,2042,50,overlay,-100,70
+114pattern3,2043,50,overlay,-100,70
+114pattern4,2044,50,overlay,-100,70
+114pattern5,2041,50,overlay,-100,70
+114pattern6,0,0,start,114
+
+//hug
+115interval,never
+115pattern0,0,0,stop,100
+115pattern1,2045,0,overlay,-100,70
+115pattern2,2046,50,overlay,-100,70
+115pattern3,2045,50,overlay,-100,70
+115pattern4,0,0,start,115
+
+//comforting
+116interval,never
+116pattern0,0,0,stop,100
+116pattern1,2047,0,overlay,-100,70
+116pattern2,2048,30,overlay,-100,70
+116pattern3,2049,30,overlay,-100,70
+116pattern4,2047,30,overlay,-100,70
+116pattern5,0,0,start,116
+
+//fighting
+117interval,never
+117pattern0,0,0,stop,100
+117pattern1,2050,0,overlay,-100,70
+117pattern2,2051,30,overlay,-100,70
+117pattern3,2052,30,overlay,-100,70
+117pattern4,2053,30,overlay,-100,70
+117pattern5,2050,30,overlay,-100,70
+117pattern6,0,0,start,117
+
+//gone
+118interval,never
+118pattern0,0,0,stop,100
+118pattern1,2054,0,overlay,-100,70
+}
+
+
+//different scarves
+surface33
+{
+	collision0,77,15,136,40,ScarfedHead
+	
+	
+	//----Body
+	0interval,runonce
+	0pattern0,1500,0,overlay,0,0
+	
+	1interval,runonce
+	1pattern0,1000,0,overlay,0,0
+	
+	2interval,runonce
+	2pattern0,1600,0,overlay,0,0
+	
+	3interval,runonce
+	3pattern0,1201,0,overlay,0,0
+	
+	4interval,runonce
+	4pattern0,1300,0,overlay,0,0
+	
+	5interval,runonce
+	5pattern0,1400,0,overlay,0,0
+	
+	
+	//red scarf
+	40interval,never
+	40pattern0,1624,0,overlay,0,0
+	
+	//blue scarf
+	41interval,never
+	41pattern0,1625,0,overlay,0,0
+	
+	//yellow scarf
+	42interval,never
+	42pattern0,1626,0,overlay,0,0
+	
+	//green scarf
+	43interval,never
+	43pattern0,1627,0,overlay,0,0
+	
+	//orange scarf
+	44interval,never
+	44pattern0,1628,0,overlay,0,0
+	
+	//purple scarf
+	45interval,never
+	45pattern0,1629,0,overlay,0,0
+	
+	//black scarf
+	46interval,never
+	46pattern0,1630,0,overlay,0,0
+	
+	//white scarf
+	47interval,never
+	47pattern0,1631,0,overlay,0,0
+	
+	//indigo scarf
+	48interval,never
+	48pattern0,1632,0,overlay,0,0
+	
+	//blueyellow scarf
+	49interval,never
+	49pattern0,1633,0,overlay,0,0
+	
+	//yellowpurple scarf
+	50interval,never
+	50pattern0,1634,0,overlay,0,0
+	
+	//orangeblue scarf
+	51interval,never
+	51pattern0,1635,0,overlay,0,0
+	
+	//purpleblue scarf
+	52interval,never
+	52pattern0,1636,0,overlay,0,0
+	
+	//golden scarf
+	53interval,never
+	53pattern0,1637,0,overlay,0,0
+	
+	//flame scarf
+	54interval,never
+	54pattern0,1638,0,overlay,0,0
+	
+	//sky scarf
+	55interval,never
+	55pattern0,1639,0,overlay,0,0
+	
+	//rain scarf
+	56interval,never
+	56pattern0,1640,0,overlay,0,0
+}
+
+
+//Feeding brothers
+surface34
+{
+
+//----Body
+	0interval,runonce
+	0pattern0,1000,0,overlay,0,0
+	
+	1interval,runonce
+	1pattern0,1600,0,overlay,0,0
+	
+	2interval,runonce
+	2pattern0,1211,0,overlay,0,0
+	
+	3interval,runonce
+	3pattern0,1400,0,overlay,0,0
+	
+
+//arm
+10interval,always
+10pattern0,1510,0,overlay,0,0
+10pattern1,1507,105,overlay,0,0
+10pattern2,1510,10,overlay,0,0
+10pattern3,1507,37,overlay,0,0
+10pattern4,1510,9,overlay,0,0
+10pattern5,1507,27,overlay,0,0
+10pattern6,1510,13,overlay,0,0
+10pattern7,1507,7,overlay,0,0
+
+
+//blink
+20interval,random,4
+20pattern0,-1,10,overlay,0,0
+20pattern1,1201,5,overlayfast,0,0
+20pattern2,1202,10,overlayfast,0,0
+20pattern3,-1,3,overlay,0,0
+
+
+//Broader mouth
+31interval,never
+31pattern2,1301,0,overlay,0,0
+
+//--Smile
+32interval,never
+32pattern2,1302,0,overlay,0,0
+
+//--Pursed
+33interval,never
+33pattern2,1303,0,overlay,0,0
+
+//--:s
+34interval,never
+34pattern2,1304,0,overlay,0,0
+
+
+//Default - angry
+90interval,never
+90pattern0,1100,0,overlay,0,0
+
+//Default - raised
+91interval,never
+91pattern0,1101,0,overlay,0,0
+
+//Default - up down
+92interval,never
+92pattern0,1102,0,overlay,0,0
+
+//Default - down up
+93interval,never
+93pattern0,1103,0,overlay,0,0
+
+//Default - concerned
+94interval,never
+94pattern0,1104,0,overlay,0,0
+
+//Default - sad
+95interval,never
+95pattern0,1105,0,overlay,0,0
+
+//Default - angrier
+96interval,never
+96pattern0,1106,0,overlay,0,0
+
+
+//candy
+100interval,always
+100pattern0,2008,0,overlay,-100,70
+100pattern1,2009,50,overlay,-100,70
+100pattern2,2008,50,overlay,-100,70
+
+//hotdog
+101interval,never
+101pattern0,2010,0,overlay,-34,161
+
+//pasta
+102interval,never
+102pattern0,2011,0,overlay,-34,161
+
+//pie
+103interval,never
+103pattern0,2012,0,overlay,-34,161
+
+//poptart
+104interval,never
+104pattern0,2013,0,overlay,-34,161
+
+//mallows
+105interval,never
+105pattern0,2014,0,overlay,-34,161
+
+//cupcake
+106interval,never
+106pattern0,2015,0,overlay,-34,161
+
+//pizza
+107interval,never
+107pattern0,2016,0,overlay,-34,161
+
+//sushi
+108interval,never
+108pattern0,2017,0,overlay,-34,161
+
+//spaghet
+109interval,never
+109pattern0,2018,0,overlay,-34,161
+
+//boiga
+110interval,never
+110pattern0,2019,0,overlay,-34,161
+}
+
+//dropped phone
+surface35
+{
+	collision0,96,239,143,259,Phone
+	
+	0interval,runonce
+	0pattern0,1055,0,overlay,0,0
+}
+
+//shocked
+surface36
+{
+	//recoiling
+	10interval,runonce
+	10pattern0,1056,0,replace,0,0
+	10pattern1,1057,5,replace,0,0
+	10pattern2,1058,10,replace,0,0
+	10pattern3,1059,20,replace,0,0
+	
+	//recoiling, blushing
+	20interval,never
+	20pattern0,1056,0,replace,0,0
+	20pattern1,1641,0,overlay,0,0
+	20pattern2,1057,5,replace,0,0
+	20pattern3,1642,0,overlay,0,0
+	20pattern4,1058,10,replace,0,0
+	20pattern5,1643,0,overlay,0,0
+	20pattern6,1059,20,replace,0,0
+	20pattern7,1644,0,overlay,0,0
+}
+
+//hiccup
+surface37
+{	
+	//hiccup
+	10interval,runonce
+	10pattern0,1060,0,replace,0,0
+	10pattern1,1061,15,replace,0,0
+}
+
+//choking
+surface38
+{
+	0interval,runonce
+	0pattern0,1077,0,overlay,0,0
+}
+
+//recovering
+surface39
+{
+	0interval,runonce
+	0pattern0,1078,0,overlay,0,0
+}
+
+//sleeping - neutral
+surface40
+{
+	//zzz
+	10interval,always
+	10pattern1,1062,0,replace,0,0
+	10pattern2,1063,80,replace,0,0
+	10pattern3,1064,30,replace,0,0
+	10pattern4,1063,55,replace,0,0
+	10pattern5,1062,30,replace,0,0
+}
+
+//sleeping - neutral,sad
+surface41
+{
+	//zzz
+	10interval,always
+	10pattern0,1065,0,replace,0,0
+	10pattern1,1066,75,replace,0,0
+	10pattern2,1067,30,replace,0,0
+	10pattern3,1066,50,replace,0,0
+	10pattern4,1065,30,replace,0,0
+}
+
+//sleeping - neutral,angry
+surface42
+{	
+	//zzz
+	10interval,always
+	10pattern0,1068,0,replace,0,0
+	10pattern1,1069,75,replace,0,0
+	10pattern2,1070,30,replace,0,0
+	10pattern3,1069,50,replace,0,0
+	10pattern4,1068,30,replace,0,0
+}
+
+//sleeping - broad , sad
+surface43
+{	
+	//zzz
+	10interval,always
+	10pattern0,1071,0,replace,0,0
+	10pattern1,1072,60,replace,0,0
+	10pattern2,1073,30,replace,0,0
+	10pattern3,1072,40,replace,0,0
+	10pattern4,1071,30,replace,0,0
+}
+
+//sleeping - broad, mad
+surface44
+{	
+	//zzz
+	10interval,always
+	10pattern0,1074,0,replace,0,0
+	10pattern1,1075,60,replace,0,0
+	10pattern2,1076,30,replace,0,0
+	10pattern3,1075,40,replace,0,0
+	10pattern4,1074,30,replace,0,0
+}
+
+//fallen down
+surface45
+{
+	0interval,runonce
+	0pattern0,1030,0,overlay,-30,0
+}
+
+//fuzzed
+surface46
+{
+//the element isn't the first frame necessarily, it's the base frame anything will be overlaid onto and such. in this case the base frame is the final frame of the runonce so the blink applies to the right pose.
+
+//trying to get rid of elements... eh, maybe i'll just leave this one alone
+
+element1,overlay,surface1082.png,0,0
+
+collision0,67,20,136,45,Head
+
+10interval,runonce
+10pattern0,1079,0,replace,0,0
+10pattern1,1080,15,replace,0,0
+10pattern2,1081,12,replace,0,0
+10pattern3,1082,17,replace,0,0
+10pattern4,1237,75,overlay,0,0
+10pattern5,1082,10,replace,0,0
+10pattern6,1237,10,overlay,0,0
+10pattern7,1082,10,replace,0,0
+}
+
+//smoothing
+surface47
+{
+	collision0,77,15,136,40,Head
+	
+	0interval,runonce
+	0pattern0,1083,0,overlay,0,0
+	
+	//smoothing
+	10interval,runonce
+	10pattern0,1518,0,overlay,0,0
+	10pattern1,1519,15,overlay,0,0
+	10pattern2,1518,19,overlay,0,0
+	10pattern3,1519,15,overlay,0,0
+	10pattern4,1518,19,overlay,0,0
+	10pattern5,1519,15,overlay,0,0
+	10pattern6,1518,19,overlay,0,0
+	
+	//sad eyes
+	15interval,never
+	15pattern0,1238,0,overlay,0,0
+	
+	//blushu
+	20interval,never
+	20pattern0,1645,0,overlay,0,0
+}
+
+//facepalm
+surface48
+{
+	collision0,77,15,126,45,Head
+	collision1,75,43,120,82,Face
+
+
+	0interval,runonce
+	0pattern0,1084,0,overlay,0,0
+	
+	//blushu
+	20interval,never
+	20pattern0,1646,0,overlay,0,0
+}
+
+//facing away
+surface49
+{
+	element1,overlay,surface1085.png,0,0
+	
+	0interval,runonce
+	0pattern0,1085,0,overlay,0,0
+	
+	//head turn
+	10interval,runonce
+	10pattern0,1647,0,overlay,0,0
+	
+	//head away
+	11interval,never
+	11pattern0,0,0,stop,10
+	11pattern1,1648,0,overlay,0,0
+}
+
+//pajamas
+surface50
+{
+	0interval,runonce
+	0pattern0,1086,0,overlay,0,0
+}
+
+//Checking phone - frightened
+surface51
+{
+//----Body
+	0interval,runonce
+	0pattern0,1000,0,overlay,0,0
+	
+	1interval,runonce
+	1pattern0,1600,0,overlay,0,0
+	
+	2interval,runonce
+	2pattern0,1241,0,overlay,0,0
+	
+	3interval,runonce
+	3pattern0,1407,0,overlay,0,0
+	
+//arm
+10interval,always
+10pattern0,1510,0,overlay,0,0
+10pattern1,1507,55,overlay,0,0
+10pattern2,1510,5,overlay,0,0
+10pattern3,1507,27,overlay,0,0
+10pattern4,1510,4,overlay,0,0
+10pattern5,1507,17,overlay,0,0
+10pattern6,1510,8,overlay,0,0
+10pattern7,1507,3,overlay,0,0
+
+//looking at you
+11interval,never
+11pattern0,0,0,stop,10
+11pattern1,0,0,start,12
+11pattern2,1508,0,overlay,0,0
+11pattern3,1242,0,overlay,0,0
+
+//still arm
+12interval,never
+12pattern0,1510,0,overlay,0,0
+}
+
+//Hyperventilating
+surface52
+{
+	//breathing
+	10interval,always
+	10pattern1,1087,0,replace,0,0
+	10pattern2,1088,60,replace,0,0
+	10pattern3,1089,15,replace,0,0
+	10pattern4,1088,35,replace,0,0
+	10pattern5,1087,15,replace,0,0
+}
+
+//Sleep ruffle
+surface53
+{
+	0interval,runonce
+	0pattern0,1090,0,overlay,0,0	
+
+	//ruffle
+	10interval,runonce
+	10pattern1,1091,15,replace,0,0
+	10pattern2,1092,25,replace,0,0
+}
+
+//Sleeping while fuzzed
+surface54
+{
+	collision0,80,23,122,52,SleepFuzz
+	collision1,79,49,121,78,Face
+
+	0interval,runonce
+	0pattern0,1062,0,overlay,0,0
+	
+	//zzz
+	10interval,always
+	10pattern1,1092,0,replace,0,0
+	10pattern2,1093,80,replace,0,0
+	10pattern3,1094,30,replace,0,0
+	10pattern4,1093,55,replace,0,0
+	10pattern5,1092,30,replace,0,0
+}
+
+//Sleeping while sitting
+surface55
+{
+	collision0,88,132,131,168,SleepHead2
+	collision1,97,165,131,187,Face
+	
+
+	//zzz
+	10interval,always
+	10pattern1,1095,0,replace,0,0
+	10pattern2,1096,80,replace,0,0
+	10pattern3,1097,30,replace,0,0
+	10pattern4,1096,55,replace,0,0
+	10pattern5,1095,30,replace,0,0
+}
+
+//Sleeping while sitting - blanketed
+surface56
+{
+	collision0,88,132,131,168,SleepHead2
+	collision1,97,165,131,187,Face
+
+	//zzz
+	10interval,always
+	10pattern1,1098,0,replace,0,0
+	10pattern2,1099,80,replace,0,0
+	10pattern3,1700,30,replace,0,0
+	10pattern4,1099,55,replace,0,0
+	10pattern5,1098,30,replace,0,0
+}
+
+//Talking to the brothers
+surface57
+{
+	collision0,85,13,132,34,Head
+	collision1,84,41,120,73,Face
+	
+
+	//-----Right arms beneath the body.
+
+//Right hand in pocket
+1interval,runonce
+1pattern0,1520,0,overlay,0,0
+
+//Scolding
+2interval,never
+2pattern0,0,0,stop,1
+2pattern1,1521,0,overlay,0,0
+
+//Pointing up
+3interval,never
+3pattern0,0,0,stop,1
+3pattern1,1522,0,overlay,0,0
+
+//Arm behind back
+4interval,never
+4pattern0,0,0,stop,1
+4pattern1,1523,0,overlay,0,0
+
+//Talking
+5interval,never
+5pattern0,0,0,stop,1
+5pattern1,1524,0,overlay,0,0
+
+
+//----Body
+10interval,runonce
+10pattern0,1701,0,overlay,0,0
+
+
+//----Mouths
+
+
+//Annoyed mouth
+31interval,never
+31pattern2,1325,0,overlay,0,0
+
+//--Pursed
+32interval,never
+32pattern2,1326,0,overlay,0,0
+
+//--Smiling
+33interval,never
+33pattern2,1327,0,overlay,0,0
+
+
+//--Blinking---------------------------------------------------------------------------
+
+50interval,random,4
+50pattern0,-1,10,overlay,0,0
+50pattern1,1246,5,overlayfast,0,0
+50pattern2,1245,10,overlayfast,0,0
+50pattern3,-1,3,overlay,0,0
+
+
+//--Left arms
+//Left hand in pocket
+60interval,runonce
+60pattern0,1434,0,overlay,0,0
+
+//On hip
+61interval,never
+61pattern0,0,0,stop,60
+61pattern1,1435,0,overlay,0,0
+
+//Arms crossed
+62interval,never
+62pattern0,0,0,stop,1
+62pattern1,0,0,stop,60
+62pattern2,1525,0,overlay,0,0
+
+//Behind back
+63interval,never
+63pattern0,0,0,stop,60
+63pattern1,1436,0,overlay,0,0
+
+//Pointing up
+64interval,never
+64pattern0,0,0,stop,60
+64pattern1,1437,0,overlay,0,0
+
+//Talking
+65interval,never
+65pattern0,0,0,stop,60
+65pattern1,1438,0,overlay,0,0
+
+
+//----Eyes
+
+//Half-closed
+75interval,never
+75pattern0,1245,0,overlay,0,0
+
+//Closed
+76interval,never
+76pattern0,1246,0,overlay,0,0
+
+//Wide eyes
+77interval,never
+77pattern0,1247,0,overlay,0,0
+
+//u_u
+78interval,never
+78pattern0,1248,0,overlay,0,0
+
+//><
+79interval,never
+79pattern0,1249,0,overlay,0,0
+
+//Brows
+
+//Raised
+90interval,never
+90pattern0,1136,0,overlay,0,0
+
+//Angry
+91interval,never
+91pattern0,1137,0,overlay,0,0
+
+//up down
+92interval,never
+92pattern0,1138,0,overlay,0,0
+
+//down up
+93interval,never
+93pattern0,1139,0,overlay,0,0
+
+//sad
+94interval,never
+94pattern0,1140,0,overlay,0,0
+
+//concerned
+95interval,never
+95pattern0,1141,0,overlay,0,0
+}
+
+//Pastel Gaster
+surface58
+{
+	collision0,85,13,132,44,Head
+	collision1,94,41,120,73,Face
+	
+	//-----Right arms beneath the body.
+
+//Right hand outstretched
+2interval,never
+2pattern0,0,0,stop,11
+2pattern1,1527,0,overlay,0,0
+
+//Pointing up
+3interval,never
+3pattern0,0,0,stop,11
+3pattern1,1528,0,overlay,0,0
+
+
+//----Body
+10interval,runonce
+10pattern0,1702,0,overlay,0,0
+
+//Folded hands
+11interval,runonce
+11pattern0,1526,0,overlay,0,0
+
+
+//Left hand outstretched
+60interval,never
+60pattern0,0,0,stop,11
+60pattern1,1439,1,overlay,0,0
+
+//Left hand folded
+61interval,never
+61pattern0,0,0,stop,11
+61pattern1,1440,0,overlay,0,0
+}
+
+//--The brothers' Poses---------------------------------------------------------
+//Man setting this up is going to be a huge pain UGH.
+//There needs to be two for each pose - one with a talk set for Papyrus talking, and one without for Sans. For idling with random head movements, it'd probably be better to either set up an envelope with multiple poses with their heads in different positions as opposed to setting up one idling pose that randomly goes between them all.
+//When Papyrus is talking Sans's head can move, but that means Sans won't have a blink set up properly. Probably best to do it manually.
+//What range to put them in? Gaster right now is 0-100... maybe I'll put them in 200-300.
+
+//Bros forward silent, serious
+surface200
+{
+	//body
+	0interval,runonce
+	0pattern0,2200,0,overlay,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2500,0,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2803,0,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2409,5,overlayfast,0,0
+	17pattern2,2408,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2800,0,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2401,5,overlayfast,0,0
+	25pattern2,2400,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking up
+	26interval,never
+	26pattern0,0,0,stop,20
+	26pattern1,0,0,stop,25
+	26pattern3,2801,0,overlay,0,0
+	26pattern4,2801,1,overlay,0,0
+	
+	//Sans looking left
+	28interval,never
+	28pattern0,0,0,stop,20
+	28pattern1,0,0,stop,25
+	28pattern3,2802,0,overlay,0,0
+	28pattern4,2802,1,overlay,0,0
+	
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2401,0,overlay,0,0
+	
+	//Sans eyes ^_^
+	31interval,never
+	31pattern0,2402,0,overlay,0,0
+	
+	//Sans eyes u_u
+	32interval,never
+	32pattern0,2403,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2409,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2408,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2410,0,overlay,0,0
+	
+	//Papyrus eyes u_u
+	38interval,never
+	38pattern0,2411,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2300,0,overlay,0,0
+	
+	//Sans down up
+	51interval,never
+	51pattern0,2301,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2302,0,overlay,0,0
+	
+	//Sans confused
+	53interval,never
+	53pattern0,2303,0,overlay,0,0
+	
+	//Sans confused
+	54interval,never
+	54pattern0,2326,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2309,0,overlay,0,0
+	
+	//Papyrus down up
+	56interval,never
+	56pattern0,2310,0,overlay,0,0
+	
+	//Papyrus sad
+	57interval,never
+	57pattern0,2311,0,overlay,0,0
+	
+	//Papyrus confused
+	58interval,never
+	58pattern0,2312,0,overlay,0,0
+	
+	//Papyrus confused
+	59interval,never
+	59pattern0,2327,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Bros forward, silent, smiling
+surface201
+{
+	//body
+	0interval,runonce
+	0pattern0,2200,0,overlay,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2504,0,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2804,0,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2409,5,overlayfast,0,0
+	17pattern2,2408,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2800,0,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2401,5,overlayfast,0,0
+	25pattern2,2400,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking up
+	26interval,never
+	26pattern0,0,0,stop,20
+	26pattern1,0,0,stop,25
+	26pattern2,2801,0,overlay,0,0
+	26pattern3,2801,1,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2401,0,overlay,0,0
+	
+	//Sans eyes ^_^
+	31interval,never
+	31pattern0,2402,0,overlay,0,0
+	
+	//Sans eyes u_u
+	32interval,never
+	32pattern0,2403,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2409,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2408,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2410,0,overlay,0,0
+	
+	//Papyrus eyes u_u
+	38interval,never
+	38pattern0,2411,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2300,0,overlay,0,0
+	
+	//Sans down up
+	51interval,never
+	51pattern0,2301,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2302,0,overlay,0,0
+	
+	//Sans confused
+	53interval,never
+	53pattern0,2303,0,overlay,0,0
+	
+	//Sans confused
+	54interval,never
+	54pattern0,2326,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2309,0,overlay,0,0
+	
+	//Papyrus down up
+	56interval,never
+	56pattern0,2310,0,overlay,0,0
+	
+	//Papyrus sad
+	57interval,never
+	57pattern0,2311,0,overlay,0,0
+	
+	//Papyrus confused
+	58interval,never
+	58pattern0,2312,0,overlay,0,0
+	
+	//Papyrus angry
+	59interval,never
+	59pattern0,2327,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	//gimme open
+	74interval,never
+	74pattern0,0,0,stop,70
+	74pattern1,2714,0,overlay,0,0
+	
+	//gimme close
+	75interval,never
+	75pattern0,0,0,stop,70
+	75pattern1,2715,0,overlay,0,0
+	
+	//hand over mouth
+	76interval,never
+	76pattern0,0,0,stop,70
+	76pattern1,2716,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+	
+	//gimme open
+	85interval,never
+	85pattern0,0,0,stop,80
+	85pattern1,2611,0,overlay,0,0
+	
+	//gimme close
+	86interval,never
+	86pattern0,0,0,stop,80
+	86pattern1,2612,0,overlay,0,0
+	
+	//hand over mouth
+	87interval,never
+	87pattern0,0,0,stop,80
+	87pattern1,2613,0,overlay,0,0
+}
+
+//Bros forward, Papyrus talking
+surface202
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw closed
+	0interval,runonce
+	0pattern0,2500,0,overlay,0,0
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[2.3.4]
+
+	//The interval is set to talk,4, which means it'll run for every four characters or so that appear in the balloon.
+	//Below that line, you can see alternativestart, then some numbers in some brackets. What this does is that it will randomly select an interval with that number as it runs. You can add numbers to those brackets or take them away if you want, so you could do things like [2.3.4.5] or [2.3] or whatever.
+	
+	2interval,never
+	2pattern0,2501,12,replace,73,70
+	2pattern1,2503,15,replace,73,70
+	2pattern2,-1,12,overlay,0,0
+
+	3interval,never
+	3pattern0,2502,14,replace,73,70
+	3pattern1,-1,12,overlay,0,0
+
+	4interval,never
+	4pattern0,2503,14,replace,73,70
+	4pattern1,-1,12,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2803,0,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2409,5,overlayfast,0,0
+	17pattern2,2408,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2800,0,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2401,5,overlayfast,0,0
+	25pattern2,2400,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking up
+	26interval,never
+	26pattern0,0,0,stop,20
+	26pattern1,0,0,stop,25
+	26pattern2,2801,0,overlay,0,0
+	26pattern3,2801,1,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2401,0,overlay,0,0
+	
+	//Sans eyes ^_^
+	31interval,never
+	31pattern0,2402,0,overlay,0,0
+	
+	//Sans eyes u_u
+	32interval,never
+	32pattern0,2403,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2409,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2408,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2410,0,overlay,0,0
+	
+	//Papyrus eyes u_u
+	38interval,never
+	38pattern0,2411,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2300,0,overlay,0,0
+	
+	//Sans down up
+	51interval,never
+	51pattern0,2301,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2302,0,overlay,0,0
+	
+	//Sans confused
+	53interval,never
+	53pattern0,2303,0,overlay,0,0
+	
+	//Sans angry
+	54interval,never
+	54pattern0,2326,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2309,0,overlay,0,0
+	
+	//Papyrus down up
+	56interval,never
+	56pattern0,2310,0,overlay,0,0
+	
+	//Papyrus sad
+	57interval,never
+	57pattern0,2311,0,overlay,0,0
+	
+	//Papyrus confused
+	58interval,never
+	58pattern0,2312,0,overlay,0,0
+	
+	//Papyrus angry
+	59interval,never
+	59pattern0,2327,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	//gimme open
+	74interval,never
+	74pattern0,0,0,stop,70
+	74pattern1,2714,0,overlay,0,0
+	
+	//gimme close
+	75interval,never
+	75pattern0,0,0,stop,70
+	75pattern1,2715,0,overlay,0,0
+	
+	//hand over mouth
+	76interval,never
+	76pattern0,0,0,stop,70
+	76pattern1,2716,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+	
+	//gimme open
+	85interval,never
+	85pattern0,0,0,stop,80
+	85pattern1,2611,0,overlay,0,0
+	
+	//gimme close
+	86interval,never
+	86pattern0,0,0,stop,80
+	86pattern1,2612,0,overlay,0,0
+	
+	//hand over mouth
+	87interval,never
+	87pattern0,0,0,stop,80
+	87pattern1,2613,0,overlay,0,0
+}
+
+//Papyrus facing left, silent
+surface203
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2505,0,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2805,0,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2413,5,overlayfast,0,0
+	17pattern2,2412,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2800,0,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2401,5,overlayfast,0,0
+	25pattern2,2400,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking up
+	26interval,never
+	26pattern0,0,0,stop,20
+	26pattern1,0,0,stop,25
+	26pattern2,2801,0,overlay,0,0
+	26pattern3,2801,1,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2401,0,overlay,0,0
+	
+	//Sans eyes ^_^
+	31interval,never
+	31pattern0,2402,0,overlay,0,0
+	
+	//Sans eyes u_u
+	32interval,never
+	32pattern0,2403,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2413,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2412,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2300,0,overlay,0,0
+	
+	//Sans down up
+	51interval,never
+	51pattern0,2301,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2302,0,overlay,0,0
+	
+	//Sans confused
+	53interval,never
+	53pattern0,2303,0,overlay,0,0
+	
+	//Sans angry
+	54interval,never
+	54pattern0,2326,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2313,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2314,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2315,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Papyrus facing left, talking
+surface204
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw closed
+	0interval,runonce
+	0pattern0,2505,0,overlay,0,0
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[2.3.4]
+	
+	2interval,never
+	2pattern0,2507,12,replace,74,66
+	2pattern1,2506,15,replace,74,66
+	2pattern2,-1,12,overlay,0,0
+
+	3interval,never
+	3pattern0,2506,14,replace,74,66
+	3pattern1,-1,12,overlay,0,0
+
+	4interval,never
+	4pattern0,2507,14,replace,74,66
+	4pattern1,-1,12,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2805,0,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2413,5,overlayfast,0,0
+	17pattern2,2412,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2800,0,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2401,5,overlayfast,0,0
+	25pattern2,2400,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking up
+	26interval,never
+	26pattern0,0,0,stop,20
+	26pattern1,0,0,stop,25
+	26pattern2,2801,0,overlay,0,0
+	26pattern3,2801,1,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2401,0,overlay,0,0
+	
+	//Sans eyes ^_^
+	31interval,never
+	31pattern0,2402,0,overlay,0,0
+	
+	//Sans eyes u_u
+	32interval,never
+	32pattern0,2403,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2413,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2412,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2300,0,overlay,0,0
+	
+	//Sans down up
+	51interval,never
+	51pattern0,2301,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2302,0,overlay,0,0
+	
+	//Sans confused
+	53interval,never
+	53pattern0,2303,0,overlay,0,0
+	
+	//Sans angry
+	54interval,never
+	54pattern0,2326,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2313,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2314,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2315,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Papyrus facing right, silent
+surface205
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2508,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2806,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2415,5,overlayfast,0,0
+	17pattern2,2414,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2800,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2401,5,overlayfast,0,0
+	25pattern2,2400,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking up
+	26interval,never
+	26pattern0,0,0,stop,20
+	26pattern1,0,0,stop,25
+	26pattern2,2801,0,overlay,0,0
+	26pattern3,2801,1,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2401,0,overlay,0,0
+	
+	//Sans eyes ^_^
+	31interval,never
+	31pattern0,2402,0,overlay,0,0
+	
+	//Sans eyes u_u
+	32interval,never
+	32pattern0,2403,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2415,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2414,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2300,0,overlay,0,0
+	
+	//Sans down up
+	51interval,never
+	51pattern0,2301,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2302,0,overlay,0,0
+	
+	//Sans confused
+	53interval,never
+	53pattern0,2303,0,overlay,0,0
+	
+	//Sans angry
+	54interval,never
+	54pattern0,2326,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2329,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2330,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2331,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Papyrus facing right, talking
+surface206
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw closed
+	0interval,runonce
+	0pattern0,2508,0,overlay,0,0
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[2.3.4]
+	
+	2interval,never
+	2pattern0,2510,12,replace,93,64
+	2pattern1,2509,15,replace,93,64
+	2pattern2,-1,12,overlay,0,0
+
+	3interval,never
+	3pattern0,2509,14,replace,93,64
+	3pattern1,-1,12,overlay,0,0
+
+	4interval,never
+	4pattern0,2510,14,replace,93,64
+	4pattern1,-1,12,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2806,0,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2415,5,overlayfast,0,0
+	17pattern2,2414,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2800,0,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2401,5,overlayfast,0,0
+	25pattern2,2400,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking up
+	26interval,never
+	26pattern0,0,0,stop,20
+	26pattern1,0,0,stop,25
+	26pattern2,2801,0,overlay,0,0
+	26pattern3,2801,1,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2401,0,overlay,0,0
+	
+	//Sans eyes ^_^
+	31interval,never
+	31pattern0,2402,0,overlay,0,0
+	
+	//Sans eyes u_u
+	32interval,never
+	32pattern0,2403,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2415,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2414,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2300,0,overlay,0,0
+	
+	//Sans down up
+	51interval,never
+	51pattern0,2301,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2302,0,overlay,0,0
+	
+	//Sans confused
+	53interval,never
+	53pattern0,2303,0,overlay,0,0
+	
+	//Sans angry
+	54interval,never
+	54pattern0,2326,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2329,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2330,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2331,0,overlay,0,0
+	
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans up, Papyrus right, silent
+surface207
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2508,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2806,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2415,5,overlayfast,0,0
+	17pattern2,2414,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2801,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2405,5,overlayfast,0,0
+	25pattern2,2404,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2405,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2404,0,overlay,0,0
+
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2415,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2414,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2304,0,overlay,0,0
+	
+	//Sans confused
+	51interval,never
+	51pattern0,2305,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2306,0,overlay,0,0
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2329,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2330,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2331,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans up, Papyrus right, talking
+surface208
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw closed
+	0interval,runonce
+	0pattern0,2508,0,overlay,0,0
+	
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[2.3.4]
+	
+	2interval,never
+	2pattern0,2510,12,replace,93,64
+	2pattern1,2509,15,replace,93,64
+	2pattern2,-1,12,overlay,0,0
+
+	3interval,never
+	3pattern0,2509,14,replace,93,64
+	3pattern1,-1,12,overlay,0,0
+
+	4interval,never
+	4pattern0,2510,14,replace,93,64
+	4pattern1,-1,12,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2806,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2415,5,overlayfast,0,0
+	17pattern2,2414,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2801,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2405,5,overlayfast,0,0
+	25pattern2,2404,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2405,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2404,0,overlay,0,0
+
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2415,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2414,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2304,0,overlay,0,0
+	
+	//Sans confused
+	51interval,never
+	51pattern0,2305,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2306,0,overlay,0,0
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2329,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2330,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2331,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans up, Papyrus left, silent
+surface209
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2505,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2805,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2413,5,overlayfast,0,0
+	17pattern2,2412,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2801,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2405,5,overlayfast,0,0
+	25pattern2,2404,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2405,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2404,0,overlay,0,0
+
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2413,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2412,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2304,0,overlay,0,0
+	
+	//Sans confused
+	51interval,never
+	51pattern0,2305,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2306,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2313,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2314,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2315,0,overlay,0,0
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans up, Papyrus left, talking
+surface210
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw closed
+	0interval,runonce
+	0pattern0,2505,0,overlay,0,0
+	
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[2.3.4]
+	
+	2interval,never
+	2pattern0,2507,12,replace,74,66
+	2pattern1,2506,15,replace,74,66
+	2pattern2,-1,12,overlay,0,0
+
+	3interval,never
+	3pattern0,2506,14,replace,74,66
+	3pattern1,-1,12,overlay,0,0
+
+	4interval,never
+	4pattern0,2507,14,replace,74,66
+	4pattern1,-1,12,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2805,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2413,5,overlayfast,0,0
+	17pattern2,2412,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2801,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2405,5,overlayfast,0,0
+	25pattern2,2404,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2405,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2404,0,overlay,0,0
+
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2413,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2412,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2304,0,overlay,0,0
+	
+	//Sans confused
+	51interval,never
+	51pattern0,2305,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2306,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2313,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2314,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2315,0,overlay,0,0
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans up, Papyrus forward, serious
+surface211
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2500,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2803,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2409,5,overlayfast,0,0
+	17pattern2,2408,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2801,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2405,5,overlayfast,0,0
+	25pattern2,2404,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2405,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2404,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2409,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2408,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2410,0,overlay,0,0
+	
+	//Papyrus eyes u_u
+	38interval,never
+	38pattern0,2411,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2304,0,overlay,0,0
+	
+	//Sans confused
+	51interval,never
+	51pattern0,2305,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2306,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2309,0,overlay,0,0
+	
+	//Papyrus down up
+	56interval,never
+	56pattern0,2310,0,overlay,0,0
+	
+	//Papyrus sad
+	57interval,never
+	57pattern0,2311,0,overlay,0,0
+	
+	//Papyrus confused
+	58interval,never
+	58pattern0,2312,0,overlay,0,0
+	
+	//Papyrus angry
+	59interval,never
+	59pattern0,2327,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans up, Papyrus forward, smiling
+surface212
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2504,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2804,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2409,5,overlayfast,0,0
+	17pattern2,2408,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2801,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2405,5,overlayfast,0,0
+	25pattern2,2404,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2405,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2404,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2409,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2408,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2410,0,overlay,0,0
+	
+	//Papyrus eyes u_u
+	38interval,never
+	38pattern0,2411,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2304,0,overlay,0,0
+	
+	//Sans confused
+	51interval,never
+	51pattern0,2305,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2306,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2309,0,overlay,0,0
+	
+	//Papyrus down up
+	56interval,never
+	56pattern0,2310,0,overlay,0,0
+	
+	//Papyrus sad
+	57interval,never
+	57pattern0,2311,0,overlay,0,0
+	
+	//Papyrus confused
+	58interval,never
+	58pattern0,2312,0,overlay,0,0
+	
+	//Papyrus angry
+	59interval,never
+	59pattern0,2327,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans up, Papyrus forward, talking
+surface213
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw closed
+	0interval,runonce
+	0pattern0,2504,0,overlay,0,0
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[2.3.4]
+
+	//The interval is set to talk,4, which means it'll run for every four characters or so that appear in the balloon.
+	//Below that line, you can see alternativestart, then some numbers in some brackets. What this does is that it will randomly select an interval with that number as it runs. You can add numbers to those brackets or take them away if you want, so you could do things like [2.3.4.5] or [2.3] or whatever.
+	
+	2interval,never
+	2pattern0,2501,12,replace,73,70
+	2pattern1,2503,15,replace,73,70
+	2pattern2,-1,12,overlay,0,0
+
+	3interval,never
+	3pattern0,2502,14,replace,73,70
+	3pattern1,-1,12,overlay,0,0
+
+	4interval,never
+	4pattern0,2503,14,replace,73,70
+	4pattern1,-1,12,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2804,0,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2409,5,overlayfast,0,0
+	17pattern2,2408,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2801,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2405,5,overlayfast,0,0
+	25pattern2,2404,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//Sans looking left
+	27interval,never
+	27pattern0,0,0,stop,20
+	27pattern1,0,0,stop,25
+	27pattern2,2802,0,overlay,0,0
+	27pattern3,2802,1,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2405,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2404,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2409,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2408,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2410,0,overlay,0,0
+	
+	//Papyrus eyes u_u
+	38interval,never
+	38pattern0,2411,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2304,0,overlay,0,0
+	
+	//Sans confused
+	51interval,never
+	51pattern0,2305,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2306,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2309,0,overlay,0,0
+	
+	//Papyrus down up
+	56interval,never
+	56pattern0,2310,0,overlay,0,0
+	
+	//Papyrus sad
+	57interval,never
+	57pattern0,2311,0,overlay,0,0
+	
+	//Papyrus confused
+	58interval,never
+	58pattern0,2312,0,overlay,0,0
+	
+	//Papyrus angry
+	59interval,never
+	59pattern0,2327,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans left, Papyrus right, silent
+surface214
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2508,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2806,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2415,5,overlayfast,0,0
+	17pattern2,2414,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2802,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2407,5,overlayfast,0,0
+	25pattern2,2406,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2407,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2406,0,overlay,0,0
+
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2415,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2414,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2307,0,overlay,0,0
+	
+	//Sans sad
+	51interval,never
+	51pattern0,2308,0,overlay,0,0
+	
+	//Sans mad
+	52interval,never
+	52pattern0,2328,0,overlay,0,0
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2329,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2330,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2331,0,overlay,0,0
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans left, Papyrus right, talking
+surface215
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw closed
+	0interval,runonce
+	0pattern0,2508,0,overlay,0,0
+	
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[2.3.4]
+	
+	2interval,never
+	2pattern0,2510,12,replace,93,64
+	2pattern1,2509,15,replace,93,64
+	2pattern2,-1,12,overlay,0,0
+
+	3interval,never
+	3pattern0,2509,14,replace,93,64
+	3pattern1,-1,12,overlay,0,0
+
+	4interval,never
+	4pattern0,2510,14,replace,93,64
+	4pattern1,-1,12,overlay,0,0
+	
+	//Papyrus head
+	15interval,always
+	15pattern0,2806,0,overlay,0,0
+	15pattern1,2806,1,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2415,5,overlayfast,0,0
+	17pattern2,2414,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,always
+	20pattern0,2802,0,overlay,0,0
+	20pattern1,2802,1,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2407,5,overlayfast,0,0
+	25pattern2,2406,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2407,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2406,0,overlay,0,0
+
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2415,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2414,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2307,0,overlay,0,0
+	
+	//Sans sad
+	51interval,never
+	51pattern0,2308,0,overlay,0,0
+	
+	//Sans mad
+	52interval,never
+	52pattern0,2328,0,overlay,0,0
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2329,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2330,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2331,0,overlay,0,0
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans left, Papyrus left, silent
+surface216
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2505,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2805,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2413,5,overlayfast,0,0
+	17pattern2,2412,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2802,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2407,5,overlayfast,0,0
+	25pattern2,2406,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2407,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2406,0,overlay,0,0
+
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2413,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2412,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2307,0,overlay,0,0
+	
+	//Sans sad
+	51interval,never
+	51pattern0,2308,0,overlay,0,0
+	
+	//Sans mad
+	52interval,never
+	52pattern0,2328,0,overlay,0,0
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2313,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2314,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2315,0,overlay,0,0
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans left, Papyrus left, talking
+surface217
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw closed
+	0interval,runonce
+	0pattern0,2505,0,overlay,0,0
+	
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[2.3.4]
+	
+	2interval,never
+	2pattern0,2507,12,replace,74,66
+	2pattern1,2506,15,replace,74,66
+	2pattern2,-1,12,overlay,0,0
+
+	3interval,never
+	3pattern0,2506,14,replace,74,66
+	3pattern1,-1,12,overlay,0,0
+
+	4interval,never
+	4pattern0,2507,14,replace,74,66
+	4pattern1,-1,12,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2805,0,overlay,0,0
+
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2413,5,overlayfast,0,0
+	17pattern2,2412,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2802,0,overlay,0,0
+
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2407,5,overlayfast,0,0
+	25pattern2,2406,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2407,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2406,0,overlay,0,0
+
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2413,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2412,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2307,0,overlay,0,0
+	
+	//Sans sad
+	51interval,never
+	51pattern0,2308,0,overlay,0,0
+	
+	//Sans mad
+	52interval,never
+	52pattern0,2328,0,overlay,0,0
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2313,0,overlay,0,0
+	
+	//Papyrus sad
+	56interval,never
+	56pattern0,2314,0,overlay,0,0
+	
+	//Papyrus concerned
+	57interval,never
+	57pattern0,2315,0,overlay,0,0
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans left, Papyrus forward, silent, serious
+surface218
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2500,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2803,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2409,5,overlayfast,0,0
+	17pattern2,2408,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2802,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2407,5,overlayfast,0,0
+	25pattern2,2406,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2407,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2406,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2409,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2408,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2410,0,overlay,0,0
+	
+	//Papyrus eyes u_u
+	38interval,never
+	38pattern0,2411,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2307,0,overlay,0,0
+	
+	//Sans sad
+	51interval,never
+	51pattern0,2308,0,overlay,0,0
+	
+	//Sans mad
+	52interval,never
+	52pattern0,2328,0,overlay,0,0
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2309,0,overlay,0,0
+	
+	//Papyrus down up
+	56interval,never
+	56pattern0,2310,0,overlay,0,0
+	
+	//Papyrus sad
+	57interval,never
+	57pattern0,2311,0,overlay,0,0
+	
+	//Papyrus confused
+	58interval,never
+	58pattern0,2312,0,overlay,0,0
+	
+	//Papyrus angry
+	59interval,never
+	59pattern0,2327,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans left, Papyrus forward, silent, smiling
+surface219
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw
+	10interval,runonce
+	10pattern0,2504,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2804,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2409,5,overlayfast,0,0
+	17pattern2,2408,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2802,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2407,5,overlayfast,0,0
+	25pattern2,2406,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2407,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2406,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2409,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2408,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2410,0,overlay,0,0
+	
+	//Papyrus eyes u_u
+	38interval,never
+	38pattern0,2411,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2307,0,overlay,0,0
+	
+	//Sans sad
+	51interval,never
+	51pattern0,2308,0,overlay,0,0
+	
+	//Sans mad
+	52interval,never
+	52pattern0,2328,0,overlay,0,0
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2309,0,overlay,0,0
+	
+	//Papyrus down up
+	56interval,never
+	56pattern0,2310,0,overlay,0,0
+	
+	//Papyrus sad
+	57interval,never
+	57pattern0,2311,0,overlay,0,0
+	
+	//Papyrus confused
+	58interval,never
+	58pattern0,2312,0,overlay,0,0
+	
+	//Papyrus angry
+	59interval,never
+	59pattern0,2327,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+//Sans left, Papyrus forward, talking
+surface220
+{
+	//body
+	120interval,runonce
+	120pattern0,2200,0,interpolate,0,0
+	
+	//Papyrus jaw closed
+	0interval,runonce
+	0pattern0,2504,0,overlay,0,0
+	
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[2.3.4]
+
+	//The interval is set to talk,4, which means it'll run for every four characters or so that appear in the balloon.
+	//Below that line, you can see alternativestart, then some numbers in some brackets. What this does is that it will randomly select an interval with that number as it runs. You can add numbers to those brackets or take them away if you want, so you could do things like [2.3.4.5] or [2.3] or whatever.
+	
+	2interval,never
+	2pattern0,2501,12,replace,73,70
+	2pattern1,2503,15,replace,73,70
+	2pattern2,-1,12,overlay,0,0
+
+	3interval,never
+	3pattern0,2502,14,replace,73,70
+	3pattern1,-1,12,overlay,0,0
+
+	4interval,never
+	4pattern0,2503,14,replace,73,70
+	4pattern1,-1,12,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2804,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2409,5,overlayfast,0,0
+	17pattern2,2408,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans head
+	20interval,runonce
+	20pattern0,2802,0,overlay,0,0
+	
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2407,5,overlayfast,0,0
+	25pattern2,2406,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2407,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2406,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2409,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2408,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2410,0,overlay,0,0
+	
+	//Papyrus eyes u_u
+	38interval,never
+	38pattern0,2411,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2307,0,overlay,0,0
+	
+	//Sans sad
+	51interval,never
+	51pattern0,2308,0,overlay,0,0
+	
+	//Sans mad
+	52interval,never
+	52pattern0,2328,0,overlay,0,0
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2309,0,overlay,0,0
+	
+	//Papyrus down up
+	56interval,never
+	56pattern0,2310,0,overlay,0,0
+	
+	//Papyrus sad
+	57interval,never
+	57pattern0,2311,0,overlay,0,0
+	
+	//Papyrus confused
+	58interval,never
+	58pattern0,2312,0,overlay,0,0
+	
+	//Papyrus angry
+	59interval,never
+	59pattern0,2327,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2700,0,overlay,0,0
+
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2701,0,overlay,0,0
+	
+	//behind
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2702,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2703,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2601,0,overlay,0,0
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2600,0,overlay,0,0
+	
+	//behind
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2602,0,overlay,0,0
+	
+	//thoughtful
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2603,0,overlay,0,0
+	
+	//thoughtful
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2604,0,overlay,0,0
+}
+
+
+//Looking at each other, puzzled
+surface221
+{
+	//body
+	0interval,runonce
+	0pattern0,2201,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2419,5,overlayfast,0,0
+	17pattern2,2418,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2417,5,overlayfast,0,0
+	25pattern2,2416,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2316,0,overlay,0,0
+	
+	//Sans confused
+	51interval,never
+	51pattern0,2317,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2318,0,overlay,0,0
+	
+	//Papyrus confused
+	56interval,never
+	56pattern0,2319,0,overlay,0,0
+}
+
+//Showing their hands
+surface222
+{	
+	//body
+	0interval,runonce
+	0pattern0,2202,0,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2423,5,overlayfast,0,0
+	17pattern2,2422,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2421,5,overlayfast,0,0
+	25pattern2,2420,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	
+	//Sans confused
+	50interval,never
+	50pattern0,2320,0,overlay,0,0
+	
+	//Papyrus confused
+	55interval,never
+	55pattern0,2321,0,overlay,0,0
+}
+
+
+//Talking to each other, silent
+surface223
+{
+	
+	//back arm down
+	5interval,always
+	5pattern0,2807,0,overlay,0,0
+	5pattern1,2807,1,overlay,0,0
+	
+	//back arm up
+	6interval,never
+	6pattern0,0,0,stop,5
+	6pattern1,2808,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	10interval,runonce
+	10pattern0,2511,0,overlay,0,0
+	
+	
+	
+	//Body
+	15interval,runonce
+	15pattern0,2203,0,overlay,0,0
+	
+	
+	//Heads
+	16interval,runonce
+	16pattern0,2809,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2425,5,overlayfast,0,0
+	17pattern2,2424,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2428,5,overlayfast,0,0
+	25pattern2,2427,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2428,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2427,0,overlay,0,0
+	
+	//Sans eyes ^_^
+	32interval,never
+	32pattern0,2429,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2425,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2424,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2426,0,overlay,0,0
+	
+	//Papyrus eyes ><
+	38interval,never
+	38pattern0,2434,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2324,0,overlay,0,0
+	
+	//Sans sad
+	51interval,never
+	51pattern0,2325,0,overlay,0,0
+	
+	//Sans mad
+	52interval,never
+	52pattern0,2333,0,overlay,0,0
+	
+	//Sans more sad
+	53interval,never
+	53pattern0,2334,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2322,0,overlay,0,0
+	
+	//Papyrus confused
+	56interval,never
+	56pattern0,2323,0,overlay,0,0
+	
+	//Papyrus confused
+	57interval,never
+	57pattern0,2332,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2704,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2705,0,overlay,0,0
+	
+	//fist
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2708,0,overlay,0,0
+	
+	//palm up
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2709,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2605,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2606,0,overlay,0,0
+	
+	//out
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2607,0,overlay,0,0
+	
+	//stretched
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2608,0,overlay,0,0
+	
+	//fist
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2619,0,overlay,0,0
+}
+
+
+//Talking to each other, actually talking
+surface224
+{
+
+	
+	//back arm down
+	5interval,runonce
+	5pattern0,2807,0,overlay,0,0
+	
+	
+	//back arm up
+	6interval,never
+	6pattern0,0,0,stop,5
+	6pattern1,2808,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	0interval,runonce
+	0pattern0,2511,0,overlay,0,0
+	
+	
+	//Body
+	10interval,runonce
+	10pattern0,2203,0,overlay,0,0
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[12.13.14]
+	
+	12interval,never
+	12pattern0,2513,12,replace,92,73
+	12pattern1,2512,15,replace,92,73
+	12pattern2,-1,12,overlay,0,0
+
+	13interval,never
+	13pattern0,2512,14,replace,92,73
+	13pattern1,-1,12,overlay,0,0
+
+	14interval,never
+	14pattern0,2513,14,replace,92,73
+	14pattern1,-1,12,overlay,0,0
+	
+	
+	//Heads
+	15interval,runonce
+	15pattern0,2809,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2425,5,overlayfast,0,0
+	17pattern2,2424,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2428,5,overlayfast,0,0
+	25pattern2,2427,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2428,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2427,0,overlay,0,0
+	
+	//Sans eyes ^_^
+	32interval,never
+	32pattern0,2429,0,overlay,0,0
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2425,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2424,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2426,0,overlay,0,0
+	
+	//Papyrus eyes ><
+	38interval,never
+	38pattern0,2434,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2324,0,overlay,0,0
+	
+	//Sans sad
+	51interval,never
+	51pattern0,2325,0,overlay,0,0
+	
+	//Sans mad
+	52interval,never
+	52pattern0,2333,0,overlay,0,0
+	
+	//Sans more sad
+	53interval,never
+	53pattern0,2334,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	55interval,never
+	55pattern0,2322,0,overlay,0,0
+	
+	//Papyrus confused
+	56interval,never
+	56pattern0,2323,0,overlay,0,0
+	
+	//Papyrus confused
+	57interval,never
+	57pattern0,2332,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//up
+	70interval,runonce
+	70pattern0,2704,0,overlay,0,0
+	
+	
+	//down
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2705,0,overlay,0,0
+	
+	//fist
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2708,0,overlay,0,0
+	
+	//palm up
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2709,0,overlay,0,0
+	
+	
+	//--Papyrus arms---------
+
+	//up
+	80interval,runonce
+	80pattern0,2605,0,overlay,0,0
+	
+	
+	//down
+	81interval,never
+	81pattern0,0,0,stop,80
+	81pattern1,2606,0,overlay,0,0
+	
+	//out
+	82interval,never
+	82pattern0,0,0,stop,80
+	82pattern1,2607,0,overlay,0,0
+	
+	//stretched
+	83interval,never
+	83pattern0,0,0,stop,80
+	83pattern1,2608,0,overlay,0,0
+	
+	//fist
+	84interval,never
+	84pattern0,0,0,stop,80
+	84pattern1,2619,0,overlay,0,0
+}
+
+//Petting Papyrus
+surface225
+{
+	
+	15interval,runonce
+	15pattern0,2204,0,overlay,0,0	
+}
+
+//Petting Sans
+surface226
+{
+	15interval,runonce
+	15pattern0,2205,0,overlay,0,0
+}
+
+//Want more pets, silent
+surface227
+{		
+	//Papyrus jaw closed
+	10interval,runonce
+	10pattern0,2514,0,overlay,0,0
+	
+	//body
+	11interval,runonce
+	11pattern0,2206,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2431,5,overlayfast,0,0
+	17pattern2,2430,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2433,5,overlayfast,0,0
+	25pattern2,2432,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	
+	//papyrus arms down
+	35interval,runonce
+	35pattern0,2609,0,overlay,0,0
+	
+	//papyrus arms up
+	36interval,never
+	36pattern0,0,0,stop,35
+	36pattern1,2610,0,overlay,0,0
+	
+	
+	//sans arms down
+	45interval,runonce
+	45pattern0,2706,0,overlay,0,0
+	
+	//sans arms up
+	46interval,never
+	46pattern0,0,0,stop,45
+	46pattern1,2707,0,overlay,0,0
+}
+
+//Want more pets, talking
+surface228
+{
+	//Papyrus jaw closed
+	10interval,runonce
+	10pattern0,2514,0,overlay,0,0
+	
+	
+	//body
+	11interval,runonce
+	11pattern0,2206,0,overlay,0,0
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[12.13.14]
+	
+	12interval,never
+	12pattern0,2516,12,replace,96,68
+	12pattern1,2515,15,replace,96,68
+	12pattern2,-1,12,overlay,0,0
+
+	13interval,never
+	13pattern0,2515,14,replace,96,68
+	13pattern1,-1,12,overlay,0,0
+
+	14interval,never
+	14pattern0,2516,14,replace,96,68
+	14pattern1,-1,12,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2810,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2431,5,overlayfast,0,0
+	17pattern2,2430,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2433,5,overlayfast,0,0
+	25pattern2,2432,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	
+	//papyrus arms down
+	35interval,runonce
+	35pattern0,2609,0,overlay,0,0
+	
+	
+	//papyrus arms up
+	36interval,never
+	36pattern0,0,0,stop,35
+	36pattern1,2610,0,overlay,0,0
+	
+	
+	//sans arms down
+	45interval,runonce
+	45pattern0,2706,0,overlay,0,0
+	
+	
+	//sans arms up
+	46interval,never
+	46pattern0,0,0,stop,45
+	46pattern1,2707,0,overlay,0,0
+}
+
+//Scolded, silent
+surface229
+{	
+	//Papyrus jaw closed
+	13interval,runonce
+	13pattern0,2517,0,overlay,0,0
+	
+	
+	//body
+	11interval,runonce
+	11pattern0,2207,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2811,0,overlay,0,0
+	
+	
+	//bah, i'd have to change the blinking frames for this to show up properly... i don't even know if i'll use it. if i actually do get a use for it i'll come back and actually clean the whole thing up.
+	//Papyrus head - raised brows
+	16interval,never
+	16pattern0,2817,0,overlay,0,0
+	16pattern1,2817,1,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2436,5,overlayfast,0,0
+	17pattern2,2435,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2439,5,overlayfast,0,0
+	25pattern2,2438,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2439,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2438,0,overlay,0,0
+	
+	//Sans eyes >_>
+	32interval,never
+	32pattern0,2440,0,overlay,0,0
+
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2436,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2435,0,overlay,0,0
+	
+	//Papyrus eyes >_>
+	37interval,never
+	37pattern0,2437,0,overlay,0,0	
+}
+
+//Scolded, talking
+surface230
+{
+
+	//body
+	10interval,runonce
+	10pattern0,2207,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	11interval,runonce
+	11pattern0,2517,0,overlay,0,0
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[12.13.14]
+	
+	12interval,never
+	12pattern0,2519,12,replace,73,81
+	12pattern1,2518,15,replace,73,81
+	12pattern2,-1,12,overlay,0,0
+
+	13interval,never
+	13pattern0,2518,14,replace,73,81
+	13pattern1,-1,12,overlay,0,0
+
+	14interval,never
+	14pattern0,2519,14,replace,73,81
+	14pattern1,-1,12,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2811,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2436,5,overlayfast,0,0
+	17pattern2,2435,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2439,5,overlayfast,0,0
+	25pattern2,2438,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2439,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2438,0,overlay,0,0
+	
+	//Sans eyes >_>
+	32interval,never
+	32pattern0,2440,0,overlay,0,0
+
+	
+	
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2436,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2435,0,overlay,0,0
+	
+	//Papyrus eyes >_>
+	37interval,never
+	37pattern0,2437,0,overlay,0,0	
+}
+
+//Feeling sleepy, silent
+surface231
+{	
+	//body
+	11interval,runonce
+	11pattern0,2208,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	13interval,runonce
+	13pattern0,2520,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2812,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2442,5,overlayfast,0,0
+	17pattern2,2441,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2444,10,overlayfast,0,0
+	25pattern2,2443,25,overlayfast,0,0
+	25pattern3,-1,10,overlay,0,0
+	
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2444,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2443,0,overlay,0,0
+
+
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2442,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2441,0,overlay,0,0
+}
+
+//Feeling sleepy, talking
+surface232
+{
+	//body
+	10interval,runonce
+	10pattern0,2208,0,overlay,0,0
+	
+	//Papyrus jaw closed
+	11interval,runonce
+	11pattern0,2520,0,overlay,0,0
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[12.13.14]
+	
+	12interval,never
+	12pattern0,2522,12,replace,69,75
+	12pattern1,2521,15,replace,69,75
+	12pattern2,-1,12,overlay,0,0
+
+	13interval,never
+	13pattern0,2522,14,replace,69,75
+	13pattern1,-1,12,overlay,0,0
+
+	14interval,never
+	14pattern0,2521,14,replace,69,75
+	14pattern1,-1,12,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2812,0,overlay,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2442,5,overlayfast,0,0
+	17pattern2,2441,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2444,10,overlayfast,0,0
+	25pattern2,2443,25,overlayfast,0,0
+	25pattern3,-1,10,overlay,0,0
+	
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2444,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2443,0,overlay,0,0
+
+
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2442,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2441,0,overlay,0,0
+}
+
+//Sleepy idle
+surface233
+{
+	//body
+	0interval,runonce
+	0pattern0,2209,0,overlay,0,0
+	
+	
+	collision0,40,92,76,110,SHeadTired
+	
+	//Swaying
+	10interval,random,15
+	10pattern0,2711,45,replace,39,95
+	10pattern1,-1,65,replace,0,0
+	10pattern2,2712,45,replace,39,95
+	10pattern3,-1,85,replace,0,0
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2446,5,overlayfast,0,0
+	17pattern2,2445,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2448,10,overlayfast,0,0
+	25pattern2,2447,35,overlayfast,0,0
+	25pattern3,-1,10,overlay,0,0
+}
+
+//Sleep chiding, silent
+surface234
+{
+	//body
+	11interval,runonce
+	11pattern0,2210,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	13interval,runonce
+	13pattern0,2523,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2813,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2450,5,overlayfast,0,0
+	17pattern2,2449,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	
+	//--Eyes---------
+
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2450,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2449,0,overlay,0,0
+}
+
+//Sleep chiding, talking
+surface235
+{
+	//body
+	10interval,runonce
+	10pattern0,2210,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	11interval,runonce
+	11pattern0,2523,0,overlay,0,0
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[12.13.14]
+	
+	12interval,never
+	12pattern0,2525,12,replace,72,78
+	12pattern1,2524,15,replace,72,78
+	12pattern2,-1,12,overlay,0,0
+
+	13interval,never
+	13pattern0,2524,14,replace,72,78
+	13pattern1,-1,12,overlay,0,0
+
+	14interval,never
+	14pattern0,2525,14,replace,72,78
+	14pattern1,-1,12,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2813,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2450,5,overlayfast,0,0
+	17pattern2,2449,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	
+	//--Eyes---------
+
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2450,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2449,0,overlay,0,0
+}
+
+//Picking up
+surface236
+{
+	//body
+	10interval,runonce
+	10pattern0,2211,0,overlay,0,0
+}
+
+//Holding, facing forward, silent
+surface237
+{
+	//body
+	11interval,runonce
+	11pattern0,2212,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	13interval,runonce
+	13pattern0,2526,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2814,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2452,5,overlayfast,0,0
+	17pattern2,2451,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Foot twitch
+	25interval,random,10
+	25pattern0,2710,10,replace,60,134
+	25pattern1,2713,10,replace,60,134
+	25pattern2,-1,12,replace,0,0
+	
+	//--Eyes---------
+
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2452,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2451,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2453,0,overlay,0,0
+	
+	//Papyrus eyes >_<
+	38interval,never
+	38pattern0,2454,0,overlay,0,0
+	
+	//Papyrus eyes >_>
+	39interval,never
+	39pattern0,2455,0,overlay,0,0
+	
+	
+	//--Brows---------
+
+	//Raised
+	45interval,never
+	45pattern0,2335,0,overlay,0,0
+	
+	//Sad
+	46interval,never
+	46pattern0,2336,0,overlay,0,0
+	
+	//Confused
+	47interval,never
+	47pattern0,2337,0,overlay,0,0
+}
+
+//Holding, facing forward, talking
+surface238
+{
+	//body
+	10interval,runonce
+	10pattern0,2212,0,overlay,0,0
+	
+	//Papyrus jaw closed
+	11interval,runonce
+	11pattern0,2526,0,overlay,0,0
+
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[12.13.14]
+	
+	12interval,never
+	12pattern0,2528,12,replace,62,68
+	12pattern1,2527,15,replace,62,68
+	12pattern2,-1,12,overlay,0,0
+
+	13interval,never
+	13pattern0,2527,14,replace,62,68
+	13pattern1,-1,12,overlay,0,0
+
+	14interval,never
+	14pattern0,2528,14,replace,62,68
+	14pattern1,-1,12,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2814,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2452,5,overlayfast,0,0
+	17pattern2,2451,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Foot twitch
+	25interval,random,10
+	25pattern0,2710,10,replace,60,134
+	25pattern1,2713,10,replace,60,134
+	25pattern2,-1,12,replace,0,0
+	
+	//--Eyes---------
+
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2452,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2451,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	37interval,never
+	37pattern0,2453,0,overlay,0,0
+	
+	//Papyrus eyes >_<
+	38interval,never
+	38pattern0,2454,0,overlay,0,0
+	
+	//Papyrus eyes >_>
+	39interval,never
+	39pattern0,2455,0,overlay,0,0
+	
+	
+	//--Brows---------
+
+	//Raised
+	45interval,never
+	45pattern0,2335,0,overlay,0,0
+	
+	//Sad
+	46interval,never
+	46pattern0,2336,0,overlay,0,0
+	
+	//Confused
+	47interval,never
+	47pattern0,2337,0,overlay,0,0
+}
+
+//Holding, looking to the side, silent
+surface239
+{	
+	//body
+	11interval,runonce
+	11pattern0,2212,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	13interval,runonce
+	13pattern0,2529,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2815,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2457,5,overlayfast,0,0
+	17pattern2,2456,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Foot twitch
+	25interval,random,10
+	25pattern0,2710,10,replace,60,134
+	25pattern1,2713,10,replace,60,134
+	25pattern2,-1,12,replace,0,0
+	
+	//--Eyes---------
+
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2457,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2456,0,overlay,0,0
+	
+	
+	//--Brows---------
+
+	//Raised
+	45interval,never
+	45pattern0,2338,0,overlay,0,0
+	
+	//Sad
+	46interval,never
+	46pattern0,2339,0,overlay,0,0
+}
+
+//Holding, looking to the side, talking
+surface240
+{
+	//body
+	10interval,runonce
+	10pattern0,2212,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	11interval,runonce
+	11pattern0,2529,0,overlay,0,0
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[12.13.14]
+	
+	12interval,never
+	12pattern0,2530,12,replace,63,68
+	12pattern1,2531,15,replace,63,68
+	12pattern2,-1,12,overlay,0,0
+
+	13interval,never
+	13pattern0,2531,14,replace,63,68
+	13pattern1,-1,12,overlay,0,0
+
+	14interval,never
+	14pattern0,2530,14,replace,63,68
+	14pattern1,-1,12,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2815,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2457,5,overlayfast,0,0
+	17pattern2,2456,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Foot twitch
+	25interval,random,10
+	25pattern0,2710,10,replace,60,134
+	25pattern1,2713,10,replace,60,134
+	25pattern2,-1,12,replace,0,0
+	
+	//--Eyes---------
+
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2457,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2456,0,overlay,0,0
+	
+	
+	//--Brows---------
+
+	//Raised
+	45interval,never
+	45pattern0,2338,0,overlay,0,0
+	
+	//Sad
+	46interval,never
+	46pattern0,2339,0,overlay,0,0
+}
+
+//Holding, looking down, silent
+surface241
+{
+	//body
+	11interval,runonce
+	11pattern0,2212,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	13interval,runonce
+	13pattern0,2532,0,overlay,0,0
+	
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2816,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2459,5,overlayfast,0,0
+	17pattern2,2458,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Foot twitch
+	25interval,random,10
+	25pattern0,2710,10,replace,60,134
+	25pattern1,2713,10,replace,60,134
+	25pattern2,-1,12,replace,0,0
+	
+	
+	//--Eyes---------
+
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2459,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2458,0,overlay,0,0
+	
+	
+	//--Brows---------
+
+	//Raised
+	45interval,never
+	45pattern0,2340,0,overlay,0,0
+	
+	//Sad
+	46interval,never
+	46pattern0,2341,0,overlay,0,0
+	
+	//Confused
+	47interval,never
+	47pattern0,2342,0,overlay,0,0
+}
+
+//Holding, looking down, talking
+surface242
+{
+	//body
+	10interval,runonce
+	10pattern0,2212,0,overlay,0,0
+	
+	
+	//Papyrus jaw closed
+	11interval,runonce
+	11pattern0,2532,0,overlay,0,0
+	
+	
+	//---Talk frames
+	1interval,talk,4
+	1pattern0,0,0,alternativestart,[12.13.14]
+	
+	12interval,never
+	12pattern0,2534,12,replace,63,70
+	12pattern1,2533,15,replace,63,70
+	12pattern2,-1,12,overlay,0,0
+
+	13interval,never
+	13pattern0,2533,14,replace,63,70
+	13pattern1,-1,12,overlay,0,0
+
+	14interval,never
+	14pattern0,2534,14,replace,63,70
+	14pattern1,-1,12,overlay,0,0
+	
+	//Papyrus head
+	15interval,runonce
+	15pattern0,2816,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2459,5,overlayfast,0,0
+	17pattern2,2458,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Foot twitch
+	25interval,random,10
+	25pattern0,2710,10,replace,60,134
+	25pattern1,2713,10,replace,60,134
+	25pattern2,-1,12,replace,0,0
+	
+	//--Eyes---------
+
+	//Papyrus eyes closed
+	35interval,never
+	35pattern0,2459,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2458,0,overlay,0,0
+	
+	
+	//--Brows---------
+
+	//Raised
+	45interval,never
+	45pattern0,2340,0,overlay,0,0
+	
+	//Sad
+	46interval,never
+	46pattern0,2341,0,overlay,0,0
+	
+	//Confused
+	47interval,never
+	47pattern0,2342,0,overlay,0,0
+}
+
+//fuzzing papyrus
+surface243
+{
+//the element isn't the first frame necessarily, it's the base frame anything will be overlaid onto and such. in this case the base frame is the final frame of the runonce so the blink applies to the right pose.
+element1,overlay,surface2216.png,0,0
+
+10interval,runonce
+10pattern0,2213,0,replace,0,0
+10pattern1,2214,15,replace,0,0
+10pattern2,2215,12,replace,0,0
+10pattern3,2216,17,replace,0,0
+10pattern4,2217,75,replace,0,0
+10pattern5,2216,10,replace,0,0
+10pattern6,2217,10,overlay,0,0
+10pattern7,2216,10,replace,0,0
+}
+
+//sans fix
+surface244
+{
+	15interval,runonce
+	15pattern0,2218,0,overlay,0,0
+}
+
+//sans smoothing
+surface245
+{
+	element1,overlay,surface2219.png,0,0 //body
+	
+	5interval,runonce
+	5pattern0,2219,0,overlay,0,0
+	
+	10interval,always
+	10pattern0,2220,25,replace,0,0
+	10pattern1,2219,30,replace,0,0
+}
+
+//fuzzing sans
+surface246
+{
+//the element isn't the first frame necessarily, it's the base frame anything will be overlaid onto and such. in this case the base frame is the final frame of the runonce so the blink applies to the right pose.
+element1,overlay,surface2224.png,0,0
+
+10interval,runonce
+10pattern0,2221,0,replace,0,0
+10pattern1,2222,15,replace,0,0
+10pattern2,2223,12,replace,0,0
+10pattern3,2224,17,replace,0,0
+10pattern4,2225,75,replace,0,0
+10pattern5,2224,10,replace,0,0
+10pattern6,2225,10,replace,0,0
+10pattern7,2224,10,replace,0,0
+}
+
+//papyrus fix
+surface247
+{
+	5interval,runonce
+	5pattern0,2226,0,overlay,0,0
+	
+	//---Talk frames
+	1interval,talk,2
+	1pattern0,0,0,alternativestart,[12.13.14]
+	
+	12interval,never
+	12pattern0,2227,7,replace,0,0
+	12pattern1,2228,12,replace,0,0
+	12pattern2,2226,14,replace,0,0
+
+	13interval,never
+	13pattern0,2227,5,replace,0,0
+	13pattern1,2226,12,replace,0,0
+
+	14interval,never
+	14pattern0,2228,5,replace,0,0
+	14pattern1,2226,16,replace,0,0
+}
+
+//papyrus smoothing
+surface248
+{	
+	5interval,runonce
+	5pattern0,2229,0,overlay,0,0
+	
+	10interval,always
+	10pattern0,2230,25,replace,0,0
+	10pattern1,2229,30,replace,0,0
+}
+
+//hugging
+surface249
+{
+	5interval,runonce
+	5pattern0,2231,0,overlay,0,0
+	
+	//^_^ eyes
+	10interval,never
+	10pattern0,2232,0,replace,0,0
+}
+
+//sixbones
+surface250
+{
+	collision0,103,45,137,66,SBPapyrushead
+	collision1,64,66,100,89,SBSanshead
+	collision2,104,68,134,95,SBFace
+	collision3,73,91,103,114,SBFace
+
+	//i forget how i set this up, i'm going to leave the element here
+	element0,overlay,surface2233.png,0,0
+	
+	//breathing
+	10interval,sometimes
+	10pattern1,2233,0,replace,0,0
+	10pattern2,2234,120,replace,0,0
+	10pattern3,2235,45,replace,0,0
+	10pattern4,2234,100,replace,0,0
+	10pattern5,2233,45,replace,0,0
+	
+	//drip one
+	15interval,sometimes
+	15pattern1,2818,0,overlay,0,0
+	15pattern2,2819,10,overlay,0,0
+	15pattern3,2820,10,overlay,0,0
+	15pattern4,2821,10,overlay,0,0
+	15pattern5,2822,10,overlay,0,0
+	15pattern6,2823,10,overlay,0,0
+	15pattern7,-1,5,overlay,0,0
+	
+	//drip two
+	16interval,sometimes
+	16pattern1,2824,0,overlay,0,0
+	16pattern2,2825,11,overlay,0,0
+	16pattern3,2826,11,overlay,0,0
+	16pattern4,2827,11,overlay,0,0
+	16pattern5,2828,11,overlay,0,0
+	16pattern6,-1,5,overlay,0,0
+	
+	//drip three
+	17interval,sometimes
+	17pattern1,2829,0,overlay,0,0
+	17pattern2,2830,12,overlay,0,0
+	17pattern3,2831,12,overlay,0,0
+	17pattern4,2832,12,overlay,0,0
+	17pattern5,-1,5,overlay,0,0
+	
+	//drip four
+	18interval,sometimes
+	18pattern1,2833,0,overlay,0,0
+	18pattern2,2834,13,overlay,0,0
+	18pattern3,2835,13,overlay,0,0
+	18pattern4,-1,5,overlay,0,0
+}
+
+//Talking to Gaster
+surface251
+{
+	collision0,66,36,112,54,PHead
+	collision1,48,84,81,101,SHead
+	collision2,84,58,111,79,PFace
+	collision3,58,103,88,126,SFace
+	
+
+	//Back arms
+	//down
+	1interval,runonce
+	1pattern0,2614,0,overlay,0,0
+	
+	
+	//out
+	2interval,never
+	2pattern0,0,0,stop,1
+	2pattern1,2615,0,overlay,0,0
+	
+	//thoughtful
+	103interval,never
+	103pattern0,0,0,stop,1
+	103pattern1,2616,0,overlay,0,0
+	
+	//fist
+	4interval,never
+	4pattern0,0,0,stop,1
+	4pattern1,2617,0,overlay,0,0
+	
+	
+	//Body
+	10interval,runonce
+	10pattern0,2236,0,overlay,0,0
+	
+	
+	
+	//chest
+	11interval,never
+	11pattern0,0,0,stop,1
+	11pattern1,2618,0,overlay,0,0
+	
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2461,5,overlayfast,0,0
+	17pattern2,2460,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2466,5,overlayfast,0,0
+	25pattern2,2465,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	
+	//--Eyes---------
+	
+	//Sans eyes closed
+	30interval,never
+	30pattern0,2465,0,overlay,0,0
+	
+	//Sans eyes half closed
+	31interval,never
+	31pattern0,2466,0,overlay,0,0
+	
+	//Sans eyes u_u
+	32interval,never
+	32pattern0,2467,0,overlay,0,0
+	
+	//Sans eyes ^_^
+	33interval,never
+	33pattern0,2468,0,overlay,0,0
+	
+	//Sans eyes >_<
+	34interval,never
+	34pattern0,2469,0,overlay,0,0
+	
+	//Sans eyes bored
+	35interval,never
+	35pattern0,2470,0,overlay,0,0
+	
+	//Papyrus eyes half-closed
+	36interval,never
+	36pattern0,2460,0,overlay,0,0
+	
+	//Papyrus eyes closed
+	37interval,never
+	37pattern0,2461,0,overlay,0,0
+	
+	//Papyrus eyes u_u
+	38interval,never
+	38pattern0,2462,0,overlay,0,0
+	
+	//Papyrus eyes ^_^
+	39interval,never
+	39pattern0,2463,0,overlay,0,0
+	
+	//Papyrus eyes >_<
+	40interval,never
+	40pattern0,2464,0,overlay,0,0
+	
+	
+	//--Brows---------
+	
+	//Sans raised
+	50interval,never
+	50pattern0,2349,0,overlay,0,0
+	
+	//Sans down up
+	51interval,never
+	51pattern0,2352,0,overlay,0,0
+	
+	//Sans sad
+	52interval,never
+	52pattern0,2350,0,overlay,0,0
+	
+	//Sans confused
+	53interval,never
+	53pattern0,2353,0,overlay,0,0
+	
+	//Sans angry
+	54interval,never
+	54pattern0,2351,0,overlay,0,0
+	
+	//Sans concerned 
+	55interval,never
+	55pattern0,2354,0,overlay,0,0
+	
+	
+	//Papyrus raised
+	56interval,never
+	56pattern0,2343,0,overlay,0,0
+	
+	//Papyrus sad
+	57interval,never
+	57pattern0,2344,0,overlay,0,0
+	
+	//Papyrus mad
+	58interval,never
+	58pattern0,2345,0,overlay,0,0
+	
+	//Papyrus downup
+	59interval,never
+	59pattern0,2346,0,overlay,0,0
+	
+	//Papyrus updown
+	60interval,never
+	60pattern0,2347,0,overlay,0,0
+	
+	//Papyrus concerned
+	61interval,never
+	61pattern0,2348,0,overlay,0,0
+	
+	
+	//--Sans arms---------
+
+	//down
+	70interval,runonce
+	70pattern0,2717,0,overlay,0,0
+	
+	
+	//chest
+	71interval,never
+	71pattern0,0,0,stop,70
+	71pattern1,2718,0,overlay,0,0
+	
+	//out
+	72interval,never
+	72pattern0,0,0,stop,70
+	72pattern1,2719,0,overlay,0,0
+	
+	//thoughtful
+	73interval,never
+	73pattern0,0,0,stop,70
+	73pattern1,2720,0,overlay,0,0
+	
+	//fist
+	74interval,never
+	74pattern0,0,0,stop,70
+	74pattern1,2721,0,overlay,0,0
+
+	
+	//---Talk frames
+	91interval,talk,4
+	91pattern0,0,0,alternativestart,[92.93.94]
+	
+	92interval,never
+	92pattern0,2536,12,replace,82,71
+	92pattern1,2535,15,replace,82,71
+	92pattern2,-1,12,overlay,0,0
+
+	93interval,never
+	93pattern0,2535,14,replace,82,71
+	93pattern1,-1,12,overlay,0,0
+
+	94interval,never
+	94pattern0,2536,14,replace,82,71
+	94pattern1,-1,12,overlay,0,0
+	
+	
+	//be silent
+	100interval,never
+	100pattern0,0,0,stop,91
+	100pattern1,-1,0,overlay,0,0
+	
+	//start talking
+	101interval,never
+	101pattern0,0,0,start,91
+	101pattern1,-1,0,overlay,0,0
+}
+
+//Getting the plush
+surface252
+{
+	1interval,runonce
+	1pattern0,2237,0,overlay,0,0
+	
+	
+	//Papyrus blinking
+	17interval,random,4
+	17pattern0,-1,10,overlay,0,0
+	17pattern1,2472,5,overlayfast,0,0
+	17pattern2,2471,10,overlayfast,0,0
+	17pattern3,-1,3,overlay,0,0
+	
+	//Sans blinking
+	25interval,random,4
+	25pattern0,-1,10,overlay,0,0
+	25pattern1,2474,5,overlayfast,0,0
+	25pattern2,2473,10,overlayfast,0,0
+	25pattern3,-1,3,overlay,0,0
+	
+	
+	//---Talk frames
+	91interval,talk,4
+	91pattern0,0,0,alternativestart,[92.93.94]
+	
+	92interval,never
+	92pattern0,2538,12,replace,91,76
+	92pattern1,2537,15,replace,91,76
+	92pattern2,-1,12,overlay,0,0
+
+	93interval,never
+	93pattern0,2537,14,replace,91,76
+	93pattern1,-1,12,overlay,0,0
+
+	94interval,never
+	94pattern0,2538,14,replace,91,76
+	94pattern1,-1,12,overlay,0,0
+	
+	
+	//be silent
+	100interval,never
+	100pattern0,0,0,stop,91
+	100pattern1,-1,0,overlay,0,0
+	
+	//start talking
+	101interval,never
+	101pattern0,0,0,start,91
+	101pattern1,-1,0,overlay,0,0
+}
+
+
+
+//--surface.append-------------------------------------------------------------------
+
+//Surface.append basically applies the coding within the brackets to the poses specified in the number range. Specifically in this case it applies to collisions. Surface.append has to come at the end of the surfaces file, otherwise the surfaces aren't defined yet for it to append anything to and it won't work.
+
+//Collisions define "hot spots" on your ghost where the user can pet or double click them (as defined in mouse.dic). You can add more by copypasting and raising the number, like collision2, collision3, collision4, and so on.
+//The four numbers after that are x/y coordinates. Specifically, the first two numbers are the x/y coordinates of the TOP LEFT corner of your hotspot. The third and fourth numbers are the coordinates of the BOTTOM RIGHT corner of the hotspot.
+
+//Collisions only apply to the Surface they're in, unless they're appended using surface.append. This means you can have certain collisions that only appear in certain poses, like giving your character a high five when their hand is up.
+
+//Gaster appends--------------------------
+surface.append0-3,5-7,9
+//There are actually a few special ways you can refine this! For example, surface.append500-590,205 would append the code to Surface500 to Surface590, as well as Surface205. 
+//surface.append500-590,205,!507-509 it would do the same, except it would skip Surfaces507 through 509.
+//you can have multiple surface.appends as well. For example, one set of collisions to your main character and one to your side character.
+{
+collision0,77,15,136,40,Head
+collision1,75,43,138,72,Face
+}
+
+surface.append40-44
+{
+collision0,80,23,122,52,SleepHead
+collision1,79,49,121,78,Face
+}
+
+
+//Brother appends-------------------------
+
+surface.append200-224
+{
+collision0,62,33,122,56,PHead
+collision1,67,58,117,84,PFace
+
+collision2,40,85,80,103,SHead
+collision3,42,105,74,128,SFace
+}
+
+surface.append227,228
+{
+collision0,82,33,132,56,PHead
+collision1,87,58,137,84,PFace
+
+collision2,35,85,80,103,SHead
+collision3,42,105,74,128,SFace
+}
+
+surface.append237-242
+{
+collision0,84,37,126,55,PHeadSleep
+
+collision2,63,59,95,82,SHeadSleep
+}
+
+
+//--Tooltips------------------
+sakura.tooltips 
+{ 
+//Head,Could you... pet the skele...? 
+Face,Клацни двічі, щоб вдарити Ґастера по обличчю.
+PFace,Якщо двічі клацнеш по обличчю Ґастера, то...
+SFace,Якщо двічі клацнеш по обличчю Ґастера, то... 
+Cigarette,Зможеш вибити з його рук...? 
+}
+
+//Basically put the name of your collision first, then what you want the tooltip to say.
+
+
+//--Surface.alias------------------
+
+
+//There is another function along the same lines of surface.append and it's surface.alias. What it does is assign a range of numbers to a single number or word that can be called using \s[]. So here's an example.
+
+//sakura.surface.alias
+//{
+//6666,[1229,1230,1231,1235]
+//}
+
+//What this means is that I could then go \s[6666] in dialogue and it would call any of these four Surfaces in the brackets. You can do words as well, like creepy,[1229,1230,1231,1235], and then you could call it with \s[creepy]. This may sound like a convenient shortcut to using words instead of numbers for your ghost's expressions, but I'd probably stick with numbers, really. It just feels like it'd backfire on you eventually.
+//You can do the same thing with the side character by using kero instead of sakura.
+
+//kero.surface.alias
+//{
+//6667,[1228,1232,1233]
+//6668,[1228,1232,1233,1234]
+//}
+//And as you can see, you can have multiple surface aliases set up at any point. In this example, kero has both 6667 and 6668 defined as a range of Surfaces. So \s[6667] would call one of those three Surfaces, and \s[6668] would call one of those four Surfaces.
+
+
+//Once you add a new pose, save your surfaces.txt file and reload your shell using the Development Panel Reload option, or by just reloading your ghost entirely via Utilities - Reload Ghost. You can use Surface Test in the Development Panel to check your new Surface and see if it works and looks right!
